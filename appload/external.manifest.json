@@ -1,0 +1,8 @@
+{
+  "id": "anatomica",
+  "name": "Anatomica",
+  "description": "A portrait of the human body, from the skeleton to the molecule: layers, systems and 399 structures, tissues and cells, how it works, who found it out and the old plates they drew, with a laboratory.",
+  "application": "anatomica",
+  "qtfb": true,
+  "supportsRotation": true
+}

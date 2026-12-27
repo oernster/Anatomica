@@ -1,0 +1,20 @@
+package shot
+
+import (
+	"strings"
+
+	"anatomica/internal/application"
+	"anatomica/internal/ui/paint"
+)
+
+// laboratoryShots are the pages of the experiments.
+func laboratoryShots(add adds, p *paint.Painter, d *application.Desk) {
+	d.Show(application.Laboratory)
+	add("laboratory", p.Laboratory(d.Head(), d.TheLaboratory()))
+	for _, v := range application.Benches {
+		d.SeeExperiment(v)
+		add(strings.ToLower(v.Name()), p.Experiment(d.Head(), d.TheExperiment()))
+	}
+	d.SeeHounsfield()
+	add("hounsfield", p.Hounsfield(d.Head(), d.TheHounsfield()))
+}

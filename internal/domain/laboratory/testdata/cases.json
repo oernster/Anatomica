@@ -1,0 +1,347 @@
+{
+ "Tube": [
+  {
+   "Case": "the plan's example",
+   "R": "0.001",
+   "L": "0.1",
+   "Mu": "0.004",
+   "DP": "1000.0",
+   "Q": "9.8174770424681038702e-7",
+   "Resistance": "1018591635.7881301489",
+   "Reynolds": "156.25",
+   "X": "0.32",
+   "Law": 1
+  },
+  {
+   "Case": "the plan's example, radius doubled",
+   "R": "0.002",
+   "L": "0.1",
+   "Mu": "0.004",
+   "DP": "1000.0",
+   "Q": "1.5707963267948966192e-5",
+   "Resistance": "63661977.236758134308",
+   "Reynolds": "1250.0",
+   "X": "0.02",
+   "Law": 2
+  },
+  {
+   "Case": "our usual setting",
+   "R": "0.0005",
+   "L": "0.5",
+   "Mu": "0.004",
+   "DP": "1000.0",
+   "Q": "1.2271846303085129838e-8",
+   "Resistance": "81487330863.050411914",
+   "Reynolds": "3.90625",
+   "X": "128.0",
+   "Law": 0
+  },
+  {
+   "Case": "our usual setting, radius doubled",
+   "R": "0.001",
+   "L": "0.5",
+   "Mu": "0.004",
+   "DP": "1000.0",
+   "Q": "1.963495408493620774e-7",
+   "Resistance": "5092958178.9406507446",
+   "Reynolds": "31.25",
+   "X": "8.0",
+   "Law": 0
+  },
+  {
+   "Case": "smallest radius",
+   "R": "0.0001",
+   "L": "0.5",
+   "Mu": "0.004",
+   "DP": "1000.0",
+   "Q": "1.963495408493620774e-11",
+   "Resistance": "50929581789406.507446",
+   "Reynolds": "0.03125",
+   "X": "80000.0",
+   "Law": 0
+  },
+  {
+   "Case": "no pressure difference",
+   "R": "0.0005",
+   "L": "0.5",
+   "Mu": "0.004",
+   "DP": "0.0",
+   "Q": "0.0",
+   "Resistance": "81487330863.050411914",
+   "Reynolds": null,
+   "X": null,
+   "Law": 0
+  },
+  {
+   "Case": "pressure turned round",
+   "R": "0.0005",
+   "L": "0.5",
+   "Mu": "0.004",
+   "DP": "-1000.0",
+   "Q": "-1.2271846303085129838e-8",
+   "Resistance": "81487330863.050411914",
+   "Reynolds": null,
+   "X": null,
+   "Law": 0
+  }
+ ],
+ "Grid": {
+  "Holds": 327949,
+  "Near": 6670,
+  "Broken": 8331
+ },
+ "Lever": [
+  {
+   "Case": "the plan's example",
+   "R": "0.2",
+   "F": "10.0",
+   "Tau": "2.0",
+   "Angle": 90
+  },
+  {
+   "Case": "30 degrees",
+   "R": "0.2",
+   "F": "10.0",
+   "Tau": "1.0",
+   "Angle": 30
+  },
+  {
+   "Case": "along the lever",
+   "R": "0.2",
+   "F": "10.0",
+   "Tau": "0",
+   "Angle": 0
+  },
+  {
+   "Case": "straight back along the lever",
+   "R": "0.2",
+   "F": "10.0",
+   "Tau": "0",
+   "Angle": 180
+  },
+  {
+   "Case": "other sense",
+   "R": "0.2",
+   "F": "10.0",
+   "Tau": "-2.0",
+   "Angle": -90
+  },
+  {
+   "Case": "120 degrees",
+   "R": "0.35",
+   "F": "20.0",
+   "Tau": "6.0621778264910705273",
+   "Angle": 120
+  }
+ ],
+ "Balance": [
+  {
+   "Case": "the arm of the elbow paper: 350 mm and 50 mm",
+   "Load": "1",
+   "Arm": "0.35",
+   "Other": "0.05",
+   "Balances": "7.0"
+  },
+  {
+   "Case": "made up",
+   "Load": "20",
+   "Arm": "0.30",
+   "Other": "0.04",
+   "Balances": "150.0"
+  }
+ ],
+ "Lens": [
+  {
+   "Case": "the plan's example",
+   "F": 100,
+   "U": 300,
+   "V": "150.0",
+   "M": "-0.5",
+   "Spread": false
+  },
+  {
+   "Case": "at twice the focal length",
+   "F": 100,
+   "U": 200,
+   "V": "200.0",
+   "M": "-1.0",
+   "Spread": false
+  },
+  {
+   "Case": "just outside the focus",
+   "F": 100,
+   "U": 105,
+   "V": "2100.0",
+   "M": "-20.0",
+   "Spread": false
+  },
+  {
+   "Case": "at the focus",
+   "F": 100,
+   "U": 100,
+   "V": null,
+   "M": null,
+   "Spread": false
+  },
+  {
+   "Case": "inside the focus",
+   "F": 100,
+   "U": 60,
+   "V": "-150.0",
+   "M": "2.5",
+   "Spread": true
+  },
+  {
+   "Case": "far object",
+   "F": 100,
+   "U": 1000,
+   "V": "111.11111111111111111",
+   "M": "-0.11111111111111111111",
+   "Spread": false
+  },
+  {
+   "Case": "widest image of our settings",
+   "F": 200,
+   "U": 205,
+   "V": "8200.0",
+   "M": "-40.0",
+   "Spread": false
+  }
+ ],
+ "Sheet": [
+  {
+   "Case": "the plan's example",
+   "D": "2e-9",
+   "One": "1",
+   "Two": "0",
+   "D2": "1e-4",
+   "By": "2.0e-5"
+  },
+  {
+   "Case": "turned round",
+   "D": "2e-9",
+   "One": "0",
+   "Two": "1",
+   "D2": "1e-4",
+   "By": "-2.0e-5"
+  },
+  {
+   "Case": "both sides alike",
+   "D": "2e-9",
+   "One": "1",
+   "Two": "1",
+   "D2": "1e-4",
+   "By": "0.0"
+  },
+  {
+   "Case": "twice as thick",
+   "D": "2e-9",
+   "One": "1",
+   "Two": "0",
+   "D2": "2e-4",
+   "By": "1.0e-5"
+  },
+  {
+   "Case": "ten and two",
+   "D": "5e-10",
+   "One": "10",
+   "Two": "2",
+   "D2": "5e-5",
+   "By": "8.0e-5"
+  }
+ ],
+ "Beam": [
+  {
+   "Case": "one half-value layer",
+   "Mu": "0.2",
+   "X": "3.4657359027997265471",
+   "Past": "0.5",
+   "Stopped": "0.5"
+  },
+  {
+   "Case": "made-up block",
+   "Mu": "0.2",
+   "X": "10.0",
+   "Past": "0.13533528323661269189",
+   "Stopped": "0.86466471676338730811"
+  },
+  {
+   "Case": "nothing in the way",
+   "Mu": "0.2",
+   "X": "0.0",
+   "Past": "1.0",
+   "Stopped": "0.0"
+  },
+  {
+   "Case": "thick",
+   "Mu": "1.0",
+   "X": "30.0",
+   "Past": "9.3576229688401746049e-14",
+   "Stopped": "0.99999999999990642377"
+  }
+ ],
+ "Echo": [
+  {
+   "Case": "100 microseconds at 1540 m/s",
+   "C": "1540",
+   "T": "100",
+   "MM": "77.0"
+  },
+  {
+   "Case": "same echo, speed 150 m/s less",
+   "C": "1390",
+   "T": "100",
+   "MM": "69.5"
+  },
+  {
+   "Case": "same echo, speed 150 m/s more",
+   "C": "1690",
+   "T": "100",
+   "MM": "84.5"
+  }
+ ],
+ "Hounsfield": [
+  {
+   "KeV": 40,
+   "Water": ".267",
+   "Air": ".248",
+   "Bone": ".512",
+   "HU": "2646.4"
+  },
+  {
+   "KeV": 50,
+   "Water": ".227",
+   "Air": ".208",
+   "Bone": ".349",
+   "HU": "1923.26"
+  },
+  {
+   "KeV": 60,
+   "Water": ".206",
+   "Air": ".188",
+   "Bone": ".274",
+   "HU": "1528.86"
+  },
+  {
+   "KeV": 80,
+   "Water": ".184",
+   "Air": ".167",
+   "Bone": ".209",
+   "HU": "1159.41"
+  },
+  {
+   "KeV": 100,
+   "Water": ".171",
+   "Air": ".154",
+   "Bone": ".180",
+   "HU": "1001.08"
+  },
+  {
+   "KeV": 150,
+   "Water": ".151",
+   "Air": ".136",
+   "Bone": ".149",
+   "HU": "875.781"
+  }
+ ]
+}

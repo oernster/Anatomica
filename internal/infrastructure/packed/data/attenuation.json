@@ -1,0 +1,8 @@
+[
+{"KeV": 40, "Water": {"Digits": 267, "Places": 3}, "Air": {"Digits": 248, "Places": 3}, "Bone": {"Digits": 512, "Places": 3}, "From": {"Name": "NSRDS-NBS 29: Photon cross sections, 1969", "Address": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf", "Licence": "Public domain"}},
+{"KeV": 50, "Water": {"Digits": 227, "Places": 3}, "Air": {"Digits": 208, "Places": 3}, "Bone": {"Digits": 349, "Places": 3}, "From": {"Name": "NSRDS-NBS 29: Photon cross sections, 1969", "Address": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf", "Licence": "Public domain"}},
+{"KeV": 60, "Water": {"Digits": 206, "Places": 3}, "Air": {"Digits": 188, "Places": 3}, "Bone": {"Digits": 274, "Places": 3}, "From": {"Name": "NSRDS-NBS 29: Photon cross sections, 1969", "Address": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf", "Licence": "Public domain"}},
+{"KeV": 80, "Water": {"Digits": 184, "Places": 3}, "Air": {"Digits": 167, "Places": 3}, "Bone": {"Digits": 209, "Places": 3}, "From": {"Name": "NSRDS-NBS 29: Photon cross sections, 1969", "Address": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf", "Licence": "Public domain"}},
+{"KeV": 100, "Water": {"Digits": 171, "Places": 3}, "Air": {"Digits": 154, "Places": 3}, "Bone": {"Digits": 180, "Places": 3}, "From": {"Name": "NSRDS-NBS 29: Photon cross sections, 1969", "Address": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf", "Licence": "Public domain"}},
+{"KeV": 150, "Water": {"Digits": 151, "Places": 3}, "Air": {"Digits": 136, "Places": 3}, "Bone": {"Digits": 149, "Places": 3}, "From": {"Name": "NSRDS-NBS 29: Photon cross sections, 1969", "Address": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf", "Licence": "Public domain"}}
+]

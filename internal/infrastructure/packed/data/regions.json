@@ -1,0 +1,9 @@
+[
+{"ID": "head-neck", "Name": "Head and neck", "Layers": [{"Name": "Bones", "View": "region_head-neck_bones"}, {"Name": "Muscles", "View": "region_head-neck_muscles"}, {"Name": "Vessels", "View": "region_head-neck_vessels"}], "Tells": "skull"},
+{"ID": "thorax", "Name": "Thorax", "Layers": [{"Name": "Ribs and sternum", "View": "chest_1_ribs"}, {"Name": "Lungs", "View": "chest_2_lungs"}, {"Name": "Heart", "View": "chest_4_heart_in_lungs"}], "Tells": "rib-cage"},
+{"ID": "abdomen", "Name": "Abdomen", "Layers": [{"Name": "Wall", "View": "region_abdomen_muscles"}, {"Name": "Organs", "View": "region_abdomen_organs"}, {"Name": "Behind the gut", "View": "region_abdomen_behind"}], "Tells": "diaphragm"},
+{"ID": "pelvis-perineum", "Name": "Pelvis and perineum", "Layers": [{"Name": "Bones", "View": "region_pelvis-perineum_bones"}, {"Name": "Organs", "View": "region_pelvis-perineum_organs"}, {"Name": "Floor and walls", "View": "region_pelvis-perineum_muscles"}], "Tells": "bony-pelvis"},
+{"ID": "back", "Name": "Back", "Layers": [{"Name": "Bones", "View": "region_back_bones"}, {"Name": "Muscles", "View": "region_back_muscles"}, {"Name": "Vessels", "View": "region_back_vessels"}], "Tells": "vertebral-column"},
+{"ID": "upper-limb", "Name": "Upper limb", "Layers": [{"Name": "Bones", "View": "region_upper-limb_bones"}, {"Name": "Muscles", "View": "region_upper-limb_muscles"}, {"Name": "Vessels", "View": "region_upper-limb_vessels"}], "Tells": "humerus"},
+{"ID": "lower-limb", "Name": "Lower limb", "Layers": [{"Name": "Bones", "View": "region_lower-limb_bones"}, {"Name": "Muscles", "View": "region_lower-limb_muscles"}, {"Name": "Vessels", "View": "region_lower-limb_vessels"}], "Tells": "femur"}
+]
