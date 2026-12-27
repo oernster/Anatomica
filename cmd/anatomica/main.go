@@ -15,7 +15,6 @@ import (
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/clock"
 	"remarkablepro-common/infrastructure/launch"
-	"remarkablepro-common/infrastructure/notebooks"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
 	"remarkablepro-common/ui/atlas"
@@ -35,7 +34,6 @@ const (
 	appName     = "anatomica"
 	stateFile   = "state.json"
 	choicesFile = "choices.json" // what the reader has chosen for good
-	notesDir    = "notes"
 	// stateFormat and choicesFormat version those files.
 	stateFormat, choicesFormat = 1, 1
 )
@@ -84,7 +82,7 @@ func run() int {
 			After: time.After, Awake: awake.New(appName, log).Hold, Info: info,
 		},
 		Desk: application.Open(application.Sources(all), own, statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
-			notebooks.In(filepath.Join(session.Config, notesDir), log), log),
+			session.Notebooks(), log),
 		Painters: loop.Painters[app.Painter]{
 			Landscape: paint.New(layout.Landscape, fonts, info.About).Showing(pictures, models), Portrait: paint.New(layout.Portrait, fonts, info.About).Showing(pictures, models),
 		},
