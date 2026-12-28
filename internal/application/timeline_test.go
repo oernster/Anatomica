@@ -279,3 +279,15 @@ func TestABookmarkOfAnEarlierVersion(t *testing.T) {
 	d.Return(0)
 	same(t, "what it shows", d.Page().Timeline, TimelineAt{TimesAt: atlas.TimesAt{Sort: "law", ByEvent: true}})
 }
+
+// FR-065: when the lines change, the list stays at the moment it was at.
+func TestTheListStaysWhereItWas(t *testing.T) {
+	t.Parallel()
+	d := opened()
+	d.Show(Timeline)
+	last := len(d.Moments.All()) - 1
+	d.StayAt(last)
+	d.LayOut(true)
+	page := d.TheTimeline()
+	same(t, "the last moment is still the one listed", page.Rows[page.Chosen].At, last)
+}
