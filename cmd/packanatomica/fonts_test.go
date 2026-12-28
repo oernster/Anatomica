@@ -1,11 +1,9 @@
 package main
 
 import (
-	"strings"
 	"testing"
 
-	"remarkablepro-common/ui/atlas"
-	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/testkit/atlaskit"
 
 	"anatomica/internal/infrastructure/packed"
 	"anatomica/internal/infrastructure/sources"
@@ -14,25 +12,10 @@ import (
 // FR-021: the fonts have every letter of the words built in, so none is drawn as a box.
 func TestTheFontsHaveEveryLetter(t *testing.T) {
 	t.Parallel()
-	fonts, err := canvas.NewFonts()
-	if err != nil {
-		t.Fatal(err)
-	}
-	has := atlas.Has(fonts)
-	lacks := func(words string) bool { return strings.ContainsFunc(words, func(r rune) bool { return !has(r) }) }
-	if !lacks("a brush (筆)") {
-		t.Error("a letter no font has goes unseen")
-	}
+	held := atlaskit.Letters(t, "a brush (筆)")
 	all, err := packed.Load()
 	if err != nil {
 		t.Fatal(err)
-	}
-	held := func(who string, words ...string) {
-		for _, w := range words {
-			if lacks(w) {
-				t.Errorf("%s: %q cannot be drawn", who, w)
-			}
-		}
 	}
 	for _, w := range sources.Words(all) {
 		held(w.Of, append(w.Sentences, w.From.Name)...)

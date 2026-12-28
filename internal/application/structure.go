@@ -7,6 +7,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"anatomica/internal/domain/body"
 	"anatomica/internal/domain/things"
@@ -166,7 +167,7 @@ func (d *Desk) TheStructure() StructurePage {
 		page.Parts = append(page.Parts, x.Name)
 	}
 	if s.Alone == "" {
-		page.Says = append(page.Says, cmp.Or(s.Unshown, strings.ToUpper(NotInModels[:1])+NotInModels[1:]+"."))
+		page.Says = append(page.Says, cmp.Or(s.Unshown, text.Capital(NotInModels)+"."))
 	}
 	if words := sourcesDiffer(s.Differs); words != "" {
 		page.Says = append(page.Says, words)

@@ -15,7 +15,7 @@ import (
 
 // real is the painter of a rig with the pictures of the models as they are.
 func (r rig) real() *paint.Painter {
-	return r.p.Showing(atlas.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}}, paint.Models{Read: testkit.View, Log: &commonkit.Log{}})
+	return r.p.Showing(atlas.Pictures{Read: commonkit.Picture, Log: &commonkit.Log{}}, paint.Models{Read: testkit.View, Log: &commonkit.Log{}})
 }
 
 // holds asks a page for all that binds each: no box is empty, no word is cut and no place to tap

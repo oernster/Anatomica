@@ -81,7 +81,7 @@ func (h *holdings) small(from Sources) {
 // past is how it came to be known.
 func (h *holdings) past(from Sources) {
 	for _, m := range from.Moments.All() {
-		h.add(things.Moment, holding{name: m.Label, under: fmt.Sprintf("%s: %s, %s", things.Moment.Word(), m.Date, m.Sort), article: m.Article, words: m.Words}, m.ID, Page{Subject: Timeline, Timeline: TimelineAt{View: OneMoment, Moment: m.ID}})
+		h.add(things.Moment, holding{name: m.Label, under: fmt.Sprintf("%s: %s, %s", things.Moment.Word(), m.Date, m.Sort), article: m.Article, words: m.Words}, m.ID, Page{Subject: Timeline, Timeline: TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: m.ID}}})
 	}
 	for _, p := range from.People.All() {
 		h.add(things.Person, holding{name: p.Name, under: things.Person.Word() + ": " + p.Role, article: p.Article, words: p.Words}, p.ID, Page{Subject: People, People: PeopleAt{View: OnePerson, Person: p.ID}})

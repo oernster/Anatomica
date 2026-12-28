@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "anatomica/internal/application"
 	"anatomica/internal/domain/history"
 	"anatomica/internal/domain/things"
@@ -268,4 +270,12 @@ func TestWhatStandsBesideAMoment(t *testing.T) {
 		}
 	}
 	same(t, "all three are held", kinds[things.Plate] > 0 && kinds[things.Person] > 0 && kinds[""] > 0, true)
+}
+
+// FR-007: a bookmark of an earlier version, whose names were others, has the sort of event it had.
+func TestABookmarkOfAnEarlierVersion(t *testing.T) {
+	t.Parallel()
+	d := opened(Page{Subject: Timeline, Timeline: TimelineAt{BySort: true, TimesAt: atlas.TimesAt{Sort: "law"}}})
+	d.Return(0)
+	same(t, "what it shows", d.Page().Timeline, TimelineAt{TimesAt: atlas.TimesAt{Sort: "law", ByEvent: true}})
 }

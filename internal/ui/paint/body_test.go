@@ -28,7 +28,7 @@ func overReal(t *testing.T, test func(what string, p *Painter, of application.Bo
 	d := application.Open(testkit.Sources(), testkit.NewOwn().Kept(), shots.Nowhere[application.Page]{}, &shots.Notebooks{}, log.Default())
 	d.Show(application.Body)
 	for _, at := range []surface.Layout{surface.Landscape, surface.Portrait} {
-		p := New(layout.For(at), fonts, screens.About{}).Showing(atlas.Pictures{Read: testkit.Picture, Log: log.Default()}, Models{Read: testkit.View, Log: log.Default()})
+		p := New(layout.For(at), fonts, screens.About{}).Showing(atlas.Pictures{Read: commonkit.Picture, Log: log.Default()}, Models{Read: testkit.View, Log: log.Default()})
 		for l := range application.Layers {
 			for _, back := range []bool{false, true} {
 				d.ShowLayer(l)

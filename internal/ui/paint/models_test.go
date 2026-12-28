@@ -23,7 +23,7 @@ func painting(t *testing.T, models Models) *Painter {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return New(layout.For(surface.Portrait), fonts, screens.About{}).Showing(atlas.Pictures{Read: testkit.Picture, Log: models.Log}, models)
+	return New(layout.For(surface.Portrait), fonts, screens.About{}).Showing(atlas.Pictures{Read: commonkit.Picture, Log: models.Log}, models)
 }
 
 // FR-026, FR-027: a tap means the part under it, else the nearest named one within 30 pixels on

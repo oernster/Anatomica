@@ -30,7 +30,7 @@ func (k *readKeys) picture(key string, small bool) (image.Image, error) {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	k.read[key] = true
-	return testkit.Picture(key, small)
+	return commonkit.Picture(key, small)
 }
 
 // FR-011, FR-014: the page of every thing that can be found, in both layouts, says all its words,

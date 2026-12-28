@@ -5,13 +5,12 @@ package packed
 
 import (
 	"embed"
-	"encoding/json"
 	"errors"
-	"fmt"
 	"image"
 	"io/fs"
 	"path"
 
+	"remarkablepro-common/infrastructure/packing"
 	"remarkablepro-common/infrastructure/photographs"
 
 	"anatomica/internal/domain/body"
@@ -110,7 +109,7 @@ func Read(in fs.FS) (All, error) {
 		&l.systems, &l.regions, &l.structures, &l.views, &l.differences, &l.asks, &l.entries, &l.micrographs, &l.steps, &l.processes, &l.moments, &l.people, &l.plates, &l.ways, &l.terms,
 		&l.attenuation, &l.experiments,
 	} {
-		wrong = errors.Join(wrong, read(in, Lists[i], into))
+		wrong = errors.Join(wrong, packing.List(in, Lists[i], into, ErrData))
 	}
 	if wrong != nil {
 		return All{}, wrong
@@ -123,17 +122,6 @@ func Read(in fs.FS) (All, error) {
 		Moments: history.NewLine(l.moments), People: history.NewPeople(l.people), Plates: history.NewPlates(l.plates), Seeing: seeing.New(l.ways, l.terms),
 		Laboratory: laboratory.NewBench(l.experiments, l.attenuation),
 	}, nil
-}
-
-func read(in fs.FS, name string, into any) error {
-	raw, err := fs.ReadFile(in, name)
-	if err != nil {
-		return fmt.Errorf("%w: %v", ErrData, err)
-	}
-	if err := json.Unmarshal(raw, into); err != nil {
-		return fmt.Errorf("%w: %s: %v", ErrData, name, err)
-	}
-	return nil
 }
 
 // Before a photograph's key comes what it is of.

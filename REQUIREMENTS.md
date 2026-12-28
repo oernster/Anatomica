@@ -468,7 +468,8 @@ Acceptance: "the early part of the third century BC" stays as it is; a place no 
 **FR-066 Parts of the world side by side** (Must)
 Anatomica shall draw above the list one line of time for each part of the world with a mark for each
 moment. The scale of the line is written on it. It shall say that 60 of the 89 moments are in Europe
-because of what was found in the sources and that the list is not the whole history.
+because of what was found in the sources and that the list is not the whole history. The dates showing stay when the
+lines change. Marks with no room beside one another shall be drawn as one with their number.
 Acceptance: a tap on a line chooses that part of the world; a test counts both numbers.
 
 **FR-067 One moment** (Must)
@@ -822,7 +823,7 @@ disproportionate.
 | FR-061 | `application`: `TestOneProcess`; `ui/app`: `TestTheWaysOfAProcess`; `tests/fit`: `TestEveryProcessFits` |
 | FR-062 | `application`: `TestThePagesAboutNoOneThing`, `TestTheSenses`, `TestTheSensesAreJoinedByTheSources`; `ui/app`: `TestTheWaysOfTheSenses`; `ui/layout`: `TestThePlacesOfTheProcesses`; `tests/fit`: `TestTheSensesFit` |
 | FR-065 | `application`: `TestChoosingALineOfTime`, `TestTheListOfTheMoments`, `TestTheScaleOfTheYears`; `infrastructure/packed`: `TestTheMoments`, `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestTheLinesOfTime`; `tests/fit`: `TestEveryMomentFits`, `TestTimelineFits` |
-| FR-066 | `application`: `TestChoosingALineOfTime`, `TestWhyMostAreInEurope`; `domain/history`: `TestMoments`; `ui/app`: `TestTheLinesOfTime`; `tests/fit`: `TestTimelineFits` |
+| FR-066 | `application`: `TestChoosingALineOfTime`, `TestWhyMostAreInEurope`; `domain/history`: `TestMoments`; `ui/app`: `TestTheDatesStayWhenTheLinesChange`, `TestTheLinesOfTime`; `tests/fit`: `TestTimelineFits` |
 | FR-067 | `application`: `TestEveryMoment`, `TestTheMomentOfHarvey`; `ui/app`: `TestTheWaysFromAMoment`; `tests/fit`: `TestEveryMomentFits` |
 | FR-068 | `application`: `TestWhatIsNotSettled`; `infrastructure/packed`: `TestTheMoments`; `tests/fit`: `TestEveryMomentFits` |
 | FR-069 | `application`: `TestHowBodiesWereComeBy` |

@@ -7,6 +7,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
+	"remarkablepro-common/domain/text"
 
 	"anatomica/internal/domain/history"
 	"anatomica/internal/domain/things"
@@ -74,7 +75,7 @@ func portraitCaption(of *history.Portrait) string {
 	if !of.Later {
 		return of.About
 	}
-	return strings.TrimSpace(strings.ToUpper(Imagined[:1]) + Imagined[1:] + ". " + of.About)
+	return strings.TrimSpace(text.Capital(Imagined) + ". " + of.About)
 }
 
 func (d *Desk) portraitCredit(p *history.Person) string {

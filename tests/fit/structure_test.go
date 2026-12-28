@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"testing"
 
+	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/atlas"
 
 	"anatomica/internal/application"
 	"anatomica/internal/domain/things"
 	"anatomica/internal/infrastructure/packed"
 	"anatomica/internal/ui/paint"
-	"anatomica/testkit"
 )
 
 // inParts is how many parts the work on every structure is cut into.
@@ -88,7 +88,7 @@ func TestStructuresSideBySideFit(t *testing.T) {
 func TestTheRealPicturesFit(t *testing.T) {
 	parted(t, inParts, func(r rig, part int) {
 		log := faults{r.T}
-		r.p = r.p.Showing(atlas.Pictures{Read: testkit.Picture, Log: log}, paint.Models{Read: packed.View, Log: log})
+		r.p = r.p.Showing(atlas.Pictures{Read: commonkit.Picture, Log: log}, paint.Models{Read: packed.View, Log: log})
 		for i, s := range r.Body.All() {
 			if i%inParts != part {
 				continue

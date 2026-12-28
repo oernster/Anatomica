@@ -3,6 +3,8 @@ package application_test
 import (
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "anatomica/internal/application"
 	"anatomica/internal/domain/laboratory"
 	"anatomica/internal/domain/things"
@@ -24,7 +26,7 @@ func TestABookmarkOfNothing(t *testing.T) {
 		{Subject: Systems, Systems: SystemsAt{View: PickStructure, Structure: "femur", Place: far}},
 		{Subject: Tissues, Tissues: TissuesAt{View: -1}}, {Subject: Tissues, Tissues: TissuesAt{View: OneEntry, Kind: things.Cell, Entry: "none"}},
 		{Subject: Processes, Processes: ProcessesAt{View: far}}, {Subject: Processes, Processes: ProcessesAt{View: OneProcess, Process: "none"}},
-		{Subject: Timeline, Timeline: TimelineAt{View: far}}, {Subject: Timeline, Timeline: TimelineAt{View: OneMoment, Moment: "none"}},
+		{Subject: Timeline, Timeline: TimelineAt{View: far}}, {Subject: Timeline, Timeline: TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: "none"}}},
 		{Subject: People, People: PeopleAt{View: far}}, {Subject: People, People: PeopleAt{View: OnePerson, Person: "none"}},
 		{Subject: Plates, Plates: PlatesAt{View: far}}, {Subject: Plates, Plates: PlatesAt{View: OnePlate, Plate: "none"}},
 		{Subject: Laboratory, Laboratory: LaboratoryAt{View: far}}, {Subject: Laboratory, Laboratory: LaboratoryAt{View: OneWay, Way: "none"}}, {Subject: Laboratory, Laboratory: LaboratoryAt{View: OneTerm, Term: "none"}},
@@ -67,12 +69,12 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 	t.Parallel()
 	mine := Page{
 		Body: BodyAt{Layer: Vessels, Region: "r", Depth: 1}, Systems: SystemsAt{System: "s", Structure: "t", Choice: StructureChoice{Pictured: true}, Beside: [MostBeside]string{"b"}},
-		Tissues: TissuesAt{Kind: things.Cell, Entry: "e"}, Timeline: TimelineAt{Region: "r", Moment: "m"}, People: PeopleAt{Region: "r", Person: "p"}, Plates: PlatesAt{ByMaker: true, Plate: "p"},
+		Tissues: TissuesAt{Kind: things.Cell, Entry: "e"}, Timeline: TimelineAt{TimesAt: atlas.TimesAt{Region: "r", Moment: "m"}}, People: PeopleAt{Region: "r", Person: "p"}, Plates: PlatesAt{ByMaker: true, Plate: "p"},
 		Laboratory: LaboratoryAt{Way: "w", Term: "t", Tube: laboratory.FirstTube, Lever: laboratory.FirstLever, Lens: laboratory.FirstLens, Diffusion: laboratory.FirstDiffusion, Scanner: laboratory.FirstScanner},
 	}
 	other := Page{
 		Body: BodyAt{Layer: Organs, Back: true, Region: "R", Depth: 2}, Systems: SystemsAt{System: "S", Structure: "T", Choice: StructureChoice{Systems: 1}, Beside: [MostBeside]string{"B"}, Place: 1},
-		Tissues: TissuesAt{Kind: things.Part, Pictured: true, Entry: "E"}, Processes: ProcessesAt{Process: "P"}, Timeline: TimelineAt{Region: "R", Sort: "S", Moment: "M", BySort: true}, People: PeopleAt{Region: "R", Person: "P"}, Plates: PlatesAt{Plate: "P"},
+		Tissues: TissuesAt{Kind: things.Part, Pictured: true, Entry: "E"}, Processes: ProcessesAt{Process: "P"}, Timeline: TimelineAt{TimesAt: atlas.TimesAt{Region: "R", Sort: "S", Moment: "M", ByEvent: true}}, People: PeopleAt{Region: "R", Person: "P"}, Plates: PlatesAt{Plate: "P"},
 		Laboratory: LaboratoryAt{Way: "W", Term: "T", Tube: laboratory.TubeSet{Radius: 1}, Lever: laboratory.LeverSet{Arm: 1}, Lens: laboratory.LensSet{Focal: 1}, Diffusion: laboratory.DiffusionSet{Spreads: 1}, Scanner: laboratory.ScannerSet{Echo: 1}},
 	}
 	for what, c := range map[string]struct {
@@ -92,7 +94,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 		"a kind":          {Tissues, func(p *Page) { p.Tissues.View = AllOfAKind }, func(p *Page) { p.Tissues.Kind, p.Tissues.Pictured = things.Part, true }},
 		"an entry":        {Tissues, func(p *Page) { p.Tissues.View = OneEntry }, func(p *Page) { p.Tissues.Kind, p.Tissues.Entry = things.Part, "E" }},
 		"a process":       {Processes, func(p *Page) { p.Processes.View = OneProcess }, func(p *Page) { p.Processes.Process = "P" }},
-		"the moments":     {Timeline, func(p *Page) { p.Timeline.View = AllMoments }, func(p *Page) { p.Timeline.Region, p.Timeline.Sort, p.Timeline.BySort = "R", "S", true }},
+		"the moments":     {Timeline, func(p *Page) { p.Timeline.View = AllMoments }, func(p *Page) { p.Timeline.Region, p.Timeline.Sort, p.Timeline.ByEvent = "R", "S", true }},
 		"a moment":        {Timeline, func(p *Page) { p.Timeline.View = OneMoment }, func(p *Page) { p.Timeline.Moment = "M" }},
 		"the people":      {People, func(p *Page) { p.People.View = AllPeople }, func(p *Page) { p.People.Region = "R" }},
 		"a person":        {People, func(p *Page) { p.People.View = OnePerson }, func(p *Page) { p.People.Person = "P" }},

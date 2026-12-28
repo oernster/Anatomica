@@ -15,6 +15,7 @@ import (
 // timelinePainter draws the pages of the moments.
 type timelinePainter interface {
 	Timeline(h worded.Head, of application.TimelinePage, page int) atlas.Drawn
+	FirstListed(of application.TimelinePage, page int) int
 	Moment(h worded.Head, of application.MomentPage, says string) atlas.Drawn
 }
 
@@ -25,8 +26,12 @@ func (a *pages) timeline(p Painter, says string) atlas.Drawn {
 	return p.Timeline(a.desk.Head(), a.desk.TheTimeline(), a.view.page)
 }
 
-// timelineTap answers a tap on one of them.
-func (a *pages) timelineTap(_ Painter, s atlas.Spot, _ image.Point) {
+// timelineTap answers a tap on one of them. A list of other moments opens at the dates of the page
+// that was turned to, else at the moment last looked at.
+func (a *pages) timelineTap(p Painter, s atlas.Spot, _ image.Point) {
+	if changes := s.Act == paint.ChooseLine || s.Act == paint.LayByPlace || s.Act == paint.LayBySort; changes && a.view.page != loop.LastLookedAt {
+		a.desk.StayAt(p.FirstListed(a.desk.TheTimeline(), a.view.page))
+	}
 	a.Leave()
 	switch s.Act {
 	case paint.ChooseLine:

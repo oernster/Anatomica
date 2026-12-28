@@ -1,32 +1,21 @@
 package sources
 
 import (
-	"cmp"
-	"fmt"
 	"image"
-	"slices"
-	"strings"
 
 	"remarkablepro-common/domain/cited"
-	"remarkablepro-common/infrastructure/freepicture"
 	"remarkablepro-common/infrastructure/sources"
 
 	"anatomica/internal/infrastructure/packed"
 )
 
-// Shot is a photograph to be made with the name of what is on it.
-type Shot struct {
-	sources.Shot
-	Name string
-}
-
 // plateRoom is the room of an old plate, whose lines are looked at closely (FR-077).
 var plateRoom = image.Pt(1600, 1600)
 
 // Shots are the photographs: those through a microscope, the portraits, then the plates.
-func Shots(all packed.All) (out []Shot) {
+func Shots(all packed.All) (out []sources.Named) {
 	add := func(key, name string, p cited.Picture, room image.Point) {
-		out = append(out, Shot{sources.Shot{Key: key, Picture: p, Room: room}, name})
+		out = append(out, sources.Named{Shot: sources.Shot{Key: key, Picture: p, Room: room}, Name: name})
 	}
 	for _, m := range all.Tissues.Micrographs.All() {
 		add(packed.OfAMicrograph+m.ID, m.Shows, m.Picture, sources.WholeRoom)
@@ -73,15 +62,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 `
 )
 
-// link is a name in a table with the address it leads to; the name alone without one.
-func link(name, address string) string {
-	if name = freepicture.Cell(name); address != "" {
-		name = "[" + name + "](" + address + ")"
-	}
-	return name
-}
-
-// named are the sources of everything built in but the pictures, each once and by name.
+// named are the sources of everything built in but the pictures.
 func named(all packed.All) (out []cited.Source) {
 	for _, w := range Words(all) {
 		out = append(out, w.From)
@@ -97,26 +78,11 @@ func named(all packed.All) (out []cited.Source) {
 	for _, b := range all.Laboratory.Beams {
 		out = append(out, b.From)
 	}
-	slices.SortFunc(out, func(a, b cited.Source) int {
-		return cmp.Or(cmp.Compare(a.Name, b.Name), cmp.Compare(a.Address, b.Address))
-	})
-	return slices.CompactFunc(out, func(a, b cited.Source) bool { return a.Name == b.Name && a.Address == b.Address })
+	return out
 }
 
 // Credits are the sources of everything built in with whoever made the pictures, as SOURCES.md
 // says it (FR-003, FR-004).
 func Credits(all packed.All) string {
-	var shots, articles, pages strings.Builder
-	for _, s := range Shots(all) {
-		fmt.Fprintf(&shots, "| %s | %s | %s | %s |\n", freepicture.Cell(s.Name), link(s.File, s.Address), freepicture.Cell(s.Maker), link(s.Licence, s.LicenceAddress))
-	}
-	for _, s := range named(all) {
-		if title, ok := strings.CutPrefix(s.Name, cited.FromWiki); ok {
-			fmt.Fprintf(&articles, "- %s\n", link(title, s.Address))
-			continue
-		}
-		at, _ := freepicture.Licence(s.Licence)
-		fmt.Fprintf(&pages, "| %s | %s |\n", link(s.Name, s.Address), link(s.Licence, at))
-	}
-	return photographsHead + shots.String() + articlesHead + articles.String() + pagesHead + pages.String()
+	return sources.Credited(sources.Heads{Photographs: photographsHead, Articles: articlesHead, Pages: pagesHead}, Shots(all), named(all))
 }

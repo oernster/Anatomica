@@ -6,6 +6,7 @@ import (
 
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/testkit/atlaskit"
 	"remarkablepro-common/ui/atlas"
 
 	"anatomica/internal/application"
@@ -22,7 +23,7 @@ func (p drawn) Moment(h worded.Head, of application.MomentPage, says string) atl
 }
 
 // harveys is the page of the moment of Harvey's book.
-var harveys = application.Page{Subject: application.Timeline, Timeline: application.TimelineAt{View: application.OneMoment, Moment: "harvey-the-blood-goes-round"}}
+var harveys = application.Page{Subject: application.Timeline, Timeline: application.TimelineAt{View: application.OneMoment, TimesAt: worded.TimesAt{Moment: "harvey-the-blood-goes-round"}}}
 
 // FR-001, FR-008: one of the pages of the moments opens, turns with the tablet and leads back to the front page.
 func TestTimelineOpens(t *testing.T) {
@@ -73,4 +74,15 @@ func TestTheWaysFromAMoment(t *testing.T) {
 		r.Does(c.act, c.at)
 		r.Sees(c.sees)
 	}
+}
+
+// FR-066: the list stays at the dates it was turned to when its lines change.
+func TestTheDatesStayWhenTheLinesChange(t *testing.T) {
+	t.Parallel()
+	const europe = 0
+	r := opened(t, application.Timeline)
+	r.DatesStay(paint.SeeMoment,
+		atlaskit.Retimed{Act: paint.LayBySort, All: true, Say: "by sort true"}, atlaskit.Retimed{Act: paint.LayByPlace, All: true, Say: "by sort false"},
+		atlaskit.Retimed{Act: paint.ChooseLine, At: europe, Say: "timeline: "}, atlaskit.Retimed{Act: paint.ChooseLine, At: europe, All: true, Say: "timeline: 89 listed"},
+	)
 }

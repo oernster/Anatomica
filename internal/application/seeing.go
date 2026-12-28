@@ -7,6 +7,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"anatomica/internal/domain/seeing"
 	"anatomica/internal/domain/things"
@@ -145,7 +146,7 @@ func (d *Desk) TheWay() WayPage {
 	}
 	page := WayPage{ID: w.ID, Given: Given}
 	for _, s := range w.Says {
-		page.Says = append(page.Says, WaySays{Tells: capital(s.Tells), Words: strings.Join(s.Words.Sentences, " ")})
+		page.Says = append(page.Says, WaySays{Tells: text.Capital(s.Tells), Words: strings.Join(s.Words.Sentences, " ")})
 	}
 	var leads []things.Ref
 	for _, r := range w.Leads {
@@ -158,11 +159,6 @@ func (d *Desk) TheWay() WayPage {
 	}
 	page.Leads = d.Ways(leads)
 	return page
-}
-
-// capital is words with a large letter first.
-func capital(words string) string {
-	return strings.ToUpper(words[:min(1, len(words))]) + words[min(1, len(words)):]
 }
 
 // TermPage is the page of a word of anatomists: what sort of word it is, what its source says of it
@@ -183,7 +179,7 @@ func (d *Desk) TheTerm() TermPage {
 	if t == nil {
 		t = &d.Seeing.Terms.All()[0]
 	}
-	page := TermPage{Reads: t.Article != "", Sort: capital(t.Sort)}
+	page := TermPage{Reads: t.Article != "", Sort: text.Capital(t.Sort)}
 	if i := slices.IndexFunc(termSorts, func(s termSort) bool { return s.sort == t.Sort }); i >= 0 {
 		page.Sort = termSorts[i].one
 	}

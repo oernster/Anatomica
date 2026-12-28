@@ -56,7 +56,7 @@ type rig struct {
 }
 
 func newRig(t *testing.T) *rig {
-	return &rig{Rig: atlaskit.NewRig(t), own: testkit.NewOwn(), store: &commonkit.Kept[worded.State[application.Page]]{}, picture: testkit.Picture}
+	return &rig{Rig: atlaskit.NewRig(t), own: testkit.NewOwn(), store: &commonkit.Kept[worded.State[application.Page]]{}, picture: commonkit.Picture}
 }
 
 // start runs the app until the test ends.

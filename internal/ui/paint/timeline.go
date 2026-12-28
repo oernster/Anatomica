@@ -31,6 +31,11 @@ func (p *Painter) Timeline(h worded.Head, of application.TimelinePage, page int)
 	return s.Finish(h)
 }
 
+// FirstListed is the place among all the moments of the first on a page of the list.
+func (p *Painter) FirstListed(of application.TimelinePage, page int) int {
+	return p.g.Timeline.Times.FirstOn(of.Times, page)
+}
+
 // Moment draws one moment (FR-067): what stands beside it is a plate or a portrait with its own
 // name under it.
 func (p *Painter) Moment(h worded.Head, of application.MomentPage, says string) atlas.Drawn {
