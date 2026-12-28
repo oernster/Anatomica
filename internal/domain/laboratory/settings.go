@@ -11,6 +11,19 @@ type Dial struct {
 // To is the nearest setting to v that the dial has: past a limit it is the limit (FR-087).
 func (d Dial) To(v int) int { return min(max(v, d.Least), d.Most) }
 
+// Next is the setting a tap from v up or down goes to: the nearest that whole taps from nought reach. A
+// limit between two of them is one tap from the nearer (FR-087).
+func (d Dial) Next(v, way int) int {
+	past := (v%d.Tap + d.Tap) % d.Tap
+	switch {
+	case way > 0:
+		return d.To(v - past + d.Tap)
+	case past > 0:
+		return d.To(v - past)
+	}
+	return d.To(v - d.Tap)
+}
+
 // Has says that v is within the limits.
 func (d Dial) Has(v int) bool { return d.To(v) == v }
 
@@ -56,6 +69,13 @@ var (
 	LowUnits          = Dial{0, 5, 20, 1, 1}
 	HighUnits         = Dial{30, 60, 100, 5, 1}
 	CyclesEachMinute  = Dial{1, 10, 60, 1, 1}
+	DissolvedMoles    = Dial{0, 100, 200, 5, 1} // a cubic metre, as are those of the membrane
+	SolutionCelsius   = Dial{0, 25, 50, 1, 1}
+	ParticlesEach     = Dial{1, 1, 3, 1, 1}
+	OutsideMoles      = Dial{1, 100, 200, 5, 1} // with none on one side there is no potential
+	InsideMoles       = Dial{1, 10, 200, 5, 1}
+	IonCharge         = Dial{-2, 1, 2, 1, 1} // never nought
+	MembraneCelsius   = Dial{0, 25, 50, 1, 1}
 )
 
 // The settings of the experiments, each in the steps of its dial.
@@ -69,6 +89,8 @@ type (
 	HeatSet      struct{ Warm, Cool, Conductivity, Thickness, Convection, Emissivity int }
 	BindingSet   struct{ Pressure, Half, Steepness int }
 	PumpSet      Pump // its steps are its units
+	OsmosisSet   struct{ Dissolved, Temperature, Particles int }
+	MembraneSet  struct{ Outside, Inside, Charge, Temperature int }
 )
 
 // The settings of the first start, which Reset gives back (FR-086).
@@ -82,6 +104,8 @@ var (
 	FirstHeat      = HeatSet{WarmCelsius.First, CoolCelsius.First, ConductingTenths.First, WallMillimetres.First, ConvectingWatts.First, EmittingHundreds.First}
 	FirstBinding   = BindingSet{PressureUnits.First, HalfwayUnits.First, SteepTenths.First}
 	FirstPump      = PumpSet{FullestUnits.First, EmptiestUnits.First, LowUnits.First, HighUnits.First, CyclesEachMinute.First}
+	FirstOsmosis   = OsmosisSet{DissolvedMoles.First, SolutionCelsius.First, ParticlesEach.First}
+	FirstMembrane  = MembraneSet{OutsideMoles.First, InsideMoles.First, IonCharge.First, MembraneCelsius.First}
 )
 
 // Holds says that every setting is within its limits. A set with nothing in it does not hold.
@@ -150,6 +174,14 @@ func (s PumpSet) Holds() bool {
 	return FullestUnits.Has(s.Fullest) && EmptiestUnits.Has(s.Emptiest) && LowUnits.Has(s.Low) && HighUnits.Has(s.High) && CyclesEachMinute.Has(s.Cycles)
 }
 
+func (s OsmosisSet) Holds() bool {
+	return DissolvedMoles.Has(s.Dissolved) && SolutionCelsius.Has(s.Temperature) && ParticlesEach.Has(s.Particles)
+}
+
+func (s MembraneSet) Holds() bool {
+	return OutsideMoles.Has(s.Outside) && InsideMoles.Has(s.Inside) && IonCharge.Has(s.Charge) && s.Charge != 0 && MembraneCelsius.Has(s.Temperature)
+}
+
 // Tube is what the settings describe. So are the others below.
 func (s TubeSet) Tube() Tube {
 	return Tube{
@@ -203,3 +235,13 @@ func (s BindingSet) Carrier() Carrier {
 }
 
 func (s PumpSet) Pump() Pump { return Pump(s) }
+
+func (s OsmosisSet) Solution() Solution {
+	return Solution{Particles: s.Particles, Dissolved: MolesPerCubic(DissolvedMoles.SI(s.Dissolved)), Warm: Kelvin(SolutionCelsius.SI(s.Temperature)) + CelsiusNought}
+}
+
+func (s MembraneSet) Membrane() Membrane {
+	return Membrane{
+		Outside: MolesPerCubic(OutsideMoles.SI(s.Outside)), Inside: MolesPerCubic(InsideMoles.SI(s.Inside)), Charge: s.Charge, Warm: Kelvin(MembraneCelsius.SI(s.Temperature)) + CelsiusNought,
+	}
+}

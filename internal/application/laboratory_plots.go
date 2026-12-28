@@ -4,8 +4,10 @@ import "remarkablepro-common/application/atlas"
 
 // Plot is what the chart of an experiment has beside one curve: more lines than one, a loop
 // with its words inside it or a point for which there is no figure. What has no words is not there.
+// Nought says that a line goes across at 0.
 type Plot struct {
 	Lines  []ChartLine
+	Nought bool
 	Loop   string
 	Untold atlas.ChartPoint
 }
@@ -20,6 +22,9 @@ const (
 	OfRays
 	OfTheCarrier
 	OfAnEvenOne // a carrier with a steepness of 1
+	OfTheChosen // of the reader's own setting, among others that differ in that alone
+	OfAnother
+	OfAnotherCharge
 )
 
 // ChartLine is one of several, in pieces. Its name stands by the place across that At says. Own is

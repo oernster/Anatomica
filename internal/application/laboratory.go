@@ -29,6 +29,8 @@ const (
 	HeatBench
 	BindingBench
 	PumpBench
+	OsmosisBench
+	MembraneBench
 	laboratoryViews
 )
 
@@ -36,7 +38,7 @@ const (
 var benches = map[string]LaboratoryView{
 	laboratory.TubeID: TubeBench, laboratory.LeverID: LeverBench, laboratory.LensID: LensBench, laboratory.DiffusionID: SheetBench,
 	laboratory.ScannerID: ScannerBench, laboratory.RodID: RodBench, laboratory.HeatID: HeatBench, laboratory.BindingID: BindingBench, laboratory.PumpID: PumpBench,
-	laboratory.HounsfieldID: HounsfieldChart,
+	laboratory.OsmosisID: OsmosisBench, laboratory.MembraneID: MembraneBench, laboratory.HounsfieldID: HounsfieldChart,
 }
 
 // LaboratoryAt is where the reader is among the experiments, with the settings of each; also among
@@ -53,6 +55,8 @@ type LaboratoryAt struct {
 	Heat      laboratory.HeatSet
 	Binding   laboratory.BindingSet
 	Pump      laboratory.PumpSet
+	Osmosis   laboratory.OsmosisSet
+	Membrane  laboratory.MembraneSet
 }
 
 func (at LaboratoryAt) shown() things.Ref {
@@ -99,6 +103,12 @@ func (at LaboratoryAt) mended() LaboratoryAt {
 	if !at.Pump.Holds() {
 		at.Pump = laboratory.FirstPump
 	}
+	if !at.Osmosis.Holds() {
+		at.Osmosis = laboratory.FirstOsmosis
+	}
+	if !at.Membrane.Holds() {
+		at.Membrane = laboratory.FirstMembrane
+	}
 	return at
 }
 
@@ -124,6 +134,10 @@ func (at LaboratoryAt) with(from LaboratoryAt) LaboratoryAt {
 		at.Binding = kept(from.Binding, at.Binding)
 	case PumpBench:
 		at.Pump = kept(from.Pump, at.Pump)
+	case OsmosisBench:
+		at.Osmosis = kept(from.Osmosis, at.Osmosis)
+	case MembraneBench:
+		at.Membrane = kept(from.Membrane, at.Membrane)
 	case OneWay:
 		at.Way = from.Way
 	case OneTerm:
@@ -198,5 +212,5 @@ func (t laboratoryTopic) Behind() (heading string, words []string) {
 	for _, b := range t.Desk.Laboratory.Beams {
 		of = append(of, cited.Words{From: b.From})
 	}
-	return t.behind(of, "Every result is worked out on the tablet by the formula on its page. Each is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier or pump; none is of a body.", "The ways of seeing and the terms are told in whole sentences of the sources named here.")
+	return t.behind(of, "Every result is worked out on the tablet by the formula on its page. Each is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier, pump or membrane; none is of a body.", "The ways of seeing and the terms are told in whole sentences of the sources named here.")
 }

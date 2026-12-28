@@ -28,8 +28,8 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 ```
 internal/domain/
   things                    the kinds of thing with a page and how one names another
-  body                      the structures and how they differ, the systems, the regions and the views
-                            of the models
+  body                      the structures and how they differ, the systems, the regions, the views of
+                            the models and what a quiz may ask for
   tissues                   the tissues, cells, cell parts and molecules with their micrographs
   processes                 how the body works, by group
   history                   the moments, the people and the plates
@@ -47,7 +47,8 @@ internal/ui/
   app                       those pages in the shared run loop: what each tap does
   shot                      one of each screen in both layouts
 cmd/anatomica              the composition root
-cmd/packanatomica          holds the data to its published sources; makes the photographs
+cmd/packanatomica          holds the data to its published sources; makes the photographs and measures
+                            what a quiz may ask for
 cmd/genicon                 the launcher icon, from assets/app-icon.png
 cmd/screenshot              writes the screens as pictures; holds the golden images
 files.go                    the files built in from the repository's root
@@ -66,6 +67,11 @@ The lists stand in `packed/data`. `cmd/packanatomica` holds every sentence in th
 at the version recorded beside it; it makes the photographs and SOURCES.md. The app reads what is
 built in once, at its start; `packed.Load` refuses data that points at something Anatomica does not
 hold.
+
+`quiz.json` is the one list no hand keeps. The same command measures, in the pictures of the models as
+large as each layout shows them, which structures have room for a finger; a test measures again and
+compares. The question showing stands in the Desk beside the page and never in it, so nothing of a
+quiz can reach what is kept. Which one comes next is picked by a function handed in at the start.
 
 ### 3.2 A subject
 

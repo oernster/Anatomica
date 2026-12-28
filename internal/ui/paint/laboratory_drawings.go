@@ -33,6 +33,10 @@ func (s *sheet) drawn(of any, r image.Rectangle) {
 		s.bindingDrawn(of, r)
 	case application.PumpDrawing:
 		s.pumpDrawn(of, r)
+	case application.OsmosisDrawing:
+		s.osmosisDrawn(of, r)
+	case application.MembraneDrawing:
+		s.membraneDrawn(of, r)
 	}
 }
 

@@ -2,7 +2,7 @@ package laboratory
 
 import "testing"
 
-// later are the values of the four experiments that stand after the scanner, as testdata has them.
+// later are the values of the experiments that stand after the scanner, as testdata has them.
 type later struct {
 	Rod []struct {
 		Case                                  string
@@ -22,6 +22,16 @@ type later struct {
 		Case string
 		Pump
 		Moved, Work, EachMinute int
+	}
+	Osmosis []struct {
+		Case                      string
+		Particles                 int
+		Dissolved, Warm, Pressure number
+	}
+	Membrane []struct {
+		Case                      string
+		Charge                    int
+		Outside, Inside, Warm, MV number
 	}
 }
 

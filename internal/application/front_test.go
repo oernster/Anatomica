@@ -44,7 +44,7 @@ func TestTheStructureOfTheDay(t *testing.T) {
 func TestNoStructureOfTheDay(t *testing.T) {
 	t.Parallel()
 	from := testkit.Sources()
-	from.Body = body.New(nil, nil, nil, from.Body.Views.All(), nil)
+	from.Body = body.New(nil, nil, nil, from.Body.Views.All(), nil, nil)
 	d := Open(from, testkit.NewOwn().Kept(), &commonkit.Kept[atlas.State[Page]]{}, &commonkit.Notebooks[string]{}, &commonkit.Log{})
 	same(t, "the day", d.TheFront().Day.ID, "")
 }

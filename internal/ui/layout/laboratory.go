@@ -19,7 +19,7 @@ type Laboratory struct {
 	Hounsfield Hounsfield
 }
 
-// Card is that of an experiment: its drawing over or beside its name and its question, which stand
+// Card is that of an experiment: its drawing beside its name and its question, which stand
 // about the middle of Words.
 type Card struct{ Box, Art, Words image.Rectangle }
 
@@ -106,23 +106,20 @@ func (g *Geometry) Bench(n int, abreast bool) Bench {
 // cards are the experiments with the chart beside them.
 func (g *Geometry) cards() (out []Card) {
 	const (
-		gap, overStrip                = 20, 110 // the cards reach where other pages have their buttons
-		in, over, words, inside       = 34, 40, 230, 12
-		tallIn, tallOver, art, beside = 26, 46, 300, 24
-		more, fewer                   = 5, 2
+		gap, overStrip           = 20, 110 // the cards reach where other pages have their buttons
+		in, over, inside         = 26, 40, 12
+		wideArt, tallArt, beside = 260, 300, 14
+		wideAcross, wideDown     = 3, 4
+		tallAcross, tallDown     = 2, 6
 	)
 	x, w := g.Across()
-	across, down := fewer, more
+	across, down, art := tallAcross, tallDown, tallArt
 	if g.Wide() {
-		across, down = more, fewer
+		across, down, art = wideAcross, wideDown, wideArt
 	}
 	for _, b := range atlas.Grid(image.Rect(x, atlas.PageTop, x+w, g.End()+overStrip), across, down, gap) {
-		c := Card{Box: b, Art: rect(b.Min.X+tallIn, b.Min.Y+tallOver, art, b.Dy()-tallOver-tallOver)}
+		c := Card{Box: b, Art: rect(b.Min.X+in, b.Min.Y+over, art, b.Dy()-over-over)}
 		c.Words = image.Rect(c.Art.Max.X+beside, b.Min.Y, b.Max.X-inside, b.Max.Y)
-		if g.Wide() {
-			c.Words = image.Rect(b.Min.X+inside, b.Max.Y-words, b.Max.X-inside, b.Max.Y)
-			c.Art = image.Rect(b.Min.X+in, b.Min.Y+over, b.Max.X-in, c.Words.Min.Y-inside)
-		}
 		out = append(out, c)
 	}
 	return out

@@ -23,7 +23,7 @@ func TestThePagesOfTheBody(t *testing.T) {
 		}
 		whole := append([]image.Rectangle{b.Figure}, b.Layers...)
 		for what, parts := range map[string][]image.Rectangle{
-			"a layer": append(whole, b.Sides...), "a region": b.Region.Cards, "a list": b.List.Rows, "the origin": {b.Origin[0].Box, b.Origin[1].Box},
+			"a layer": append(whole, b.Sides...), "a region": b.Region.Cards, "a list": b.List.Rows, "the origin": {b.Origin[0].Box, b.Origin[1].Box}, "the quiz": append([]image.Rectangle{b.Quiz.Figure, rect(b.Quiz.Names.X, b.Quiz.Top, b.Quiz.Names.Room, b.Quiz.Foot-b.Quiz.Top)}, b.Quiz.Sorts...),
 		} {
 			for i, r := range parts {
 				if !r.In(image.Rect(x, 0, x+w, g.End())) {

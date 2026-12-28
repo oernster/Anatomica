@@ -102,6 +102,24 @@ var experiments = [laboratoryViews]experiment{
 		ideal:    "An ideal pump. A heart’s loop is curved; this tells nothing of how well a heart does.",
 		from:     FullestKnob, to: CyclesKnob,
 	},
+	OsmosisBench: {
+		name: "Osmosis", asks: "What pressure stops the water?",
+		credit:   "Formula: Membranes 13 (2023) 427, doi 10.3390/membranes13040427, CC BY 4.0. R: NIST.",
+		formulas: [][]string{{"Π = i c R T"}},
+		letters:  "Π osmotic pressure, i particles from each unit dissolved, c what is dissolved, R gas constant, T temperature in kelvin",
+		granted:  "Very little dissolved; a sheet that lets water through and nothing else; each unit falls apart fully. With more dissolved the formula drifts off.",
+		ideal:    "An ideal sheet. It tells nothing of fluids given to people nor of a living cell, whose wall leaks and pumps.",
+		from:     DissolvedKnob, to: ParticlesKnob,
+	},
+	MembraneBench: {
+		name: "Membrane", asks: "What potential holds the balance?",
+		credit:   "Formula: eLife 11 (2022) e68541, doi 10.7554/eLife.68541, CC BY 4.0. Constants R and F: NIST.",
+		formulas: [][]string{{"E = (R T / (z F)) ln(cₒ / cᵢ)"}},
+		letters:  "E inside against outside, R gas constant, T temperature in kelvin, z charge, F Faraday constant, cₒ and cᵢ outside and inside",
+		granted:  "One kind of ion, at balance. With none of it on one side the formula has no answer, so each side starts at " + OutsideKnob.plain(laboratory.OutsideMoles.Least) + ".",
+		ideal:    "One made-up ion. It is not the potential of a living cell, which several ions pass at once; it tells nothing of a nerve’s signal nor of fluids given to people.",
+		from:     OutsideKnob, to: MembraneKnob,
+	},
 	HounsfieldChart: {
 		name: "One material, many numbers", asks: "Is there one number for bone?",
 		credit: "Data: NSRDS-NBS 29, 1969. Formula: doi 10.1371/journal.pone.0208820, CC0.",
@@ -109,7 +127,7 @@ var experiments = [laboratoryViews]experiment{
 }
 
 // Benches are the experiments in their order; the chart beside the scanner is none of them.
-var Benches = []LaboratoryView{TubeBench, LeverBench, LensBench, SheetBench, ScannerBench, RodBench, HeatBench, BindingBench, PumpBench}
+var Benches = []LaboratoryView{TubeBench, LeverBench, LensBench, SheetBench, ScannerBench, RodBench, HeatBench, BindingBench, PumpBench, OsmosisBench, MembraneBench}
 
 // Name is what the buttons to an experiment call it.
 func (v LaboratoryView) Name() string { return experiments[v].name }

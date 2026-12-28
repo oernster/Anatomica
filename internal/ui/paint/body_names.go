@@ -108,7 +108,6 @@ func (p *Painter) marked(of application.BodyPage, piece, in image.Rectangle) (si
 	if piece.Empty() {
 		piece = image.Rectangle{Max: r.parts.Rect.Size()}
 	}
-	scale := float64(in.Dx()) / float64(piece.Dx())
 	mid := piece.Min.X + piece.Dx()/2
 	left, right := image.Rect(piece.Min.X, piece.Min.Y, mid, piece.Max.Y), image.Rect(mid, piece.Min.Y, piece.Max.X, piece.Max.Y)
 	all := marksOf(r.parts, piece, append(asked(of.Left, left), asked(of.Right, right)...))
@@ -120,10 +119,15 @@ func (p *Painter) marked(of application.BodyPage, piece, in image.Rectangle) (si
 		if i >= len(of.Left) {
 			side, names, n = 1, of.Right, i-len(of.Left)
 		}
-		to := in.Min.Add(image.Pt(int(float64(m.at.X-piece.Min.X)*scale), int(float64(m.at.Y-piece.Min.Y)*scale)))
-		sides[side] = append(sides[side], marked{name: names[n].Name, to: to, at: i})
+		sides[side] = append(sides[side], marked{name: names[n].Name, to: standing(m.at, piece, in), at: i})
 	}
 	return sides
+}
+
+// standing is where a point of a piece of a picture that stands at in is on the page.
+func standing(at image.Point, piece, in image.Rectangle) image.Point {
+	scale := float64(in.Dx()) / float64(piece.Dx())
+	return in.Min.Add(image.Pt(int(float64(at.X-piece.Min.X)*scale), int(float64(at.Y-piece.Min.Y)*scale)))
 }
 
 // asked are the parts of some names, each sought first in one half of the picture.
@@ -134,18 +138,28 @@ func asked(of []application.Beside, half image.Rectangle) (out []mark) {
 	return out
 }
 
-// beside writes one name at the edge of the figure out to its side with the line to its part.
+// beside writes one name at the edge of the figure out to its side, which is a place to tap, joined to
+// its part.
 func (s *sheet) beside(m marked, c atlas.Column, side int) {
-	const halo, line, round, edge = 9, 4, 8, 4
-	anchor, box := canvas.Start, image.Rect(c.X, m.y-besideTall/2, c.X+c.Room, m.y+besideTall/2)
+	box := image.Rect(c.X, m.y-besideTall/2, c.X+c.Room, m.y+besideTall/2)
 	if side < 0 {
-		anchor, box = canvas.End, box.Sub(image.Pt(c.Room, 0))
+		box = box.Sub(image.Pt(c.Room, 0))
+	}
+	anchor := canvas.Start
+	if side < 0 {
+		anchor = canvas.End
 	}
 	s.InTwo(m.name, image.Pt(c.X, m.y), c.Room, besidePx, canvas.SansBold, anchor)
+	s.joined(m, c, side)
+	s.Spot(box, OpenBeside, m.at)
+}
+
+// joined is the line from a name to its part.
+func (s *sheet) joined(m marked, c atlas.Column, side int) {
+	const halo, line, round, edge = 9, 4, 8, 4
 	way := m.way(c, side)
 	screens.Strokes(s.Canvas, theme.White, halo, way)
 	screens.Strokes(s.Canvas, theme.Black, line, way)
 	s.Disc(float64(m.to.X), float64(m.to.Y), round+edge/2, theme.Black)
 	s.Disc(float64(m.to.X), float64(m.to.Y), round-edge/2, theme.White)
-	s.Spot(box, OpenBeside, m.at)
 }

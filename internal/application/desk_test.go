@@ -62,7 +62,7 @@ func TestTheSubjects(t *testing.T) {
 		same(t, "its title", d.Head().Title, titled(s)[0])
 		said = append(said, s.String()+": "+of.Under[i])
 	}
-	same(t, "the tiles", strings.Join(said, "; "), "Body: layer by layer; Systems: 399 structures; Tissues and cells: to the molecule; How it works: 104 processes; Timeline: 89 moments; People: 48 of them; Plates: 40 old pictures; Laboratory: 9 experiments")
+	same(t, "the tiles", strings.Join(said, "; "), "Body: layer by layer; Systems: 399 structures; Tissues and cells: to the molecule; How it works: 104 processes; Timeline: 89 moments; People: 48 of them; Plates: 40 old pictures; Laboratory: 11 experiments")
 }
 
 // FR-009: every start shows the front page, with the settings every experiment starts with.
@@ -72,7 +72,7 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 	same(t, "the first page", d.Page().Subject, Front)
 	same(t, "nothing stands round it", d.Head(), atlas.Head{})
 	same(t, "the experiments", d.Page().Laboratory, LaboratoryAt{Tube: laboratory.FirstTube, Lever: laboratory.FirstLever, Lens: laboratory.FirstLens, Diffusion: laboratory.FirstDiffusion, Scanner: laboratory.FirstScanner,
-		Rod: laboratory.FirstRod, Heat: laboratory.FirstHeat, Binding: laboratory.FirstBinding, Pump: laboratory.FirstPump})
+		Rod: laboratory.FirstRod, Heat: laboratory.FirstHeat, Binding: laboratory.FirstBinding, Pump: laboratory.FirstPump, Osmosis: laboratory.FirstOsmosis, Membrane: laboratory.FirstMembrane})
 	d.Show(Body)
 	d.Contents()
 	same(t, "back on it", d.Page().Subject, Front)

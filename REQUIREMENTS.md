@@ -117,7 +117,7 @@ The sources, measured on a computer on 2026-12-26:
 | Wikimedia Commons | Old plates | 40; nine carry a source's word that the plate, its book or its idea was wrong |
 | Wikimedia Commons | Photographs through the microscope | 109; the pages of 46 do not say whose tissue it is, those of 9 name no more than a mammal; 27 have a scale bar |
 | US National Institutes of Health, US Food and Drug Administration | How pictures of the body are made | 28 sentences on 6 ways of seeing |
-| Open papers and books, the National Bureau of Standards | The formulas of the laboratory | 11 experiments, 72 worked cases |
+| Open papers and books, the National Bureau of Standards | The formulas of the laboratory | 11 experiments, 67 worked cases |
 
 The counts are those of the research. What the app ships is counted again when its data are made.
 
@@ -552,7 +552,7 @@ Acceptance: the test of FR-013 runs over these pages.
 **FR-085 The experiments** (Must)
 Anatomica shall list the experiments of that release, each with a small drawing and one line on
 what it answers.
-Acceptance: 1.0.0 shows five and beside them the chart of FR-096; 1.1.0 shows nine.
+Acceptance: 1.0.0 shows five and beside them the chart of FR-096; 1.1.0 shows nine and 1.2.0 eleven.
 
 **FR-086 Every experiment** (Must)
 Anatomica shall show on every experiment its settings with their units, its result, a chart or a
@@ -614,8 +614,8 @@ that energy beside every such number; it shall give no number for a tissue.
 Acceptance: the chart runs from 2,646 at 40 keV to 876 at 150 keV; it says that the density was chosen by us.
 
 **FR-097 Not a body** (Must)
-Anatomica shall say on every experiment that it is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier
-or pump and what it does not tell of a vessel, a joint, an eye, a cell, a bone, blood, a heart or a person.
+Anatomica shall say on every experiment that it is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier,
+pump or membrane and what it does not tell of a vessel, a joint, an eye, a cell, a bone, blood, a heart or a person.
 Acceptance: inspection of the golden images.
 
 ### 3.11 Phases 2 and 3
@@ -644,8 +644,11 @@ Acceptance: the 11 worked cases agree with the reference values; a concentration
 
 **FR-103 A quiz** (Could, phase 3)
 Where the reader asks for a quiz, Anatomica shall name a structure and let the reader touch it in a model; it
-shall then show where it is. It keeps no marks.
-Acceptance: a test finds nothing written after the quiz.
+shall then show where it is with the words of its source. It asks for bones, for muscles, for the rest or
+for all and only for a structure with room for a finger in both layouts: a square of 24 pixels lies whole
+within a part of it. The page names nothing before the answer. It keeps no marks.
+Acceptance: a test finds nothing written after the quiz; every one of the 110 structures is asked for,
+answered and drawn in both layouts.
 
 **FR-104 A touch that misses** (Could, phase 3; the failure path of FR-103)
 If the reader touches another structure, then Anatomica shall name what was touched and show the one asked for.
@@ -749,7 +752,7 @@ disproportionate.
 | Magnification of a photograph | A scale bar or "size not known" | A magnification is true for one width only |
 | 25 to 40 moments | 89, 22 of them kept apart | The sources gave them |
 | Reading history | Not kept | Bookmarks serve that |
-| Quiz | Phase 3, without marks | Optional in the plan |
+| Quiz | Without marks | Optional in the plan |
 
 ## Appendix B: Open questions
 
@@ -849,6 +852,9 @@ disproportionate.
 | FR-097 | `application`: `TestTheExperiments` |
 | FR-100 | `domain/laboratory`: `TestRod`, `TestHeat`, `TestBinding`, `TestPump`, `TestTheCasesOfTheLater`, `TestSettingsThatBoundEachOther`; `application`: `TestTheLaterResults`, `TestTheRodsDrawing`, `TestTheHeatsPage`, `TestTheBindingsPage`, `TestThePumpsPage`, `TestSettingsHeldBack`; `tests/fit`: `TestEveryExperimentFitsAtItsLimits`, `TestEveryStepFits` |
 | FR-101 | `domain/body`: `TestWhatDiffers`; `application`: `TestHowBodiesDiffer`, `TestASortOfDifferences`; `infrastructure/packed`: `TestHowBodiesDiffer`; `ui/app`: `TestTheWaysToHowBodiesDiffer`; `tests/fit`: `TestHowBodiesDifferFits`, `TestEveryStructureFits` |
+| FR-102 | `domain/laboratory`: `TestOsmosis`, `TestMembrane`, `TestTheMembraneRefuses`, `TestTheCasesOfOsmosisAndMembrane`; `application`: `TestOsmosisAndMembrane`, `TestTheSolutionsDrawing`, `TestTheMembranesDrawing`, `TestTheLinesOfTheTwo`, `TestTheMembranesLinesAreNamedApart`, `TestTheChargeHasNoNought`; `tests/fit`: `TestEveryExperimentFitsAtItsLimits` |
+| FR-103 | `domain/body`: `TestWhatAQuizAsksFor`; `application`: `TestEveryQuestion`, `TestTheSortsOfAQuiz`, `TestAQuizKeepsNothing`; `infrastructure/sources`: `TestTheLargestSquares`, `TestWhatMayBeTouched`; `cmd/packanatomica`: `TestTheQuizIsUpToDate`; `ui/app`: `TestAQuiz`, `TestLeavingAQuiz`; `tests/fit`: `TestTheQuizFits` |
+| FR-104 | `application`: `TestTheAnswers`, `TestAPartOfNoStructure`; `tests/fit`: `TestTheQuizFits` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-START-001 | by hand on the tablet |
 | NFR-ACCURATE-001 | `cmd/packanatomica` against the sources themselves |

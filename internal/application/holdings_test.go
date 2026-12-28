@@ -35,7 +35,7 @@ func TestEverythingHasItsPage(t *testing.T) {
 		same(t, "the way to it", d.Page(), before)
 	}
 	// What the search has to find, by the counts of the requirements.
-	const all = 7 + 12 + 399 + 163 + 104 + 89 + 48 + 40 + 10 + 6 + 129
+	const all = 7 + 12 + 399 + 163 + 104 + 89 + 48 + 40 + 12 + 6 + 129
 	same(t, "how many there are", len(seen), all)
 }
 

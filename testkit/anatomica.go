@@ -28,8 +28,10 @@ func Sources() application.Sources { return loaded() }
 // Today is the day of every test.
 var Today = dates.Date{Year: 2026, Month: time.December, Day: 27}
 
-// Own is the tablet's clock, which a test may set, with what the reader chose for good.
+// Own is the tablet's clock, which a test may set, with what the reader chose for good. Picks is
+// what a quiz picks each time, as far as there are so many.
 type Own struct {
+	Picks   int
 	Day     dates.Date
 	Choices *commonkit.Kept[application.Choice]
 }
@@ -41,7 +43,7 @@ func NewOwn() *Own {
 
 // Kept is it as the desk is given it.
 func (o *Own) Kept() application.Own {
-	return application.Own{Today: func() dates.Date { return o.Day }, Choices: o.Choices}
+	return application.Own{Today: func() dates.Date { return o.Day }, Choices: o.Choices, Pick: func(n int) int { return min(o.Picks, n-1) }}
 }
 
 // Picture stands for a photograph: a plain grey one, so that a photograph changed or added

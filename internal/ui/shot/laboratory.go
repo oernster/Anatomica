@@ -21,6 +21,13 @@ func laboratoryShots(add adds, p *paint.Painter, d *application.Desk) {
 	}
 	add("binding-untold", p.Experiment(d.Head(), d.TheExperiment()))
 	d.ResetExperiment()
+	d.SeeExperiment(application.MembraneBench)
+	for range application.Places { // less outside than inside, so that all turns round
+		d.Change(application.OutsideKnob, -1)
+		d.Change(application.InsideKnob, 1)
+	}
+	add("membrane-less", p.Experiment(d.Head(), d.TheExperiment()))
+	d.ResetExperiment()
 	d.SeeHounsfield()
 	add("hounsfield", p.Hounsfield(d.Head(), d.TheHounsfield()))
 }

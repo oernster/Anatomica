@@ -257,7 +257,7 @@ func TestWordsOfTheLaboratory(t *testing.T) {
 			t.Error("a state has no words")
 		}
 	}
-	if len(Experiments) != 10 {
+	if len(Experiments) != 12 {
 		t.Errorf("%d experiments", len(Experiments))
 	}
 }

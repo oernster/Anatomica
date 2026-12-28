@@ -118,10 +118,11 @@ command makes the photographs and `SOURCES.md`:
 go run ./cmd/packanatomica
 ```
 
-It changes none of the lists; it stops at whatever its source does not hold and says which. Every
+It changes none of the lists but `quiz.json`, which it makes; it stops at whatever its source does not hold and says which. Every
 answer is kept in `build\sources`, about 190 MB, so a second run asks for nothing twice. The
 first asks slowly, as the sites wish. `-kept` asks no site at all: what is not in that folder is
-then a failure. One part can be done alone: `articles`, `pages`, `photographs` or `credits`:
+then a failure. One part can be done alone: `articles`, `pages`, `photographs`,
+`quiz` or `credits`. Do `quiz` after a change to the pictures of the models or to the quiz's page:
 
 ```powershell
 go run ./cmd/packanatomica -only photographs

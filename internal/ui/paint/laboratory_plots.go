@@ -23,11 +23,14 @@ type lineStyle struct {
 
 // lineStyles are those of the lines by what they are of, so that no two differ in their hue alone.
 var lineStyles = [...]lineStyle{
-	application.OfAWall:      {hue: theme.Ways[application.OfAWall], wide: 8},
-	application.OfAir:        {hue: theme.Ways[application.OfAir], wide: 8, dashes: atlas.Dashes{On: 26, Off: 14}},
-	application.OfRays:       {hue: theme.Ways[application.OfRays], wide: 8, dashes: atlas.Dashes{On: 6, Off: 14}},
-	application.OfTheCarrier: {hue: theme.Black, wide: 9},
-	application.OfAnEvenOne:  {hue: theme.Even, wide: 7},
+	application.OfAWall:         {hue: theme.Ways[application.OfAWall], wide: 8},
+	application.OfAir:           {hue: theme.Ways[application.OfAir], wide: 8, dashes: atlas.Dashes{On: 26, Off: 14}},
+	application.OfRays:          {hue: theme.Ways[application.OfRays], wide: 8, dashes: atlas.Dashes{On: 6, Off: 14}},
+	application.OfTheCarrier:    {hue: theme.Black, wide: 9},
+	application.OfAnEvenOne:     {hue: theme.Even, wide: 7},
+	application.OfTheChosen:     {hue: theme.Black, wide: 9},
+	application.OfAnother:       {hue: theme.Black, wide: 5},
+	application.OfAnotherCharge: {hue: theme.Another, wide: 5, dashes: atlas.Dashes{On: 16, Off: 12}},
 }
 
 // brokenOff are the dashes of a line where its formula is poor.
@@ -70,6 +73,10 @@ func (s *sheet) stroked(style lineStyle, line [][2]float64) {
 // linesPlotted draws several lines, each named beside it, with the reader's own points on them.
 func (s *sheet) linesPlotted(c atlas.Scales, of application.ExperimentPage) {
 	const inside, own, edge, hollow, rim = 6, 12, 4, 17, 5
+	if of.Plot.Nought {
+		across := c.Along([2]float64{c.Across.From, 0}, [2]float64{c.Across.To, 0})
+		s.Line(across[0][0], across[0][1], across[1][0], across[1][1], edge, theme.Black)
+	}
 	crowd := &atlas.Crowd{Room: c.Box.Inset(inside)}
 	for _, l := range of.Plot.Lines {
 		for _, piece := range l.Pieces {
@@ -110,12 +117,12 @@ func (s *sheet) linesPlotted(c atlas.Scales, of application.ExperimentPage) {
 		s.Beside(crowd, p.Says, c.To(p.At), plotPx, canvas.SansBold, besidePlot...)
 	}
 	crowd.Points = nil // a name is of a line and not of a point
-	for _, l := range of.Plot.Lines {
+	for i, l := range of.Plot.Lines {
 		var own, others [][2]float64
-		for _, one := range of.Plot.Lines {
+		for n, one := range of.Plot.Lines {
 			for _, piece := range one.Pieces {
 				line := closely(c.Along(piece.Of...))
-				if one.Of == l.Of {
+				if n == i {
 					own = append(own, line...)
 				} else {
 					others = append(others, line...)

@@ -78,6 +78,7 @@ func (l lists) check() error {
 	l.unique(&f)
 	l.ofTheBody(&f, there)
 	l.differ(&f, there)
+	l.quiz(&f, there)
 	l.ofTheTissues(&f, there)
 	l.ofHistory(&f, there)
 	for _, v := range l.processes {
@@ -154,6 +155,18 @@ func (l lists) differ(f *faults, there map[things.Kind]names) {
 		f.need("a difference", there[things.Structure], v.Of)
 		f.need(v.Of, sorts, v.Sort)
 		f.unless(v.Sort != "" && len(v.Words.Sentences) == 1 && v.Share >= 0 && v.Share <= all, v.Of, "no sort, no one sentence or no share there is")
+	}
+}
+
+// quiz holds each question to a structure that its picture has.
+func (l lists) quiz(f *faults, there map[things.Kind]names) {
+	views := map[string]body.View{}
+	for _, v := range l.views {
+		views[v.ID] = v
+	}
+	for _, a := range l.asks {
+		v := views[a.View]
+		f.unless(a.Structure != "" && there[things.Structure][a.Structure] && len(v.Holding(a.Structure)) > 0, "the quiz", a.Structure+" in "+a.View)
 	}
 }
 

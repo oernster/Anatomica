@@ -23,6 +23,7 @@ type Body struct {
 	Origin [2]OriginBox
 	All    atlas.Column // what holds for both bodies, TitleY its top
 	List   BodyList
+	Quiz   Quiz
 }
 
 // Region is the page of one: a card for each layer, then the words and some structures.
@@ -54,6 +55,7 @@ func (g *Geometry) body() {
 	g.region()
 	g.origin()
 	g.bodyList()
+	g.quiz()
 }
 
 // Sided reports whether the side has buttons of its own under the layers.

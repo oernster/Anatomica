@@ -54,7 +54,7 @@ func init() {
 		first atlas.Control // the way back to the page it opens on
 		on    atlas.Control
 	}{
-		{application.Body, called("Body"), to(application.Systems)}, {application.Systems, called("Systems"), atlas.Control{Label: "Regions", Act: SeeRegions}},
+		{application.Body, called("The body"), to(application.Systems)}, {application.Systems, called("Systems"), atlas.Control{Label: "Regions", Act: SeeRegions}},
 		{application.Tissues, called("Scale"), atlas.Control{Label: "Tissues", Act: SeeTissues}}, {application.Processes, atlas.ToList, to(application.Systems)},
 		{application.Timeline, atlas.ToList, to(application.People)}, {application.People, atlas.ToList, to(application.Timeline)},
 		{application.Plates, atlas.ToList, to(application.Timeline)}, {application.Laboratory, called("Laboratory"), atlas.Control{Label: "Ways of seeing", Act: SeeWays}},

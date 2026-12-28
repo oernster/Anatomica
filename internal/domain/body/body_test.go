@@ -26,7 +26,7 @@ var sample = New([]Structure{
 	{ID: "hand", Systems: []string{"skeletal", "muscular"}, PartOf: []string{"arm"}, Alone: "one_hand", Words: told(1)},
 	{ID: "womb", Systems: []string{Reproductive}, Alone: "one_womb", Words: told(3)},
 	{ID: "fold", Words: told(3)},
-}, []System{{ID: "skeletal"}}, []Region{{ID: "upper-limb"}}, []View{{ID: "bones"}}, nil)
+}, []System{{ID: "skeletal"}}, []Region{{ID: "upper-limb"}}, []View{{ID: "bones"}}, nil, nil)
 
 // FR-037, FR-038: each belongs where its sources put it; one they put nowhere is in no system.
 func TestWhereTheyBelong(t *testing.T) {

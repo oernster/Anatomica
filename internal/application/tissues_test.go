@@ -257,3 +257,24 @@ func bookmarked(d desk) string {
 	rows, _ := d.Bookmarks()
 	return rows[0].Name
 }
+
+// FR-051: one with no photograph, reached while only those with one are listed, steps among all.
+func TestSteppingFromOneWithNoPhotograph(t *testing.T) {
+	t.Parallel()
+	d := opened()
+	d.SeeSize(1)
+	d.TurnPictured()
+	of := d.TheEntries()
+	listed := map[string]bool{}
+	for _, e := range d.Tissues.All() {
+		if e.Kind != d.Page().Tissues.Kind || e.Micrograph != "" {
+			continue
+		}
+		listed[e.ID] = true
+		d.See(things.Ref{Kind: e.Kind, ID: e.ID})
+		d.Move(1)
+		same(t, "it moves on from "+e.ID, d.Page().Tissues.Entry != e.ID, true)
+		break
+	}
+	same(t, "there is one with none", of.Pictured && len(listed) == 1, true)
+}

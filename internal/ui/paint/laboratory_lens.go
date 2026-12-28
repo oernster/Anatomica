@@ -143,6 +143,10 @@ func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 		s.bindingCard(r)
 	case application.PumpBench:
 		s.pumpCard(r)
+	case application.OsmosisBench:
+		s.osmosisCard(r)
+	case application.MembraneBench:
+		s.membraneCard(r)
 	default:
 		s.hounsfieldCard(r)
 	}

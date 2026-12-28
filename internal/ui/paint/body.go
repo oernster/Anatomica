@@ -26,6 +26,13 @@ const (
 	TouchRegion                    // the layer
 	OpenOfRegion                   // the structure
 	SeeHuman                       // the moment of the Visible Human
+	SeeQuiz
+	QuizFor    // the sort of what is asked for
+	TouchQuiz  // the picture
+	ShowAsked  // the part without a touch
+	AskAnother // another question
+	OpenAsked  // the page of the part asked for
+	LeaveQuiz
 )
 
 // Shared labels.
@@ -81,9 +88,36 @@ func (p *Painter) Body(h worded.Head, of application.BodyPage) atlas.Drawn {
 	if of.Chosen.Opens() {
 		strip = append(strip, atlas.Button{Label: open, Act: OpenChosen})
 	}
-	strip = append(strip, atlas.Button{Label: allInAList, Act: ListBody})
-	s.Pressed(p.g.Along(len(strip)), strip...)
+	strip = append(strip, atlas.Button{Label: "Quiz", Act: SeeQuiz}, atlas.Button{Label: allInAList, Act: ListBody})
+	s.Pressed(p.byWords(s, strip), strip...)
 	return s.Finish(h)
+}
+
+// byWords are the places of some buttons in the strip, each as wide as its words with the room left
+// over shared among them.
+func (p *Painter) byWords(s *sheet, of []atlas.Button) []image.Rectangle {
+	const inside, gap = 15, 14
+	strip := p.g.Along(1)[0]
+	var wide []int
+	left := 0
+	for px := atlas.LongPx; px >= atlas.LeastPx; px-- {
+		wide, left = nil, strip.Dx()-(len(of)-1)*gap
+		for _, b := range of {
+			w := s.WidthOf(b.Label, px, canvas.SansBold) + inside + inside
+			wide, left = append(wide, w), left-w
+		}
+		if left >= 0 {
+			break
+		}
+	}
+	var out []image.Rectangle
+	x, spare := strip.Min.X, max(left, 0)
+	for i, w := range wide {
+		w += spare*(i+1)/len(of) - spare*i/len(of)
+		out = append(out, image.Rect(x, strip.Min.Y, x+w, strip.Max.Y))
+		x += w + gap
+	}
+	return out
 }
 
 // told draws the name of a part white on black from the top of a column and under it as many

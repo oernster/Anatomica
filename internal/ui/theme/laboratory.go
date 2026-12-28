@@ -67,6 +67,19 @@ var (
 	Loop     = shared.Yellow
 )
 
+// Water with something dissolved in it and the inside of a membrane; what pushes across and what holds
+// that back.
+var (
+	Tank        = shared.Cyan
+	Dissolved   = shared.Orange
+	Within      = shared.Yellow
+	Crowding    = shared.Blue
+	HoldingBack = shared.Red
+)
+
+// Another is a line beside the reader's own that differs from it in one setting.
+var Another = shared.Blue
+
 // Flesh is the body in a drawing of how a picture comes about. Sent is what is sent into it and
 // Back what comes out of it to be measured.
 var (

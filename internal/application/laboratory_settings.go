@@ -59,6 +59,15 @@ const (
 	LowKnob
 	HighKnob
 	CyclesKnob
+
+	DissolvedKnob
+	SolutionKnob
+	ParticlesKnob
+
+	OutsideKnob
+	InsideKnob
+	ChargeKnob
+	MembraneKnob
 	Knobs // how many there are
 )
 
@@ -115,6 +124,15 @@ var knobs = [Knobs]struct {
 	LowKnob:      {"Low pressure", " units", laboratory.LowUnits, 1, bare},
 	HighKnob:     {"High pressure", " units", laboratory.HighUnits, 1, bare},
 	CyclesKnob:   {"Cycles each minute", "", laboratory.CyclesEachMinute, 1, bare},
+
+	DissolvedKnob: {"Dissolved", " mol/m³", laboratory.DissolvedMoles, 1, bare},
+	SolutionKnob:  {"Temperature", " °C", laboratory.SolutionCelsius, 1, bare},
+	ParticlesKnob: {"Particles from each unit", "", laboratory.ParticlesEach, 1, bare},
+
+	OutsideKnob:  {"Outside", " mol/m³", laboratory.OutsideMoles, 1, bare},
+	InsideKnob:   {"Inside", " mol/m³", laboratory.InsideMoles, 1, bare},
+	ChargeKnob:   {"Charge of the ion", "", laboratory.IonCharge, 1, bare},
+	MembraneKnob: {"Temperature", " °C", laboratory.MembraneCelsius, 1, bare},
 }
 
 const bare = -1
@@ -131,6 +149,8 @@ func (at *LaboratoryAt) knob(k Knob) *int {
 		WarmKnob: &at.Heat.Warm, CoolKnob: &at.Heat.Cool, ConductivityKnob: &at.Heat.Conductivity, WallKnob: &at.Heat.Thickness, ConvectionKnob: &at.Heat.Convection, EmissivityKnob: &at.Heat.Emissivity,
 		GasKnob: &at.Binding.Pressure, HalfwayKnob: &at.Binding.Half, SteepnessKnob: &at.Binding.Steepness,
 		FullestKnob: &at.Pump.Fullest, EmptiestKnob: &at.Pump.Emptiest, LowKnob: &at.Pump.Low, HighKnob: &at.Pump.High, CyclesKnob: &at.Pump.Cycles,
+		DissolvedKnob: &at.Osmosis.Dissolved, SolutionKnob: &at.Osmosis.Temperature, ParticlesKnob: &at.Osmosis.Particles,
+		OutsideKnob: &at.Membrane.Outside, InsideKnob: &at.Membrane.Inside, ChargeKnob: &at.Membrane.Charge, MembraneKnob: &at.Membrane.Temperature,
 	}[k]
 }
 
@@ -149,10 +169,14 @@ func (at *LaboratoryAt) dial(k Knob) laboratory.Dial {
 	return knobs[k].dial
 }
 
-// Change moves a setting by one tap, up or down; one at its limit stays there (FR-087).
+// Change moves a setting by one tap, up or down; one at its limit stays there (FR-087). A charge goes
+// past nought, for an ion has one.
 func (d *Desk) Change(k Knob, way int) {
 	v, dial := d.page.Laboratory.knob(k), d.page.Laboratory.dial(k)
-	*v = dial.To(*v + way*dial.Tap)
+	*v = dial.Next(*v, way)
+	if k == ChargeKnob && *v == 0 {
+		*v = dial.Next(*v, way)
+	}
 }
 
 // ResetExperiment gives the experiment showing the settings of the first start (FR-086).
@@ -185,8 +209,11 @@ func (d *Desk) settings(of experiment) (out []Setting) {
 	return out
 }
 
-// plain is a setting of the knob in its unit; with has the unit after it.
+// plain is a setting of the knob in its unit, a charge with its sign; with has the unit after it.
 func (k Knob) plain(v int) string {
+	if k == ChargeKnob {
+		return signed(float64(v))
+	}
 	const bits = 64
 	return strconv.FormatFloat(float64(v)/knobs[k].per, 'f', knobs[k].places, bits)
 }

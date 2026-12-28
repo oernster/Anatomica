@@ -74,7 +74,8 @@ enough for a finger.
 shapes stand in for the photographs and the body models.
 
 `cmd/packanatomica` plants a fault in each part of a small list and looks for the command to name
-it; it holds the fonts to every letter of the words built in.
+it; it holds the fonts to every letter of the words built in. It measures again what a quiz may ask
+for and compares.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

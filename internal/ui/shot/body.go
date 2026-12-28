@@ -23,4 +23,12 @@ func bodyShots(add adds, p *paint.Painter, d *application.Desk) {
 	add("body-regions", p.BodyList(d.Head(), d.ListRegions(), 0))
 	d.SeeOrigin()
 	add("body-origin", p.Origin(d.Head(), d.TheOrigin()))
+	d.SeeQuiz()
+	add("quiz", p.Quiz(d.Head(), d.TheQuiz()))
+	of := d.TheQuiz()
+	v := d.Body.Views.One(of.Figure.View)
+	d.TouchQuiz(v.Holding(of.Chosen.Of.ID)[0])
+	add("quiz-right", p.Quiz(d.Head(), d.TheQuiz()))
+	d.TouchQuiz(v.Holding("parietal-bone")[0])
+	add("quiz-missed", p.Quiz(d.Head(), d.TheQuiz()))
 }

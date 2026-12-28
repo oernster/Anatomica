@@ -17,6 +17,7 @@ type bodyPainter interface {
 	Region(h worded.Head, of application.RegionPage) atlas.Drawn
 	Origin(h worded.Head, of application.OriginPage) atlas.Drawn
 	BodyList(h worded.Head, of application.BodyListing, page int) atlas.Drawn
+	Quiz(h worded.Head, of application.QuizPage) atlas.Drawn
 
 	WhereWhole(of application.BodyPage, at image.Rectangle) image.Rectangle
 	PartAt(view string, in image.Rectangle, tap image.Point, named func(number int) bool) int
@@ -43,6 +44,8 @@ func (a *pages) body(p Painter, _ string) atlas.Drawn {
 		return p.Region(h, a.desk.TheRegion())
 	case application.Origin:
 		return p.Origin(h, a.desk.TheOrigin())
+	case application.Quiz:
+		return p.Quiz(h, a.desk.TheQuiz())
 	}
 	return p.Body(h, a.desk.TheBody())
 }
@@ -84,6 +87,21 @@ func (a *pages) bodyTap(p Painter, s atlas.Spot, at image.Point) {
 		a.desk.See(a.bodyListing().Of[s.At])
 	case paint.SeeHuman:
 		a.desk.SeeVisibleHuman()
+	case paint.SeeQuiz:
+		a.desk.SeeQuiz()
+	case paint.QuizFor:
+		a.desk.QuizFor(s.At)
+	case paint.TouchQuiz:
+		view := a.desk.TheQuiz().Figure.View
+		a.desk.TouchQuiz(p.PartAt(view, s.Box, at, a.desk.Named(view)))
+	case paint.ShowAsked:
+		a.desk.ShowAsked()
+	case paint.AskAnother:
+		a.desk.AskAnother()
+	case paint.OpenAsked:
+		a.desk.See(a.desk.TheQuiz().Chosen.Of)
+	case paint.LeaveQuiz:
+		a.desk.Show(application.Body)
 	case paint.LeaveList:
 		if listing == ofRegions {
 			a.desk.Show(application.Body)

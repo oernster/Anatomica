@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"image"
+	"math/rand/v2"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -72,7 +73,7 @@ func run() int {
 		return 1
 	}
 	pictures, models := atlas.Pictures{Read: packed.Picture, Log: log}, paint.Models{Read: packed.View, Log: log}
-	own := application.Own{Today: clock.Today, Choices: statefile.New[application.Choice](filepath.Join(session.Config, choicesFile), choicesFormat)}
+	own := application.Own{Today: clock.Today, Choices: statefile.New[application.Choice](filepath.Join(session.Config, choicesFile), choicesFormat), Pick: rand.IntN}
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()

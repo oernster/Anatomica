@@ -1,9 +1,12 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"image"
 	"maps"
 	"os"
 	"path/filepath"
@@ -14,6 +17,7 @@ import (
 
 	"anatomica/internal/infrastructure/packed"
 	"anatomica/internal/infrastructure/sources"
+	"anatomica/internal/ui/layout"
 )
 
 const (
@@ -71,6 +75,32 @@ func (p packer) photographs(ctx context.Context) (string, error) {
 	}
 	size, err := shared.Shoot(ctx, p.from, originals, canvas.Whole, filepath.Join(p.folder, packed.Photographs), shots)
 	return fmt.Sprintf("%d photographs made, %.1f MB", len(shots), float64(size)/megabyte), err
+}
+
+// quiz writes which structures have room for a finger in both layouts, a line for each (FR-103).
+func (p packer) quiz(context.Context) (string, error) {
+	var rooms []image.Point
+	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
+		rooms = append(rooms, g.Body.Quiz.Figure.Size())
+	}
+	asks, err := sources.Touchable(p.all.Body, packed.View, rooms, layout.LeastTouch)
+	if err != nil {
+		return "", err
+	}
+	var out bytes.Buffer
+	for i, a := range asks {
+		line, err := json.Marshal(a)
+		if err != nil {
+			return "", err
+		}
+		out.WriteString(map[bool]string{true: "[", false: ",\n"}[i == 0])
+		out.Write(line)
+	}
+	if len(asks) == 0 {
+		out.WriteString("[")
+	}
+	out.WriteString("]\n")
+	return fmt.Sprintf("%d structures may be asked for", len(asks)), os.WriteFile(filepath.Join(p.folder, packed.QuizFile), out.Bytes(), readable)
 }
 
 // writeCredits writes who made what (FR-004).

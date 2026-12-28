@@ -61,9 +61,9 @@ func TestTheExperiments(t *testing.T) {
 		of := d.TheExperiment()
 		same(t, c.Name+" is whole", len(of.Settings) > 0 && len(of.Rows) > 0 && len(of.Formulas) > 0 && of.Letters != "" && of.Granted != "" && len(of.Chart.Curve)+len(of.Plot.Lines) > 0, true)
 		// FR-097.
-		same(t, c.Name+" says that it is ideal and what it does not tell", (strings.HasPrefix(of.Ideal, "An ideal ") || strings.HasPrefix(of.Ideal, "Ideal ")) && (strings.Contains(of.Ideal, "does not tell") || strings.Contains(of.Ideal, "tells no")), true)
+		same(t, c.Name+" says that it is ideal and what it does not tell", (strings.HasPrefix(of.Ideal, "An ideal ") || strings.HasPrefix(of.Ideal, "Ideal ") || strings.HasPrefix(of.Ideal, "One made-up ")) && (strings.Contains(of.Ideal, "does not tell") || strings.Contains(of.Ideal, "tells no")), true)
 	}
-	same(t, "their names", strings.Join(names, ", "), "Tube, Lever, Lens, Sheet, Scanner, Rod, Heat, Binding, Pump, One material, many numbers")
+	same(t, "their names", strings.Join(names, ", "), "Tube, Lever, Lens, Sheet, Scanner, Rod, Heat, Binding, Pump, Osmosis, Membrane, One material, many numbers")
 }
 
 // FR-085: the arrows and the buttons go round them all, by their settings and not to the chart.
@@ -71,7 +71,7 @@ func TestTheExperimentsGoRound(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	d.SeeExperiment(TubeBench)
-	same(t, "before the first", d.TheExperiment().Before, PumpBench)
+	same(t, "before the first", d.TheExperiment().Before, MembraneBench)
 	for range Benches {
 		after := d.TheExperiment().After
 		d.Move(1)
@@ -352,7 +352,7 @@ func TestWhatIsKeptIsMended(t *testing.T) {
 		d.Return(0)
 		at := d.Page().Laboratory
 		same(t, name, at.View, c.view)
-		same(t, name+": the settings hold", at.Tube.Holds() && at.Lever.Holds() && at.Lens.Holds() && at.Diffusion.Holds() && at.Scanner.Holds() && at.Rod.Holds() && at.Heat.Holds() && at.Binding.Holds() && at.Pump.Holds(), true)
+		same(t, name+": the settings hold", at.Tube.Holds() && at.Lever.Holds() && at.Lens.Holds() && at.Diffusion.Holds() && at.Scanner.Holds() && at.Rod.Holds() && at.Heat.Holds() && at.Binding.Holds() && at.Pump.Holds() && at.Osmosis.Holds() && at.Membrane.Holds(), true)
 	}
 }
 

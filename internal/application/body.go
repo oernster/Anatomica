@@ -9,6 +9,7 @@ const (
 	WholeBody BodyView = iota
 	OneRegion
 	Origin // where the bodies of the models are from (FR-032)
+	Quiz   // on the names (FR-103)
 	bodyViews
 )
 
@@ -87,6 +88,8 @@ func (t bodyTopic) Heading() string {
 		return "The bodies shown here"
 	case WholeBody:
 		return "The body"
+	case Quiz:
+		return "Quiz"
 	}
 	return t.ofSubject.Heading()
 }
@@ -109,8 +112,11 @@ func sideOf(back bool) string {
 
 // Credits name the one body of the pictures showing (FR-003, FR-030).
 func (t bodyTopic) Credits() string {
-	if t.page.Body.View == Origin {
+	switch t.page.Body.View {
+	case Origin:
 		return teachingCredit + ". Voxel-Man, CC BY. Visible Human: US National Library of Medicine."
+	case Quiz:
+		return t.quizCredits()
 	}
 	figure, chosen, size := t.FigureOf(t.bodyShowing()), t.chosenOnBody(), ""
 	if t.page.Body.View == OneRegion {
@@ -150,5 +156,5 @@ func (t bodyTopic) Enter() { t.page.Body.View = WholeBody }
 func (t bodyTopic) Lead()  { t.Enter() }
 
 func (t bodyTopic) Behind() (heading string, words []string) {
-	return t.of.String(), []string{teachingSource, manSource, bodyIsNobodys, noBodyIsAll, namesSource, readOn}
+	return t.of.String(), []string{teachingSource, manSource, bodyIsNobodys, noBodyIsAll, quizKeepsNothing, namesSource, readOn}
 }

@@ -38,15 +38,22 @@ func figureOf(v *body.View, hues map[int]string) Figure {
 	if v.Body == body.Man {
 		f.Credit = manCredit
 	}
+	f.Caption = v.Shows + ", " + sideSeen(v.Seen)
 	switch v.Seen {
 	case body.Front:
-		f.Caption, f.Right, f.Left = v.Shows+", seen from the front", bodysRight, bodysLeft
+		f.Right, f.Left = bodysRight, bodysLeft
 	case body.Back:
-		f.Caption, f.Right, f.Left = v.Shows+", seen from the back", bodysLeft, bodysRight
-	default:
-		f.Caption = v.Shows + ", seen from its left side"
+		f.Right, f.Left = bodysLeft, bodysRight
 	}
 	return f
+}
+
+// sideSeen says from where a picture is seen.
+func sideSeen(side body.Side) string {
+	if side == body.Left {
+		return "seen from its left side"
+	}
+	return "seen from the " + string(side)
 }
 
 // Touched is a part of a picture: its name in the model and the structure it opens, whose ID is

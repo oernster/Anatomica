@@ -37,11 +37,7 @@ func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas
 
 // cardSaid draws the name of an experiment over its question, both about the middle of a box.
 func (s *sheet) cardSaid(name, asks string, r image.Rectangle) {
-	const nameStep, asksStep, wide, air = 50, 44, atlas.AxisPx, 4
-	namePx, asksPx := atlas.LongPx, wide
-	if !s.g.Wide() {
-		namePx, asksPx = atlas.LabelPx, benchTitlePx
-	}
+	const nameStep, asksStep, air, namePx, asksPx = 48, 44, 4, atlas.LabelPx, benchTitlePx
 	names, words := s.Broken(name, r.Dx(), namePx, canvas.SansBold), s.Broken(asks, r.Dx(), asksPx, canvas.Sans)
 	x, y := r.Min.X+r.Dx()/2, r.Min.Y+(r.Dy()-nameStep*len(names)-asksStep*len(words))/2+asksPx
 	for _, l := range names {

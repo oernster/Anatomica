@@ -510,5 +510,93 @@
    "Work": 7200,
    "EachMinute": 4800
   }
+ ],
+ "Osmosis": [
+  {
+   "Case": "1 mol/m3 at 25 C",
+   "Particles": 1,
+   "Dissolved": "1",
+   "Warm": "298.15",
+   "Pressure": "2478.957029602388506"
+  },
+  {
+   "Case": "two particles from each unit",
+   "Particles": 2,
+   "Dissolved": "10",
+   "Warm": "298.15",
+   "Pressure": "49579.14059204777012"
+  },
+  {
+   "Case": "100 mol/m3",
+   "Particles": 1,
+   "Dissolved": "100",
+   "Warm": "310.15",
+   "Pressure": "257873.0581020227386"
+  },
+  {
+   "Case": "nothing dissolved",
+   "Particles": 1,
+   "Dissolved": "0",
+   "Warm": "298.15",
+   "Pressure": "0.0"
+  }
+ ],
+ "Membrane": [
+  {
+   "Case": "ten to one, one charge",
+   "Charge": 1,
+   "Outside": "10",
+   "Inside": "100",
+   "Warm": "298.15",
+   "MV": "-59.159349684782330432"
+  },
+  {
+   "Case": "ten to one, minus one",
+   "Charge": -1,
+   "Outside": "10",
+   "Inside": "100",
+   "Warm": "298.15",
+   "MV": "59.159349684782330432"
+  },
+  {
+   "Case": "two charges",
+   "Charge": 2,
+   "Outside": "10",
+   "Inside": "100",
+   "Warm": "298.15",
+   "MV": "-29.579674842391165216"
+  },
+  {
+   "Case": "alike on both sides",
+   "Charge": 1,
+   "Outside": "100",
+   "Inside": "100",
+   "Warm": "298.15",
+   "MV": "0"
+  },
+  {
+   "Case": "nearly alike",
+   "Charge": 1,
+   "Outside": "101",
+   "Inside": "100",
+   "Warm": "298.15",
+   "MV": "0.25564966272600260335"
+  },
+  {
+   "Case": "other way round",
+   "Charge": 1,
+   "Outside": "100",
+   "Inside": "10",
+   "Warm": "298.15",
+   "MV": "59.159349684782330432"
+  },
+  {
+   "Case": "ten to one at 37 °C",
+   "Charge": 1,
+   "Outside": "100",
+   "Inside": "10",
+   "Warm": "310.15",
+   "MV": "61.54040686"
+  }
  ]
 }

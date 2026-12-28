@@ -25,6 +25,7 @@ type (
 	WattsPerMetreKelvin  float64
 	WattsPerSquareKelvin float64 // for each square metre and kelvin
 	WattsPerSquare       float64 // for each square metre
+	Volts                float64
 )
 
 // The experiments by their IDs, in the order they are listed.
@@ -38,11 +39,13 @@ const (
 	HeatID       = "heat"
 	BindingID    = "binding"
 	PumpID       = "pump"
+	OsmosisID    = "osmosis"
+	MembraneID   = "membrane"
 	HounsfieldID = "hounsfield" // the chart beside the scanner
 )
 
 // Experiments are they.
-var Experiments = []string{TubeID, LeverID, LensID, DiffusionID, ScannerID, RodID, HeatID, BindingID, PumpID, HounsfieldID}
+var Experiments = []string{TubeID, LeverID, LensID, DiffusionID, ScannerID, RodID, HeatID, BindingID, PumpID, OsmosisID, MembraneID, HounsfieldID}
 
 // Letter is one of a formula's with what it stands for; Unit is empty for a bare number.
 type Letter struct{ Letter, Means, Unit string }

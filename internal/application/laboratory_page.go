@@ -46,6 +46,10 @@ func (d *Desk) TheExperiment() (page ExperimentPage) {
 		page = binding(at.Binding)
 	case PumpBench:
 		page = pump(at.Pump)
+	case OsmosisBench:
+		page = osmosis(at.Osmosis)
+	case MembraneBench:
+		page = membrane(at.Membrane)
 	default:
 		at.View = TubeBench
 		page = tube(at.Tube)

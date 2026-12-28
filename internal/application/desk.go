@@ -29,10 +29,11 @@ type Sources struct {
 }
 
 // Own is what the app asks of the tablet itself: Today is the day by its clock and Choices
-// what the reader chose for good.
+// what the reader chose for good; Pick is any number from 0 below n, for a quiz.
 type Own struct {
 	Today   func() dates.Date
 	Choices Choices
+	Pick    func(n int) int
 }
 
 // Desk is what is showing. Only the run loop uses it.
@@ -43,12 +44,13 @@ type Desk struct {
 	own   Own
 	holds *holdings
 	apart *apart
+	quiz  *quiz
 }
 
 // Open is the desk on the front page with each subject as it first shows (FR-009) and the
 // bookmarks. A state that cannot be read is logged and leaves none of them.
 func Open(from Sources, own Own, store atlas.Store[Page], books atlas.Notebooks, log logging.Logger) *Desk {
-	d := &Desk{Sources: from, own: own, holds: held(from), apart: chosen(own.Choices, log)}
+	d := &Desk{Sources: from, own: own, holds: held(from), apart: chosen(own.Choices, log), quiz: &quiz{}}
 	d.Desk = atlas.Open(atlas.Seam[Subject, Page]{
 		Page: &d.page, Subjects: Subjects, Topic: d.topic, NotFor: notFor,
 		On: func(p Page) atlas.Topic[Page] { return d.on(p).topic(p.Subject) },

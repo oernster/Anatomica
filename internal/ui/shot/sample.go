@@ -17,7 +17,10 @@ type nowhere struct{}
 func (nowhere) Read() (application.Choice, error) { return application.Choice{Told: true}, nil }
 func (nowhere) Write(application.Choice) error    { return nil }
 
-// Sample is the clock and the choices of the pictures of the screens.
+// asked is the place of the temporal bone among all that a quiz asks for, as in the approved drawing.
+const asked = 8
+
+// Sample is the clock, the choices and the question of the pictures of the screens.
 func Sample() application.Own {
-	return application.Own{Today: func() dates.Date { return day }, Choices: nowhere{}}
+	return application.Own{Today: func() dates.Date { return day }, Choices: nowhere{}, Pick: func(int) int { return asked }}
 }

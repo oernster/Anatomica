@@ -1070,6 +1070,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 | [DOE Fundamentals Handbook, Thermodynamics, Heat Transfer and Fluid Flow, volume 3, DOE-HDBK-1012/3-92](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf) | Public domain |
 | [Diffusion in translucent media](https://doi.org/10.1038/s41467-018-04242-4) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Effects of Fatigue Damage on the Microscopic Modulus of Cortical Bone Using Nanoindentation](https://doi.org/10.3390/ma14123252) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Focal seizures are organized by feedback between neural activity and ion concentration changes](https://doi.org/10.7554/eLife.68541) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Geometry-Dependent Variability in Rotational Rheometry of Whole Blood: Implications for Flow Curve Measurement and Protocol Standardization](https://doi.org/10.3390/mps9050150) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [In situ Product Recovery of Microbially Synthesized Ethyl Acetate from the Exhaust Gas of a Bioreactor by Membrane Technology](https://doi.org/10.1002/elsc.202400041) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [J. H. Hubbell, Photon Cross Sections, Attenuation Coefficients, and Energy Absorption Coefficients, NSRDS-NBS 29, 1969](https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf) | Public domain |
@@ -1085,9 +1086,13 @@ figures and names in the boxes of the structures are from the revisions linked a
 | [NIBIB: optical imaging](https://www.nibib.nih.gov/science-education/science-topics/optical-imaging) | Public domain |
 | [NIBIB: ultrasound](https://www.nibib.nih.gov/science-education/science-topics/ultrasound) | Public domain |
 | [NSRDS-NBS 29: Photon cross sections, 1969](https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf) | Public domain |
+| [Osmotic Engine: Translating Osmotic Pressure into Macroscopic Mechanical Force via Poly(Acrylic Acid) Based Hydrogels](https://doi.org/10.1002/advs.201700112) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Predicting Water Flux in Forward Osmosis with Unknown Feed Solution Composition: An Empirical Approach Based on Thermodynamical Properties](https://doi.org/10.3390/membranes13040427) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Quantitative ultrasound imaging of soft biological tissues: a primer for radiologists and medical physicists](https://doi.org/10.1186/s13244-021-01071-w) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Tensile Yield Strain of Human Cortical Bone from the Femoral Diaphysis Is Constant among Healthy Adults and across the Anatomical Quadrants](https://doi.org/10.3390/bioengineering11040395) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [The NIST Reference on Constants, Units and Uncertainty: Faraday constant](https://physics.nist.gov/cgi-bin/cuu/Value?f) | Public domain |
 | [The NIST Reference on Constants, Units and Uncertainty: Stefan-Boltzmann constant](https://physics.nist.gov/cgi-bin/cuu/Value?sigma) | Public domain |
+| [The NIST Reference on Constants, Units and Uncertainty: molar gas constant](https://physics.nist.gov/cgi-bin/cuu/Value?r) | Public domain |
 | [The oxygen dissociation curve of blood in COVID-19: An update](https://doi.org/10.3389/fmed.2023.1098547) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [US Food and Drug Administration: benefits and risks](https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks) | Public domain |
 | [US Food and Drug Administration: medical x ray imaging](https://www.fda.gov/radiation-emitting-products/medical-imaging/medical-x-ray-imaging) | Public domain |
