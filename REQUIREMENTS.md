@@ -35,7 +35,7 @@ Won't this time:
 - A list of what was read lately: Bookmarks serve that.
 - Turning a model by finger: every picture is worked out on a computer beforehand.
 - Development from the first cell to birth as a subject of its own: single processes tell of it.
-- Links to InkMatter, WildFolio or InkEpoch: none of them has to be there.
+- Links to InkEpoch, InkMatter or WildFolio: none of them has to be there.
 
 Out of scope (decided, not deferred):
 
@@ -88,8 +88,8 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-An AppLoad application beside InkBoard, Inkquirer, CurioVault, InkEpoch, WildFolio, InkCosmos,
-InkMatter, InkGem, InkFromage, Chronarium and Scribarium, sharing their code through the
+An AppLoad application beside Chronarium, CurioVault, InkBoard, InkCosmos, InkEpoch, InkFromage,
+InkGem, InkMatter, Inkquirer, Scribarium and WildFolio, sharing their code through the
 `reMarkablePro-common` module.
 
 ### 2.2 User classes
