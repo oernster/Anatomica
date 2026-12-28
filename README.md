@@ -1,10 +1,9 @@
 # Anatomica
 
-![The front page in landscape: the structure of the day beside the eight subjects](cmd/screenshot/testdata/anatomica-front-landscape.png)
+![The front page in landscape: the structure of the day beside the eight subjects](docs/anatomica-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
-tablet shows the [portrait page](cmd/screenshot/testdata/anatomica-front-portrait.png).
-Grey boxes stand where the app shows photographs.*
+tablet shows the [portrait page](docs/anatomica-front-portrait.png).*
 
 A portrait of the human body, from the skeleton to the molecule, for the reMarkable Paper Pro. Its words
 and pictures are built in, so they need no network.
