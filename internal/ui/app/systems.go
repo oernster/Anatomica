@@ -5,6 +5,7 @@ import (
 
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/ui/atlas"
+	"remarkablepro-common/ui/atlas/loop"
 
 	"anatomica/internal/application"
 	"anatomica/internal/ui/paint"
@@ -16,6 +17,7 @@ type systemsPainter interface {
 	System(h worded.Head, of application.SystemPage, says string) atlas.Drawn
 	Structures(h worded.Head, of application.StructuresPage, page int) atlas.Drawn
 	ChooseStructures(h worded.Head, of application.ChooseStructuresPage) atlas.Drawn
+	HowTheyDiffer(h worded.Head, of application.DifferPage, page int) atlas.Drawn
 }
 
 func (a *pages) systems(p Painter, says string) atlas.Drawn {
@@ -27,6 +29,8 @@ func (a *pages) systems(p Painter, says string) atlas.Drawn {
 		return p.Structures(h, a.desk.TheStructures(), a.view.page)
 	case application.Choosing:
 		return p.ChooseStructures(h, a.desk.TheStructureChoices())
+	case application.HowBodiesDiffer:
+		return p.HowTheyDiffer(h, a.desk.HowTheyDiffer(), a.view.page)
 	}
 	return p.Systems(h, a.desk.TheSystems())
 }
@@ -60,5 +64,12 @@ func (a *pages) systemsTap(_ Painter, s atlas.Spot, _ image.Point) {
 		d.ClearStructureChoices()
 	case paint.SeeChosenStructures:
 		d.SeeChosenStructures()
+	case paint.SeeHowBodiesDiffer:
+		d.SeeHowTheyDiffer()
+		a.view.page = loop.LastLookedAt
+	case paint.ChooseDiffering:
+		d.ChooseSort(s.At)
+	case paint.SeeDiffering:
+		d.SeeDiffering(s.At)
 	}
 }

@@ -25,6 +25,14 @@ func (s *sheet) drawn(of any, r image.Rectangle) {
 		s.sheetDrawn(of, r)
 	case application.ScannerDrawing:
 		s.scannerDrawn(of, r)
+	case application.RodDrawing:
+		s.rodDrawn(of, r)
+	case application.HeatDrawing:
+		s.heatDrawn(of, r)
+	case application.BindingDrawing:
+		s.bindingDrawn(of, r)
+	case application.PumpDrawing:
+		s.pumpDrawn(of, r)
 	}
 }
 

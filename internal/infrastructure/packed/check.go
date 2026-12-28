@@ -77,6 +77,7 @@ func (l lists) check() error {
 	}
 	l.unique(&f)
 	l.ofTheBody(&f, there)
+	l.differ(&f, there)
 	l.ofTheTissues(&f, there)
 	l.ofHistory(&f, there)
 	for _, v := range l.processes {
@@ -97,6 +98,7 @@ func (l lists) unique(f *faults) {
 	once(f, "the regions", l.regions, func(v body.Region) string { return v.ID })
 	once(f, "the structures", l.structures, func(v body.Structure) string { return v.ID })
 	once(f, "the views", l.views, func(v body.View) string { return v.ID })
+	once(f, "the differences", l.differences, func(v body.Difference) string { return v.Of })
 	once(f, "the tissues and cells", l.entries, func(v tissues.Entry) string { return v.ID })
 	once(f, "the micrographs", l.micrographs, func(v tissues.Micrograph) string { return v.ID })
 	once(f, "the processes", l.processes, func(v processes.Process) string { return v.ID })
@@ -142,6 +144,16 @@ func (l lists) ofTheBody(f *faults, there map[things.Kind]names) {
 			f.unless(!slices.Contains(v.Differs, fact.Name), v.ID, fact.Name+", on which its sources differ")
 		}
 		f.refs(there, v.ID, v.Leads...)
+	}
+}
+
+func (l lists) differ(f *faults, there map[things.Kind]names) {
+	const all = 100
+	sorts := of(body.Sorts, same)
+	for _, v := range l.differences {
+		f.need("a difference", there[things.Structure], v.Of)
+		f.need(v.Of, sorts, v.Sort)
+		f.unless(v.Sort != "" && len(v.Words.Sentences) == 1 && v.Share >= 0 && v.Share <= all, v.Of, "no sort, no one sentence or no share there is")
 	}
 }
 

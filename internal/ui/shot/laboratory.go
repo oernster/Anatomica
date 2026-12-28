@@ -15,6 +15,12 @@ func laboratoryShots(add adds, p *paint.Painter, d *application.Desk) {
 		d.SeeExperiment(v)
 		add(strings.ToLower(v.Name()), p.Experiment(d.Head(), d.TheExperiment()))
 	}
+	d.SeeExperiment(application.BindingBench)
+	for range application.Places { // to the least pressure, where the formula tells nothing
+		d.Change(application.GasKnob, -1)
+	}
+	add("binding-untold", p.Experiment(d.Head(), d.TheExperiment()))
+	d.ResetExperiment()
 	d.SeeHounsfield()
 	add("hounsfield", p.Hounsfield(d.Head(), d.TheHounsfield()))
 }

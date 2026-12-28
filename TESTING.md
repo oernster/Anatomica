@@ -55,7 +55,7 @@ damaged file; what is kept apart until the reader chooses.
 
 `internal/infrastructure`: what is built in reads back whole, holds no scraps of its sources'
 markup and points at nothing Anatomica has not; damaged data is refused; no
-sentence tells of anybody's health.
+sentence tells of anybody's health; none of how bodies differ calls a body normal.
 
 `internal/ui/layout`: what stands on a page stands apart from the rest of it.
 

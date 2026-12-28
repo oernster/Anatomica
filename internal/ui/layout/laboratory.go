@@ -10,8 +10,6 @@ import (
 type Laboratory struct {
 	Cards   []Card
 	Buttons []image.Rectangle
-	// Drawing is the box of an experiment's drawing.
-	Drawing image.Rectangle
 	// Facts are where the results start, on TitleY only where Settled says no other place.
 	Facts atlas.Column
 	// Beside is the column of what a result stands on where that is not under the results; it has no
@@ -21,11 +19,9 @@ type Laboratory struct {
 	Hounsfield Hounsfield
 }
 
-// Card is that of an experiment: its drawing over its name and its question, whose X is the middle.
-type Card struct {
-	Box, Art   image.Rectangle
-	Name, Asks atlas.Column
-}
+// Card is that of an experiment: its drawing over or beside its name and its question, which stand
+// about the middle of Words.
+type Card struct{ Box, Art, Words image.Rectangle }
 
 // Hounsfield is the page of that chart.
 type Hounsfield struct {
@@ -41,20 +37,17 @@ func (g *Geometry) laboratory() {
 		buttons                           = 3
 		wideX, wideRoom, tallRows         = 1080, 1040, 806
 		besideX, besideRoom               = 830, 730
-		tallDraw, tallHigh                = 720, 596
 		chartX, chartY, chartW, chartHigh = 150, 800, 870, 400
 		tallChartX, tallChartW, underEnd  = 160, 610, 200
 	)
 	l := Laboratory{Cards: g.cards(), Buttons: g.Along(buttons)}
 	if g.Wide() {
-		l.Drawing = rect(atlas.Margin, atlas.PageTop, 1000, 560)
 		l.Facts = atlas.Column{X: wideX, Room: wideRoom}
 		l.Chart = rect(chartX, chartY, chartW, chartHigh)
 		l.Hounsfield = Hounsfield{
 			Chart: atlas.Charted{Title: atlas.Column{X: atlas.Margin, Room: 1110, TitleY: 184}, Box: rect(190, 220, 960, 900)}, Words: atlas.Column{X: 1230, Room: 890, TitleY: atlas.PageTop},
 		}
 	} else {
-		l.Drawing = rect(atlas.Side, atlas.PageTop, tallDraw, tallHigh)
 		l.Facts = atlas.Column{X: atlas.Side, Room: atlas.SideRoom, TitleY: tallRows}
 		l.Beside = atlas.Column{X: besideX, Room: besideRoom}
 		l.Chart = image.Rect(tallChartX, tallRows, tallChartX+tallChartW, g.End()-underEnd)
@@ -65,41 +58,58 @@ func (g *Geometry) laboratory() {
 	g.Laboratory = l
 }
 
-// Settings are the places of so many settings beside the drawing, two in a row where the page is
-// wide; foot is where the last ends.
-func (g *Geometry) Settings(n int) (out []image.Rectangle, foot int) {
+// Bench is where the drawing of an experiment and its settings are; Foot is where the settings end.
+type Bench struct {
+	Drawing  image.Rectangle
+	Settings []image.Rectangle
+	Foot     int
+}
+
+// Bench is that of so many settings. An abreast one has a drawing of several side by side: where the
+// page is tall that is as wide as the page with the settings under it, two in a row; elsewhere they
+// are beside it, closer together.
+func (g *Geometry) Bench(n int, abreast bool) Bench {
 	const (
-		apart, wideGap         = 20, 16
-		tallX, tallRoom        = 810, 750
-		few, fewGap, manyGap   = 4, 54, 14
-		pair                   = 2
-		wideColumn, wideAcross = 1080, 1040
+		apart, wideGap, closeGap = 20, 16, 10
+		tallX, tallRoom          = 810, 750
+		few, fewGap, manyGap     = 4, 54, 14
+		pair                     = 2
+		wideColumn, wideAcross   = 1080, 1040
+		wideDraw, wideHigh       = 1000, 560
+		tallDraw, tallHigh       = 720, 596
+		abreastHigh, under       = 440, 24
 	)
-	y := atlas.PageTop
-	for left := n; left > 0; {
-		if !g.Wide() {
-			gap := fewGap
-			if n > few {
-				gap = manyGap
-			}
-			out = append(out, rect(tallX, y, tallRoom, settingHigh))
-			y, left = y+settingHigh+gap, left-1
-			continue
+	b := Bench{Drawing: rect(atlas.Margin, atlas.PageTop, wideDraw, wideHigh)}
+	x, room, y, across, gap := wideColumn, wideAcross, atlas.PageTop, pair, wideGap
+	switch {
+	case g.Wide() && abreast:
+		gap = closeGap
+	case g.Wide():
+	case abreast:
+		b.Drawing = rect(atlas.Side, atlas.PageTop, atlas.SideRoom, abreastHigh)
+		x, room, y, gap = atlas.Side, atlas.SideRoom, b.Drawing.Max.Y+under, manyGap
+	default:
+		b.Drawing = rect(atlas.Side, atlas.PageTop, tallDraw, tallHigh)
+		x, room, across, gap = tallX, tallRoom, 1, fewGap
+		if n > few {
+			gap = manyGap
 		}
-		row := min(left, pair)
-		out = append(out, atlas.Grid(rect(wideColumn, y, wideAcross, settingHigh), row, 1, apart)...)
-		y, left = y+settingHigh+wideGap, left-row
 	}
-	return out, y
+	for left := n; left > 0; left -= across {
+		b.Settings = append(b.Settings, atlas.Grid(rect(x, y, room, settingHigh), min(left, across), 1, apart)...)
+		y += settingHigh + gap
+	}
+	b.Foot = y
+	return b
 }
 
 // cards are the experiments with the chart beside them.
 func (g *Geometry) cards() (out []Card) {
 	const (
-		gap, overStrip            = 24, 110 // the cards reach where other pages have their buttons
-		in, over, under           = 40, 30, 180
-		nameUp, asksUp, besideTxt = 78, 28, 14 // from the card's foot; the air beside its words
-		more, fewer               = 3, 2
+		gap, overStrip                = 20, 110 // the cards reach where other pages have their buttons
+		in, over, words, inside       = 34, 40, 230, 12
+		tallIn, tallOver, art, beside = 26, 46, 300, 24
+		more, fewer                   = 5, 2
 	)
 	x, w := g.Across()
 	across, down := fewer, more
@@ -107,11 +117,13 @@ func (g *Geometry) cards() (out []Card) {
 		across, down = more, fewer
 	}
 	for _, b := range atlas.Grid(image.Rect(x, atlas.PageTop, x+w, g.End()+overStrip), across, down, gap) {
-		mid, room := b.Min.X+b.Dx()/2, b.Dx()-besideTxt-besideTxt
-		out = append(out, Card{
-			Box: b, Art: rect(b.Min.X+in, b.Min.Y+over, b.Dx()-in-in, b.Dy()-under),
-			Name: atlas.Column{X: mid, Room: room, TitleY: b.Max.Y - nameUp}, Asks: atlas.Column{X: mid, Room: room, TitleY: b.Max.Y - asksUp},
-		})
+		c := Card{Box: b, Art: rect(b.Min.X+tallIn, b.Min.Y+tallOver, art, b.Dy()-tallOver-tallOver)}
+		c.Words = image.Rect(c.Art.Max.X+beside, b.Min.Y, b.Max.X-inside, b.Max.Y)
+		if g.Wide() {
+			c.Words = image.Rect(b.Min.X+inside, b.Max.Y-words, b.Max.X-inside, b.Max.Y)
+			c.Art = image.Rect(b.Min.X+in, b.Min.Y+over, b.Max.X-in, c.Words.Min.Y-inside)
+		}
+		out = append(out, c)
 	}
 	return out
 }

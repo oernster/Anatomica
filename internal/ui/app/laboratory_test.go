@@ -28,9 +28,9 @@ func (p drawn) Hounsfield(h worded.Head, of application.HounsfieldPage) atlas.Dr
 func TestLaboratoryOpens(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Laboratory)
-	r.Sees("laboratory: 6 cards")
+	r.Sees("laboratory: 10 cards")
 	r.Screen.Turn(t, surface.Landscape)
-	r.Sees("laboratory: 6 cards")
+	r.Sees("laboratory: 10 cards")
 	r.Does(paint.SeeExperiment, int(application.LeverBench))
 	r.Sees("experiment ", "0.20 m, 2 N·m")
 	r.Does(atlas.Go, atlas.NavContents)

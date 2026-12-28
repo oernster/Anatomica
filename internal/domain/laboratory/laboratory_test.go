@@ -66,6 +66,7 @@ type cases struct {
 		Water, Air, Bone string
 		HU               number
 	}
+	later
 }
 
 //go:embed testdata/cases.json
@@ -256,7 +257,7 @@ func TestWordsOfTheLaboratory(t *testing.T) {
 			t.Error("a state has no words")
 		}
 	}
-	if len(Experiments) != 6 {
+	if len(Experiments) != 10 {
 		t.Errorf("%d experiments", len(Experiments))
 	}
 }

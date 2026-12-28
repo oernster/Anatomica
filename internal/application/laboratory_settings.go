@@ -37,6 +37,28 @@ const (
 	BlockKnob
 	EchoKnob
 	SoundKnob
+
+	PullKnob
+	StiffnessKnob
+	OuterKnob
+	InnerKnob
+
+	WarmKnob
+	CoolKnob
+	ConductivityKnob
+	WallKnob
+	ConvectionKnob
+	EmissivityKnob
+
+	GasKnob
+	HalfwayKnob
+	SteepnessKnob
+
+	FullestKnob
+	EmptiestKnob
+	LowKnob
+	HighKnob
+	CyclesKnob
 	Knobs // how many there are
 )
 
@@ -71,6 +93,28 @@ var knobs = [Knobs]struct {
 	BlockKnob:     {"Thickness", " cm", laboratory.BlockTenths, 10, bare},
 	EchoKnob:      {"Time of the echo", " µs", laboratory.EchoMicroseconds, 1, bare},
 	SoundKnob:     {"Speed of sound", " m/s", laboratory.SoundMetres, 1, bare},
+
+	PullKnob:      {"Pull", " N", laboratory.PullNewtons, 1, bare},
+	StiffnessKnob: {"Stiffness", " GPa", laboratory.StiffGigapascals, 1, bare},
+	OuterKnob:     {"Outer radius", " mm", laboratory.OuterMillimetres, 1, bare},
+	InnerKnob:     {"Inner radius", " mm", laboratory.InnerMillimetres, 1, bare},
+
+	WarmKnob:         {"Warm side", " °C", laboratory.WarmCelsius, 1, bare},
+	CoolKnob:         {"Cool side", " °C", laboratory.CoolCelsius, 1, bare},
+	ConductivityKnob: {"Conductivity", " W/(m K)", laboratory.ConductingTenths, 10, bare},
+	WallKnob:         {"Thickness", " mm", laboratory.WallMillimetres, 1, bare},
+	ConvectionKnob:   {"Convection", " W/(m² K)", laboratory.ConvectingWatts, 1, bare},
+	EmissivityKnob:   {"Emissivity", "", laboratory.EmittingHundreds, 100, 2},
+
+	GasKnob:       {"Pressure", " units", laboratory.PressureUnits, 1, bare},
+	HalfwayKnob:   {"Half-way pressure", " units", laboratory.HalfwayUnits, 1, bare},
+	SteepnessKnob: {"Steepness", "", laboratory.SteepTenths, 10, 1},
+
+	FullestKnob:  {"Fullest", " units", laboratory.FullestUnits, 1, bare},
+	EmptiestKnob: {"Emptiest", " units", laboratory.EmptiestUnits, 1, bare},
+	LowKnob:      {"Low pressure", " units", laboratory.LowUnits, 1, bare},
+	HighKnob:     {"High pressure", " units", laboratory.HighUnits, 1, bare},
+	CyclesKnob:   {"Cycles each minute", "", laboratory.CyclesEachMinute, 1, bare},
 }
 
 const bare = -1
@@ -83,12 +127,31 @@ func (at *LaboratoryAt) knob(k Knob) *int {
 		FocalKnob: &at.Lens.Focal, ObjectKnob: &at.Lens.Object,
 		SpreadKnob: &at.Diffusion.Spreads, SheetKnob: &at.Diffusion.Thickness, OneKnob: &at.Diffusion.One, TwoKnob: &at.Diffusion.Two,
 		WeakeningKnob: &at.Scanner.Weakening, BlockKnob: &at.Scanner.Block, EchoKnob: &at.Scanner.Echo, SoundKnob: &at.Scanner.Sound,
+		PullKnob: &at.Rod.Pull, StiffnessKnob: &at.Rod.Stiffness, OuterKnob: &at.Rod.Outer, InnerKnob: &at.Rod.Inner,
+		WarmKnob: &at.Heat.Warm, CoolKnob: &at.Heat.Cool, ConductivityKnob: &at.Heat.Conductivity, WallKnob: &at.Heat.Thickness, ConvectionKnob: &at.Heat.Convection, EmissivityKnob: &at.Heat.Emissivity,
+		GasKnob: &at.Binding.Pressure, HalfwayKnob: &at.Binding.Half, SteepnessKnob: &at.Binding.Steepness,
+		FullestKnob: &at.Pump.Fullest, EmptiestKnob: &at.Pump.Emptiest, LowKnob: &at.Pump.Low, HighKnob: &at.Pump.High, CyclesKnob: &at.Pump.Cycles,
 	}[k]
+}
+
+// dial is how far a setting goes. Some go as far as another of the experiment lets them.
+func (at *LaboratoryAt) dial(k Knob) laboratory.Dial {
+	switch k {
+	case OuterKnob:
+		return at.Rod.Wide()
+	case InnerKnob:
+		return at.Rod.Hollow()
+	case WarmKnob:
+		return at.Heat.Warmer()
+	case CoolKnob:
+		return at.Heat.Cooler()
+	}
+	return knobs[k].dial
 }
 
 // Change moves a setting by one tap, up or down; one at its limit stays there (FR-087).
 func (d *Desk) Change(k Knob, way int) {
-	v, dial := d.page.Laboratory.knob(k), knobs[k].dial
+	v, dial := d.page.Laboratory.knob(k), d.page.Laboratory.dial(k)
 	*v = dial.To(*v + way*dial.Tap)
 }
 
@@ -109,7 +172,7 @@ type Setting struct {
 func (d *Desk) settings(of experiment) (out []Setting) {
 	at := d.page.Laboratory
 	for k := of.from; k <= of.to; k++ {
-		v, dial := *at.knob(k), knobs[k].dial
+		v, dial := *at.knob(k), at.dial(k)
 		s := Setting{Knob: k, Stepper: atlas.Stepper{Label: knobs[k].label, Value: k.with(v), Under: k.plain(dial.Least) + " to " + k.plain(dial.Most), Less: v > dial.Least, More: v < dial.Most}}
 		switch {
 		case !s.Less:

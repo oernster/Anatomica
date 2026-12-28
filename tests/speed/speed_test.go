@@ -103,10 +103,17 @@ func BenchmarkPages(b *testing.B) {
 		{"the ways of seeing", d.SeeWays, func(p *paint.Painter) atlas.Drawn { return p.Seeing(d.Head(), d.TheSeeing()) }},
 		{"the X-ray, the first time", func() { d.See(things.Ref{Kind: things.Way, ID: "x-ray"}) }, func(p *paint.Painter) atlas.Drawn { return afresh(p).Method(d.Head(), d.TheWay()) }},
 		{"a term", func() { d.See(things.Ref{Kind: things.Term, ID: "proximal-and-distal"}) }, func(p *paint.Painter) atlas.Drawn { return p.Term(d.Head(), d.TheTerm(), "") }},
+		{"how bodies differ, the first time", d.SeeHowTheyDiffer, func(p *paint.Painter) atlas.Drawn { return afresh(p).HowTheyDiffer(d.Head(), d.HowTheyDiffer(), 0) }},
+		{"heat, its lines close together", func() {
+			d.SeeExperiment(application.HeatBench)
+			for range 4 {
+				d.Change(application.ConductivityKnob, -1)
+			}
+		}, func(p *paint.Painter) atlas.Drawn { return p.Experiment(d.Head(), d.TheExperiment()) }},
 		{"the Hounsfield numbers", d.SeeHounsfield, func(p *paint.Painter) atlas.Drawn { return p.Hounsfield(d.Head(), d.TheHounsfield()) }},
 	}
 	for _, v := range application.Benches {
-		pages = append(pages, page{v.Name(), func() { d.SeeExperiment(v) }, func(p *paint.Painter) atlas.Drawn { return p.Experiment(d.Head(), d.TheExperiment()) }})
+		pages = append(pages, page{v.Name(), func() { d.SeeExperiment(v); d.ResetExperiment() }, func(p *paint.Painter) atlas.Drawn { return p.Experiment(d.Head(), d.TheExperiment()) }})
 	}
 	for _, w := range d.Seeing.All() {
 		pages = append(pages, page{w.Name, func() { d.See(things.Ref{Kind: things.Way, ID: w.ID}) }, func(p *paint.Painter) atlas.Drawn { return p.Method(d.Head(), d.TheWay()) }})

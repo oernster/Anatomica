@@ -28,7 +28,8 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 ```
 internal/domain/
   things                    the kinds of thing with a page and how one names another
-  body                      the structures, the systems, the regions and the views of the models
+  body                      the structures and how they differ, the systems, the regions and the views
+                            of the models
   tissues                   the tissues, cells, cell parts and molecules with their micrographs
   processes                 how the body works, by group
   history                   the moments, the people and the plates

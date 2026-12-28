@@ -34,6 +34,9 @@ func Words(all packed.All) (out []Told) {
 	for _, s := range all.Body.All() {
 		add(s.ID, s.Words...)
 	}
+	for _, d := range all.Body.Differing("") {
+		add(d.Of+" differs", d.Words)
+	}
 	for _, e := range all.Tissues.All() {
 		add(e.ID, e.Words...)
 	}

@@ -552,7 +552,7 @@ Acceptance: the test of FR-013 runs over these pages.
 **FR-085 The experiments** (Must)
 Anatomica shall list the experiments of that release, each with a small drawing and one line on
 what it answers.
-Acceptance: 1.0.0 shows five and beside them the chart of FR-096.
+Acceptance: 1.0.0 shows five and beside them the chart of FR-096; 1.1.0 shows nine.
 
 **FR-086 Every experiment** (Must)
 Anatomica shall show on every experiment its settings with their units, its result, a chart or a
@@ -614,8 +614,8 @@ that energy beside every such number; it shall give no number for a tissue.
 Acceptance: the chart runs from 2,646 at 40 keV to 876 at 150 keV; it says that the density was chosen by us.
 
 **FR-097 Not a body** (Must)
-Anatomica shall say on every experiment that it is of an ideal tube, lever, lens, sheet or block and what it
-does not tell of a vessel, a joint, an eye, a cell or a person.
+Anatomica shall say on every experiment that it is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier
+or pump and what it does not tell of a vessel, a joint, an eye, a cell, a bone, blood, a heart or a person.
 Acceptance: inspection of the golden images.
 
 ### 3.11 Phases 2 and 3
@@ -625,13 +625,17 @@ FR-005, FR-013 to FR-021, FR-086, FR-087 and FR-097 hold for each.
 
 **FR-100 Stretch, heat, binding and a pump** (Must, phase 2)
 When the reader opens one of these four experiments, Anatomica shall work it from its published formula, say
-where the formula fails and show no figure there.
-Acceptance: the 17 worked cases of the four agree with the reference values as NFR-ACCURATE-002 asks.
+where the formula fails and show no figure there. Each line of a chart with several is named beside it or
+beside a piece of it.
+Acceptance: the 16 worked cases of the four agree with the reference values as NFR-ACCURATE-002 asks; a
+carrier with fewer than 20 or more than 80 of its 100 places taken shows no figure.
 
 **FR-101 How bodies differ** (Must, phase 2)
-Anatomica shall have a page on how one body differs from another, in the words of its sources, each difference
-joined to its structure; it shall call no body normal and none the usual one.
-Acceptance: a person reads every sentence before release.
+Anatomica shall list how one body differs from another, by sort, in the words of its sources, each difference
+joined to its structure, whose own page says it too; it shall call no body normal and none the usual one. Where
+a sentence gives one share of people, a bar shows it.
+Acceptance: 41 structures are listed under five sorts; a test finds no word that calls a body normal; each
+share shown stands in its sentence.
 
 **FR-102 Osmosis and membrane potential** (Must, phase 3)
 When the reader opens either, Anatomica shall work it from its published formula and say that it tells nothing
@@ -738,7 +742,7 @@ disproportionate.
 | Parchment, muted reds and blues | Pure colours on white, models in grey | Muted shades read as grey on this panel |
 | Five destinations | Eight tiles on a front page with the structure of the day | As the other apps |
 | Skin as the first layer | Bones, muscles, vessels, organs, brain and nerves; the skin is shown through the microscope | No whole figure with its skin (FR-046) |
-| Four experiments first | Five: imaging is worked too | The ways of seeing need it |
+| Four experiments first | Five in 1.0.0: imaging is worked too | The ways of seeing need it |
 | The plan's own example of a tube | 0.5 mm and 500 mm | The plan's stands at the edge of the law; with its radius doubled the law fails |
 | Original explanations | Sentences of the sources, unchanged | No text written by AI |
 | Latin names | Left out for now | Q-2 |
@@ -843,6 +847,8 @@ disproportionate.
 | FR-095 | `application`: `TestTheResults`; `domain/laboratory`: `TestHalfABeam`, `TestScanner` |
 | FR-096 | `application`: `TestManyEnergies`, `TestTheHounsfieldChart`, `TestThePagesAboutNoOneThing`; `domain/laboratory`: `TestHounsfield`; `infrastructure/packed`: `TestTheBeams`; `ui/app`: `TestTheHounsfieldChartOpens`; `tests/fit`: `TestLaboratoryFits` |
 | FR-097 | `application`: `TestTheExperiments` |
+| FR-100 | `domain/laboratory`: `TestRod`, `TestHeat`, `TestBinding`, `TestPump`, `TestTheCasesOfTheLater`, `TestSettingsThatBoundEachOther`; `application`: `TestTheLaterResults`, `TestTheRodsDrawing`, `TestTheHeatsPage`, `TestTheBindingsPage`, `TestThePumpsPage`, `TestSettingsHeldBack`; `tests/fit`: `TestEveryExperimentFitsAtItsLimits`, `TestEveryStepFits` |
+| FR-101 | `domain/body`: `TestWhatDiffers`; `application`: `TestHowBodiesDiffer`, `TestASortOfDifferences`; `infrastructure/packed`: `TestHowBodiesDiffer`; `ui/app`: `TestTheWaysToHowBodiesDiffer`; `tests/fit`: `TestHowBodiesDifferFits`, `TestEveryStructureFits` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-START-001 | by hand on the tablet |
 | NFR-ACCURATE-001 | `cmd/packanatomica` against the sources themselves |

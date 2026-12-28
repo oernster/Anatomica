@@ -24,6 +24,9 @@ const (
 	ChoosePicture                              //
 	ClearStructureChoices                      //
 	SeeChosenStructures                        // the list of what fits
+	SeeHowBodiesDiffer                         // the list of how they differ
+	ChooseDiffering                            // those of a sort in it
+	SeeDiffering                               // the structure in a place of it
 	unplacedLabel         = "In no system"
 	chooseStructuresLabel = "Choose"
 	bodyFromLabel         = "Where this body comes from"
@@ -66,7 +69,7 @@ func (p *Painter) Systems(h worded.Head, of application.SystemsPage) atlas.Drawn
 	s.Photographs(p.photographs, true, false, photographs...)
 	note := s.g.Systems.Note
 	s.Para(of.Note, image.Pt(note.X, note.TitleY), note.Room, most, notePx, noteStep)
-	s.Pressed(s.g.Along(2), atlas.Button{Label: chooseStructuresLabel, Act: ChooseAmongStructures}, atlas.Button{Label: unplacedLabel, Act: SeeUnplaced})
+	s.Pressed(s.g.Along(3), atlas.Button{Label: chooseStructuresLabel, Act: ChooseAmongStructures}, atlas.Button{Label: howBodiesDiffer, Act: SeeHowBodiesDiffer}, atlas.Button{Label: unplacedLabel, Act: SeeUnplaced})
 	return s.Finish(h)
 }
 

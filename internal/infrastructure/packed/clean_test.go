@@ -29,6 +29,9 @@ func told(all All) map[string][]cited.Words {
 	for _, v := range all.Body.All() {
 		out["structure "+v.ID] = v.Words
 	}
+	for _, v := range all.Body.Differing("") {
+		out["difference "+v.Of] = []cited.Words{v.Words}
+	}
 	for _, v := range all.Tissues.All() {
 		out["entry "+v.ID] = v.Words
 	}

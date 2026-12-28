@@ -213,6 +213,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Abdominal internal oblique muscle](https://en.wikipedia.org/w/index.php?oldid=1393429782)
 - [Abducens nerve](https://en.wikipedia.org/w/index.php?oldid=1393425217)
 - [Accessory nerve](https://en.wikipedia.org/w/index.php?oldid=1393425390)
+- [Accessory spleen](https://en.wikipedia.org/w/index.php?oldid=1393434395)
 - [Accommodation (vertebrate eye)](https://en.wikipedia.org/w/index.php?oldid=1381030720)
 - [Acetabulum](https://en.wikipedia.org/w/index.php?oldid=1393423663)
 - [Achilles tendon](https://en.wikipedia.org/w/index.php?oldid=1393425013)
@@ -384,6 +385,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Control of ventilation](https://en.wikipedia.org/w/index.php?oldid=1346965903)
 - [Cornea](https://en.wikipedia.org/w/index.php?oldid=1393424864)
 - [Coronal plane](https://en.wikipedia.org/w/index.php?oldid=1337361550)
+- [Coronary arteries](https://en.wikipedia.org/w/index.php?oldid=1393425206)
 - [Coronary sinus](https://en.wikipedia.org/w/index.php?oldid=1393427787)
 - [Corpus callosum](https://en.wikipedia.org/w/index.php?oldid=1393423752)
 - [Corpus cavernosum penis](https://en.wikipedia.org/w/index.php?oldid=1380890567)
@@ -460,6 +462,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [External carotid artery](https://en.wikipedia.org/w/index.php?oldid=1393425152)
 - [External intercostal muscles](https://en.wikipedia.org/w/index.php?oldid=1318027493)
 - [Extracellular matrix](https://en.wikipedia.org/w/index.php?oldid=1393426484)
+- [Eye color](https://en.wikipedia.org/w/index.php?oldid=1392911452)
 - [Eyelid](https://en.wikipedia.org/w/index.php?oldid=1393427113)
 - [Facial nerve](https://en.wikipedia.org/w/index.php?oldid=1393425235)
 - [Facial skeleton](https://en.wikipedia.org/w/index.php?oldid=1393427856)
@@ -478,16 +481,19 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Flat bone](https://en.wikipedia.org/w/index.php?oldid=1393426408)
 - [Florence R. Sabin](https://en.wikipedia.org/w/index.php?oldid=1393037808)
 - [Foramen](https://en.wikipedia.org/w/index.php?oldid=1355529210)
+- [Foramen magnum](https://en.wikipedia.org/w/index.php?oldid=1393423827)
 - [Fourth ventricle](https://en.wikipedia.org/w/index.php?oldid=1393424242)
 - [Fovea centralis](https://en.wikipedia.org/w/index.php?oldid=1393426906)
 - [Frederick Banting](https://en.wikipedia.org/w/index.php?oldid=1392696786)
 - [Friedrich Miescher](https://en.wikipedia.org/w/index.php?oldid=1373017178)
 - [Frontal bone](https://en.wikipedia.org/w/index.php?oldid=1393423906)
 - [Frontal lobe](https://en.wikipedia.org/w/index.php?oldid=1393423864)
+- [Frontal sinus](https://en.wikipedia.org/w/index.php?oldid=1393432441)
 - [Frontalis muscle](https://en.wikipedia.org/w/index.php?oldid=1393429523)
 - [G cell](https://en.wikipedia.org/w/index.php?oldid=1343008037)
 - [Galen](https://en.wikipedia.org/w/index.php?oldid=1393386689)
 - [Gallbladder](https://en.wikipedia.org/w/index.php?oldid=1393424481)
+- [Gallbladder](https://en.wikipedia.org/w/index.php?oldid=1393601196)
 - [Ganglion](https://en.wikipedia.org/w/index.php?oldid=1393423660)
 - [Gap junction](https://en.wikipedia.org/w/index.php?oldid=1393424963)
 - [Gaspare Aselli](https://en.wikipedia.org/w/index.php?oldid=1385565683)
@@ -553,6 +559,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Human microbiome](https://en.wikipedia.org/w/index.php?oldid=1387254727)
 - [Human mouth](https://en.wikipedia.org/w/index.php?oldid=1381626200)
 - [Human nose](https://en.wikipedia.org/w/index.php?oldid=1383144836)
+- [Human nose](https://en.wikipedia.org/w/index.php?oldid=1393434739)
 - [Human penis](https://en.wikipedia.org/w/index.php?oldid=1392113525)
 - [Human reproductive system](https://en.wikipedia.org/w/index.php?oldid=1382443427)
 - [Human skeleton](https://en.wikipedia.org/w/index.php?oldid=1393424361)
@@ -826,6 +833,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Putamen](https://en.wikipedia.org/w/index.php?oldid=1393423614)
 - [Pylorus](https://en.wikipedia.org/w/index.php?oldid=1393425565)
 - [Pyramidal cell](https://en.wikipedia.org/w/index.php?oldid=1393426462)
+- [Pyramidalis muscle](https://en.wikipedia.org/w/index.php?oldid=1393429373)
 - [Quadriceps](https://en.wikipedia.org/w/index.php?oldid=1393427784)
 - [RNA](https://en.wikipedia.org/w/index.php?oldid=1389339488)
 - [Radial artery](https://en.wikipedia.org/w/index.php?oldid=1393425223)
@@ -915,6 +923,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Sphenoid bone](https://en.wikipedia.org/w/index.php?oldid=1393423879)
 - [Sphincter](https://en.wikipedia.org/w/index.php?oldid=1393426270)
 - [Spinal column](https://en.wikipedia.org/w/index.php?oldid=1388467826)
+- [Spinal column](https://en.wikipedia.org/w/index.php?oldid=1393435632)
 - [Spinal cord](https://en.wikipedia.org/w/index.php?oldid=1390219523)
 - [Spinal nerve](https://en.wikipedia.org/w/index.php?oldid=1393425292)
 - [Spleen](https://en.wikipedia.org/w/index.php?oldid=1393423896)
@@ -922,6 +931,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [Standard anatomical position](https://en.wikipedia.org/w/index.php?oldid=1378750328)
 - [Stapes](https://en.wikipedia.org/w/index.php?oldid=1393423641)
 - [Stem cell](https://en.wikipedia.org/w/index.php?oldid=1393426044)
+- [Sternalis muscle](https://en.wikipedia.org/w/index.php?oldid=1393432311)
 - [Sternocleidomastoid muscle](https://en.wikipedia.org/w/index.php?oldid=1393427111)
 - [Sternum](https://en.wikipedia.org/w/index.php?oldid=1393428029)
 - [Stomach](https://en.wikipedia.org/w/index.php?oldid=1393423881)
@@ -1037,6 +1047,7 @@ figures and names in the boxes of the structures are from the revisions linked a
 - [William Harvey](https://en.wikipedia.org/w/index.php?oldid=1392857700)
 - [William Hunter (anatomist)](https://en.wikipedia.org/w/index.php?oldid=1393138401)
 - [William Lanne](https://en.wikipedia.org/w/index.php?oldid=1368958885)
+- [Wisdom tooth](https://en.wikipedia.org/w/index.php?oldid=1393425250)
 - [Wound healing](https://en.wikipedia.org/w/index.php?oldid=1393393221)
 - [Wrist](https://en.wikipedia.org/w/index.php?oldid=1393424618)
 - [X-ray](https://en.wikipedia.org/w/index.php?oldid=1393392345)
@@ -1049,15 +1060,21 @@ figures and names in the boxes of the structures are from the revisions linked a
 | Source | Licence or terms |
 |---|---|
 | [A New Approach to Laminar Flowmeters](https://doi.org/10.3390/s101210560) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [A New Model of Hemoglobin Oxygenation](https://doi.org/10.3390/e24091214) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [B. Crowell, Light and Matter](https://archive.org/details/lm_20220102) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Biomechanics principle of elbow joint for transhumeral prostheses: comparison of normal hand, body-powered, myoelectric & air splint prostheses](https://doi.org/10.1186/1475-925X-13-134) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Blood Rheology: Key Parameters, Impact on Blood Flow, Role in Sickle Cell Disease and Effects of Exercise](https://doi.org/10.3389/fphys.2019.01329) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Cooperative Binding](https://doi.org/10.1371/journal.pcbi.1003106) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [DOE Fundamentals Handbook, Material Science, volume 1, DOE-HDBK-1017/1-93](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf) | Public domain |
+| [DOE Fundamentals Handbook, Thermodynamics, Heat Transfer and Fluid Flow, volume 2, DOE-HDBK-1012/2-92](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf) | Public domain |
 | [DOE Fundamentals Handbook, Thermodynamics, Heat Transfer and Fluid Flow, volume 3, DOE-HDBK-1012/3-92](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf) | Public domain |
 | [Diffusion in translucent media](https://doi.org/10.1038/s41467-018-04242-4) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Effects of Fatigue Damage on the Microscopic Modulus of Cortical Bone Using Nanoindentation](https://doi.org/10.3390/ma14123252) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Geometry-Dependent Variability in Rotational Rheometry of Whole Blood: Implications for Flow Curve Measurement and Protocol Standardization](https://doi.org/10.3390/mps9050150) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [In situ Product Recovery of Microbially Synthesized Ethyl Acetate from the Exhaust Gas of a Bioreactor by Membrane Technology](https://doi.org/10.1002/elsc.202400041) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [J. H. Hubbell, Photon Cross Sections, Attenuation Coefficients, and Energy Absorption Coefficients, NSRDS-NBS 29, 1969](https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf) | Public domain |
 | [J. P. C. Southall, Mirrors, Prisms and Lenses, 1918](https://archive.org/details/mirrorsprismslen00sout) | Public domain |
+| [Left ventricular function: time-varying elastance and left ventricular aortic coupling](https://doi.org/10.1186/s13054-016-1439-6) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [NCI Dictionary of Cancer Terms: electron microscope](https://webapis.cancer.gov/glossary/v1/Terms/Cancer.gov/Patient/en/electron-microscope) | Public domain |
 | [NCI Dictionary of Cancer Terms: endoscope](https://webapis.cancer.gov/glossary/v1/Terms/Cancer.gov/Patient/en/endoscope) | Public domain |
 | [NCI Dictionary of Cancer Terms: fluorescence microscopy](https://webapis.cancer.gov/glossary/v1/Terms/Cancer.gov/Patient/en/fluorescence-microscopy) | Public domain |
@@ -1069,6 +1086,9 @@ figures and names in the boxes of the structures are from the revisions linked a
 | [NIBIB: ultrasound](https://www.nibib.nih.gov/science-education/science-topics/ultrasound) | Public domain |
 | [NSRDS-NBS 29: Photon cross sections, 1969](https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds29.pdf) | Public domain |
 | [Quantitative ultrasound imaging of soft biological tissues: a primer for radiologists and medical physicists](https://doi.org/10.1186/s13244-021-01071-w) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Tensile Yield Strain of Human Cortical Bone from the Femoral Diaphysis Is Constant among Healthy Adults and across the Anatomical Quadrants](https://doi.org/10.3390/bioengineering11040395) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [The NIST Reference on Constants, Units and Uncertainty: Stefan-Boltzmann constant](https://physics.nist.gov/cgi-bin/cuu/Value?sigma) | Public domain |
+| [The oxygen dissociation curve of blood in COVID-19: An update](https://doi.org/10.3389/fmed.2023.1098547) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [US Food and Drug Administration: benefits and risks](https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks) | Public domain |
 | [US Food and Drug Administration: medical x ray imaging](https://www.fda.gov/radiation-emitting-products/medical-imaging/medical-x-ray-imaging) | Public domain |
 | [US Food and Drug Administration: mri magnetic resonance imaging](https://www.fda.gov/radiation-emitting-products/medical-imaging/mri-magnetic-resonance-imaging) | Public domain |

@@ -126,6 +126,6 @@ func (p *Painter) Origin(h worded.Head, of application.OriginPage) atlas.Drawn {
 	s.Barred(image.Rect(c.X, c.TitleY, c.X+c.Room, c.TitleY+atlas.HeadBar), of.All)
 	c.TitleY += atlas.HeadBar + wordsDown
 	s.Flowed([]atlas.Said{{Words: of.Words}}, atlas.Flow{Beside: c, Foot: p.g.End()}, large, to)
-	s.Pressed(p.g.Along(2), atlas.Button{Label: "BodyParts3D’s licence", Act: atlas.Behind}, atlas.Button{Label: "The timeline", Act: atlas.Open, At: placeOf(application.Timeline)})
+	s.Pressed(p.g.Along(3), atlas.Button{Label: "BodyParts3D’s licence", Act: atlas.Behind}, atlas.Button{Label: howBodiesDiffer, Act: SeeHowBodiesDiffer}, atlas.Button{Label: "The timeline", Act: atlas.Open, At: placeOf(application.Timeline)})
 	return s.Finish(h)
 }

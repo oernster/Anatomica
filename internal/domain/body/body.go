@@ -80,13 +80,15 @@ type List struct {
 	Systems *keyed.List[System]
 	Regions *keyed.List[Region]
 	Views   *keyed.List[View]
+
+	differences []Difference
 }
 
 // New is a list of all of them.
-func New(all []Structure, systems []System, regions []Region, views []View) *List {
+func New(all []Structure, systems []System, regions []Region, views []View, differences []Difference) *List {
 	return &List{
 		keyed.New(all, func(s *Structure) string { return s.ID }), keyed.New(systems, func(s *System) string { return s.ID }),
-		keyed.New(regions, func(r *Region) string { return r.ID }), keyed.New(views, func(v *View) string { return v.ID }),
+		keyed.New(regions, func(r *Region) string { return r.ID }), keyed.New(views, func(v *View) string { return v.ID }), differences,
 	}
 }
 

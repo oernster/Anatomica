@@ -32,7 +32,7 @@ func altered(change func(*Altered)) desk {
 	from := testkit.Sources()
 	of := Altered{slices.Clone(from.Body.All()), slices.Clone(from.Body.Systems.All()), slices.Clone(from.Body.Regions.All()), slices.Clone(from.Body.Views.All()), slices.Clone(from.Tissues.Micrographs.All())}
 	change(&of)
-	from.Body = body.New(of.structures, of.systems, of.regions, of.views)
+	from.Body = body.New(of.structures, of.systems, of.regions, of.views, from.Body.Differing(""))
 	from.Tissues = tissues.New(from.Tissues.All(), of.micrographs, from.Tissues.Steps)
 	d.Desk = Open(from, d.own.Kept(), d.kept, d.books, d.log)
 	return d

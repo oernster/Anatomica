@@ -28,6 +28,7 @@ const (
 	RegionsFile     = "regions.json"
 	StructuresFile  = "structures.json"
 	ViewsFile       = "views.json"
+	DifferencesFile = "differences.json"
 	EntriesFile     = "entries.json"
 	MicrographsFile = "micrographs.json"
 	StepsFile       = "steps.json"
@@ -47,7 +48,7 @@ const (
 
 // Lists are the files of which each holds one list.
 var Lists = []string{
-	SystemsFile, RegionsFile, StructuresFile, ViewsFile, EntriesFile, MicrographsFile, StepsFile, ProcessesFile, MomentsFile, PeopleFile, PlatesFile, WaysFile, TermsFile,
+	SystemsFile, RegionsFile, StructuresFile, ViewsFile, DifferencesFile, EntriesFile, MicrographsFile, StepsFile, ProcessesFile, MomentsFile, PeopleFile, PlatesFile, WaysFile, TermsFile,
 	AttenuationFile, ExperimentsFile,
 }
 
@@ -75,6 +76,7 @@ type lists struct {
 	regions     []body.Region
 	structures  []body.Structure
 	views       []body.View
+	differences []body.Difference
 	entries     []tissues.Entry
 	micrographs []tissues.Micrograph
 	steps       []tissues.Step
@@ -103,7 +105,7 @@ func Read(in fs.FS) (All, error) {
 	var l lists
 	var wrong error
 	for i, into := range []any{
-		&l.systems, &l.regions, &l.structures, &l.views, &l.entries, &l.micrographs, &l.steps, &l.processes, &l.moments, &l.people, &l.plates, &l.ways, &l.terms,
+		&l.systems, &l.regions, &l.structures, &l.views, &l.differences, &l.entries, &l.micrographs, &l.steps, &l.processes, &l.moments, &l.people, &l.plates, &l.ways, &l.terms,
 		&l.attenuation, &l.experiments,
 	} {
 		wrong = errors.Join(wrong, read(in, Lists[i], into))
@@ -115,7 +117,7 @@ func Read(in fs.FS) (All, error) {
 		return All{}, err
 	}
 	return All{
-		Body: body.New(l.structures, l.systems, l.regions, l.views), Tissues: tissues.New(l.entries, l.micrographs, l.steps), Processes: processes.New(l.processes),
+		Body: body.New(l.structures, l.systems, l.regions, l.views, l.differences), Tissues: tissues.New(l.entries, l.micrographs, l.steps), Processes: processes.New(l.processes),
 		Moments: history.NewLine(l.moments), People: history.NewPeople(l.people), Plates: history.NewPlates(l.plates), Seeing: seeing.New(l.ways, l.terms),
 		Laboratory: laboratory.NewBench(l.experiments, l.attenuation),
 	}, nil

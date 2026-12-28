@@ -53,6 +53,21 @@ func TestTheListsOfStructuresFit(t *testing.T) {
 	})
 }
 
+// FR-101: every page of how bodies differ, all of them and those of each sort.
+func TestHowBodiesDifferFits(t *testing.T) {
+	over(t, func(r rig) {
+		r.SeeHowTheyDiffer()
+		for i, sort := range r.HowTheyDiffer().Sorts {
+			r.ChooseSort(i)
+			r.EachPage(sort.Name, func(page int) atlas.Drawn {
+				d := r.p.HowTheyDiffer(r.Head(), r.HowTheyDiffer(), page)
+				r.Boxes(sort.Name, d)
+				return d
+			})
+		}
+	})
+}
+
 // FR-039, FR-040: the page of the choices with each of them taken alone, with all of them and with
 // none that fits.
 func TestTheChoicesFit(t *testing.T) {

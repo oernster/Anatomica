@@ -38,6 +38,24 @@ var (
 	BlockTenths       = Dial{0, 100, 300, 5, 1e3} // of a centimetre
 	EchoMicroseconds  = Dial{10, 100, 400, 10, 1e6}
 	SoundMetres       = Dial{1400, 1540, 1650, 10, 1}
+	PullNewtons       = Dial{0, 200, 1000, 50, 1}
+	StiffGigapascals  = Dial{5, 20, 200, 5, 1e-9}
+	OuterMillimetres  = Dial{5, 10, 20, 1, 1e3}
+	InnerMillimetres  = Dial{0, 0, 15, 1, 1e3}
+	WarmCelsius       = Dial{0, 40, 100, 1, 1} // from the nought of that scale
+	CoolCelsius       = Dial{0, 20, 100, 1, 1}
+	ConductingTenths  = Dial{1, 5, 20, 1, 10}
+	WallMillimetres   = Dial{5, 20, 100, 5, 1e3}
+	ConvectingWatts   = Dial{1, 10, 50, 1, 1}
+	EmittingHundreds  = Dial{5, 90, 100, 5, 100}
+	PressureUnits     = Dial{0, 20, 100, 1, 1} // made up, as are those below
+	HalfwayUnits      = Dial{5, 20, 60, 1, 1}
+	SteepTenths       = Dial{10, 30, 40, 1, 10}
+	FullestUnits      = Dial{50, 100, 100, 5, 1}
+	EmptiestUnits     = Dial{0, 40, 45, 5, 1}
+	LowUnits          = Dial{0, 5, 20, 1, 1}
+	HighUnits         = Dial{30, 60, 100, 5, 1}
+	CyclesEachMinute  = Dial{1, 10, 60, 1, 1}
 )
 
 // The settings of the experiments, each in the steps of its dial.
@@ -47,6 +65,10 @@ type (
 	LensSet      struct{ Focal, Object int }
 	DiffusionSet struct{ Spreads, One, Two, Thickness int }
 	ScannerSet   struct{ Weakening, Block, Echo, Sound int }
+	RodSet       struct{ Pull, Stiffness, Outer, Inner int }
+	HeatSet      struct{ Warm, Cool, Conductivity, Thickness, Convection, Emissivity int }
+	BindingSet   struct{ Pressure, Half, Steepness int }
+	PumpSet      Pump // its steps are its units
 )
 
 // The settings of the first start, which Reset gives back (FR-086).
@@ -56,6 +78,10 @@ var (
 	FirstLens      = LensSet{FocalMillimetres.First, ObjectMillimetres.First}
 	FirstDiffusion = DiffusionSet{SpreadTenths.First, OneTenths.First, TwoTenths.First, SheetMicrometres.First}
 	FirstScanner   = ScannerSet{WeakeningHundreds.First, BlockTenths.First, EchoMicroseconds.First, SoundMetres.First}
+	FirstRod       = RodSet{PullNewtons.First, StiffGigapascals.First, OuterMillimetres.First, InnerMillimetres.First}
+	FirstHeat      = HeatSet{WarmCelsius.First, CoolCelsius.First, ConductingTenths.First, WallMillimetres.First, ConvectingWatts.First, EmittingHundreds.First}
+	FirstBinding   = BindingSet{PressureUnits.First, HalfwayUnits.First, SteepTenths.First}
+	FirstPump      = PumpSet{FullestUnits.First, EmptiestUnits.First, LowUnits.First, HighUnits.First, CyclesEachMinute.First}
 )
 
 // Holds says that every setting is within its limits. A set with nothing in it does not hold.
@@ -77,6 +103,51 @@ func (s DiffusionSet) Holds() bool {
 
 func (s ScannerSet) Holds() bool {
 	return WeakeningHundreds.Has(s.Weakening) && BlockTenths.Has(s.Block) && EchoMicroseconds.Has(s.Echo) && SoundMetres.Has(s.Sound)
+}
+
+// Wide is the dial of the outer radius beside the inner one there is, Hollow that of the inner beside
+// the outer: a rod has a wall of one step or more.
+func (s RodSet) Wide() Dial {
+	d := OuterMillimetres
+	d.Least = max(d.Least, s.Inner+1)
+	return d
+}
+
+func (s RodSet) Hollow() Dial {
+	d := InnerMillimetres
+	d.Most = min(d.Most, s.Outer-1)
+	return d
+}
+
+func (s RodSet) Holds() bool {
+	return PullNewtons.Has(s.Pull) && StiffGigapascals.Has(s.Stiffness) && OuterMillimetres.Has(s.Outer) && s.Hollow().Has(s.Inner)
+}
+
+// Warmer is the dial of the warm side beside the cool one there is, Cooler that of the cool side:
+// the warm one is never the cooler.
+func (s HeatSet) Warmer() Dial {
+	d := WarmCelsius
+	d.Least = max(d.Least, s.Cool)
+	return d
+}
+
+func (s HeatSet) Cooler() Dial {
+	d := CoolCelsius
+	d.Most = min(d.Most, s.Warm)
+	return d
+}
+
+func (s HeatSet) Holds() bool {
+	return WarmCelsius.Has(s.Warm) && s.Cooler().Has(s.Cool) && ConductingTenths.Has(s.Conductivity) && WallMillimetres.Has(s.Thickness) && ConvectingWatts.Has(s.Convection) &&
+		EmittingHundreds.Has(s.Emissivity)
+}
+
+func (s BindingSet) Holds() bool {
+	return PressureUnits.Has(s.Pressure) && HalfwayUnits.Has(s.Half) && SteepTenths.Has(s.Steepness)
+}
+
+func (s PumpSet) Holds() bool {
+	return FullestUnits.Has(s.Fullest) && EmptiestUnits.Has(s.Emptiest) && LowUnits.Has(s.Low) && HighUnits.Has(s.High) && CyclesEachMinute.Has(s.Cycles)
 }
 
 // Tube is what the settings describe. So are the others below.
@@ -112,3 +183,23 @@ func (s ScannerSet) Beam() Beam {
 func (s ScannerSet) Sounding() Echo {
 	return Echo{Speed: MetresPerSecond(SoundMetres.SI(s.Sound)), After: Seconds(EchoMicroseconds.SI(s.Echo))}
 }
+
+func (s RodSet) Rod() Rod {
+	return Rod{
+		Pull: Newtons(PullNewtons.SI(s.Pull)), Outer: Metres(OuterMillimetres.SI(s.Outer)), Inner: Metres(InnerMillimetres.SI(s.Inner)), Length: RodLength,
+		Stiffness: Pascals(StiffGigapascals.SI(s.Stiffness)),
+	}
+}
+
+func (s HeatSet) Passing() Passing {
+	return Passing{
+		Conductivity: WattsPerMetreKelvin(ConductingTenths.SI(s.Conductivity)), Thickness: Metres(WallMillimetres.SI(s.Thickness)), Convection: WattsPerSquareKelvin(ConvectingWatts.SI(s.Convection)),
+		Emissivity: EmittingHundreds.SI(s.Emissivity), Warm: Kelvin(WarmCelsius.SI(s.Warm)) + CelsiusNought, Cool: Kelvin(CoolCelsius.SI(s.Cool)) + CelsiusNought,
+	}
+}
+
+func (s BindingSet) Carrier() Carrier {
+	return Carrier{Half: HalfwayUnits.SI(s.Half), Steepness: SteepTenths.SI(s.Steepness)}
+}
+
+func (s PumpSet) Pump() Pump { return Pump(s) }

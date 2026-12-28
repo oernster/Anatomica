@@ -44,8 +44,10 @@ parts of the body are called, how they work and how people came to know it.
 - **Timeline:** 89 moments, the laws and the wrongs among them.
 - **People:** 48 of them, from seven parts of the world.
 - **Plates:** 40 old pictures, with what was found wrong in some of them.
-- **Laboratory:** flow in a tube, a lever, a lens, diffusion through a sheet and what a scanner measures. Set
-  the figures and see the answer. Six ways of seeing inside a living body stand beside them.
+- **How bodies differ:** 41 structures that are not alike in everybody, each with a sentence of its source.
+  A bar shows the share of people where one is given.
+- **Laboratory:** flow in a tube, a lever, a lens, diffusion through a sheet, what a scanner measures, the stretch
+  of a rod, heat passed on, a binding curve and a pump. Set the figures and see the answer. Six ways of seeing inside a living body stand beside them.
 - **Words of anatomists:** 129 terms, each explained by a source.
 - **Structure of the day** on the front page.
 - **Kept apart:** pictures of the dead, of people who gave no leave and of birth wait until you ask for them.
@@ -58,7 +60,7 @@ parts of the body are called, how they work and how people came to know it.
 
 Every page says what stands behind it: Sources, Model, Microscope, Old plate, Worked out or Schematic. What
 no source gives is written "not known". The two models lack most nerves, the vessels of the lymph and the
-lungs beyond their airways. The laboratory is of an ideal tube, lever, lens, sheet and block, not of a body.
+lungs beyond their airways. The laboratory is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier and pump, not of a body.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and

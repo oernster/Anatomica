@@ -90,7 +90,11 @@ func (t structureTopic) wordsAndFacts(of []*body.Structure) string {
 	var all []cited.Words
 	what := "Words"
 	for _, s := range of {
-		all = append(all, s.Words...)
+		if t.page.Systems.View == OneStructure {
+			all = append(all, everyWord(t.Desk.Body, s)...)
+		} else {
+			all = append(all, s.Words...)
+		}
 		if s.FactsFrom != nil {
 			all, what = append(all, cited.Words{From: *s.FactsFrom}), "Words and facts"
 		}
@@ -129,6 +133,7 @@ type StructurePage struct {
 	Leads           atlas.Ways
 	Cut, Compares   bool
 	Article         bool // it has one to read
+	Differs         *Differing
 }
 
 // The names of the rows that are no fact of an article.
@@ -149,7 +154,7 @@ func (d *Desk) TheStructure() StructurePage {
 	s := d.theStructure()
 	page := StructurePage{
 		Pictures: d.structureShown(s), Now: d.page.Systems.Picture, Rows: d.structureRows(s), Sentences: allSentences(s.Words),
-		Leads: d.Ways(d.structureLeads(s)), Cut: d.cutOf(s) != nil, Compares: s.Alone != "" && len(d.mayStand(s)) > 0, Article: d.Article() != "",
+		Differs: d.differs(d.Body.DifferenceOf(s.ID)), Leads: d.Ways(d.structureLeads(s)), Cut: d.cutOf(s) != nil, Compares: s.Alone != "" && len(d.mayStand(s)) > 0, Article: d.Article() != "",
 	}
 	for _, f := range s.Facts {
 		page.Muscle = page.Muscle || f.Name == ofAMuscle

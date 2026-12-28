@@ -41,7 +41,7 @@ func built() (all packed.All, every int) {
 	free := shot
 	free.Licence, free.LicenceAddress = "Public domain", ""
 	return packed.All{
-		Body: body.New([]body.Structure{{ID: "heart", Words: some(), FactsFrom: &box}, {ID: "bare"}}, []body.System{{ID: "circulation", Words: some(), Divisions: []body.Division{{Name: "a", Words: some()}}}}, nil, nil),
+		Body: body.New([]body.Structure{{ID: "heart", Words: some(), FactsFrom: &box}, {ID: "bare"}}, []body.System{{ID: "circulation", Words: some(), Divisions: []body.Division{{Name: "a", Words: some()}}}}, nil, nil, []body.Difference{{Of: "heart", Words: next()}}),
 		Tissues: tissues.New([]tissues.Entry{{ID: "blood", Words: some()}}, []tissues.Micrograph{{ID: "smear", Shows: "Blood", Picture: shot}},
 			[]tissues.Step{{ID: "body", Joins: &joins}, {ID: "last"}}),
 		Processes:  processes.New([]processes.Process{{ID: "beat", Words: some()}}),

@@ -41,8 +41,8 @@ var Notice = []string{forLearning, unqualified, noBodyIsAll, noDevice}
 const (
 	// notFor ends every subject's part of About these figures.
 	notFor = forLearning + " " + unqualified + " " + noDevice
-	// ReadOn is the day the sources were read (FR-004).
-	readOn = "Everything was read on 26 December 2026."
+	// readOn is when the sources were read (FR-004).
+	readOn = "Everything was read from 26 to 28 December 2026."
 )
 
 // NotKnown stands for what no source gives (FR-005); the others for a picture none is held of

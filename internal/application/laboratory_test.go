@@ -2,6 +2,7 @@ package application_test
 
 import (
 	"math"
+	"slices"
 	"strings"
 	"testing"
 
@@ -52,25 +53,25 @@ func TestTheExperiments(t *testing.T) {
 		same(t, c.Name+" asks something", strings.HasSuffix(c.Asks, "?"), true)
 		d.SeeExperiment(c.View)
 		same(t, "a page leads back to the list", d.Inner(), true)
-		same(t, c.Name+" says its source", strings.Contains(d.Head().Credit, "ormula"), true)
+		same(t, c.Name+" says its source", strings.Contains(d.Head().Credit, "ormula") || strings.Contains(d.Head().Credit, "doi 10."), true)
 		if i == len(Benches) {
 			break
 		}
 		same(t, "the page it opens", c.View, Benches[i])
 		of := d.TheExperiment()
-		same(t, c.Name+" is whole", len(of.Settings) > 0 && len(of.Rows) > 0 && len(of.Formulas) > 0 && of.Letters != "" && of.Granted != "" && len(of.Chart.Curve) > 0, true)
+		same(t, c.Name+" is whole", len(of.Settings) > 0 && len(of.Rows) > 0 && len(of.Formulas) > 0 && of.Letters != "" && of.Granted != "" && len(of.Chart.Curve)+len(of.Plot.Lines) > 0, true)
 		// FR-097.
-		same(t, c.Name+" says that it is ideal and what it does not tell", strings.HasPrefix(of.Ideal, "An ideal ") && (strings.Contains(of.Ideal, "does not tell") || strings.Contains(of.Ideal, "tells no")), true)
+		same(t, c.Name+" says that it is ideal and what it does not tell", (strings.HasPrefix(of.Ideal, "An ideal ") || strings.HasPrefix(of.Ideal, "Ideal ")) && (strings.Contains(of.Ideal, "does not tell") || strings.Contains(of.Ideal, "tells no")), true)
 	}
-	same(t, "their names", strings.Join(names, ", "), "Tube, Lever, Lens, Sheet, Scanner, One material, many numbers")
+	same(t, "their names", strings.Join(names, ", "), "Tube, Lever, Lens, Sheet, Scanner, Rod, Heat, Binding, Pump, One material, many numbers")
 }
 
-// FR-085: the arrows and the buttons go round the five, by their settings and not to the chart.
+// FR-085: the arrows and the buttons go round them all, by their settings and not to the chart.
 func TestTheExperimentsGoRound(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	d.SeeExperiment(TubeBench)
-	same(t, "before the first", d.TheExperiment().Before, ScannerBench)
+	same(t, "before the first", d.TheExperiment().Before, PumpBench)
 	for range Benches {
 		after := d.TheExperiment().After
 		d.Move(1)
@@ -157,7 +158,11 @@ func TestKnobsAndReset(t *testing.T) {
 	for _, v := range Benches {
 		d.SeeExperiment(v)
 		for i, s := range d.TheExperiment().Settings {
-			d.Change(s.Knob, 1)
+			way := 1
+			if !s.More {
+				way = -1
+			}
+			d.Change(s.Knob, way)
 			after := d.TheExperiment().Settings[i]
 			same(t, s.Label+" is changed", after.Value != s.Value, true)
 		}
@@ -178,7 +183,7 @@ func TestTheLimits(t *testing.T) {
 	for _, v := range Benches {
 		d.SeeExperiment(v)
 		for i, s := range d.TheExperiment().Settings {
-			same(t, s.Label+" may go both ways or stands at a limit that it names", s.Less && s.More && strings.Contains(s.Under, " to ") || strings.HasPrefix(s.Under, "the least: "), true)
+			same(t, s.Label+" may go both ways or stands at a limit that it names", s.Less && s.More && strings.Contains(s.Under, " to ") || strings.HasPrefix(s.Under, "the least: ") || strings.HasPrefix(s.Under, "the most: "), true)
 			for way, words := range map[int]string{-1: "the least: ", 1: "the most: "} {
 				for range most {
 					d.Change(s.Knob, way)
@@ -232,7 +237,20 @@ func TestEveryChartHoldsItsCurve(t *testing.T) {
 				}
 				return true
 			}
-			for _, p := range c.Curve {
+			line := slices.Clone(c.Curve)
+			for _, l := range of.Plot.Lines {
+				line = append(line, l.At)
+				for _, p := range l.Pieces {
+					line = append(line, p.Of...)
+				}
+				if l.Own != nil {
+					line = append(line, *l.Own)
+				}
+			}
+			if of.Plot.Untold.Says != "" {
+				line = append(line, of.Plot.Untold.At)
+			}
+			for _, p := range line {
 				if !on(p) {
 					t.Fatalf("%s: %v of the curve is off its scales to %v and %v", name, p, c.Across.To, c.Up.To)
 				}
@@ -334,7 +352,7 @@ func TestWhatIsKeptIsMended(t *testing.T) {
 		d.Return(0)
 		at := d.Page().Laboratory
 		same(t, name, at.View, c.view)
-		same(t, name+": the settings hold", at.Tube.Holds() && at.Lever.Holds() && at.Lens.Holds() && at.Diffusion.Holds() && at.Scanner.Holds(), true)
+		same(t, name+": the settings hold", at.Tube.Holds() && at.Lever.Holds() && at.Lens.Holds() && at.Diffusion.Holds() && at.Scanner.Holds() && at.Rod.Holds() && at.Heat.Holds() && at.Binding.Holds() && at.Pump.Holds(), true)
 	}
 }
 

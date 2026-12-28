@@ -25,6 +25,7 @@ const (
 	PickStructure  // asks which structure stands beside the others
 	StructureParts // the parts of one in a list
 	StructureFacts // every fact of one with all it belongs to
+	HowBodiesDiffer
 	systemsViews
 )
 
@@ -46,6 +47,7 @@ type StructureChoice struct {
 // pictures shows.
 type SystemsAt struct {
 	View              SystemsView
+	Sort              int // of the differences: 0 for all of them, else the place among body.Sorts after it
 	System, Structure string
 	Choice            StructureChoice
 	Beside            [MostBeside]string
@@ -55,7 +57,7 @@ type SystemsAt struct {
 }
 
 // ofAStructure reports whether a page is one structure's or shows structures side by side.
-func (v SystemsView) ofAStructure() bool { return v >= OneStructure && v < systemsViews }
+func (v SystemsView) ofAStructure() bool { return v >= OneStructure && v <= StructureFacts }
 
 // ofOne reports whether it is about one structure alone.
 func (v SystemsView) ofOne() bool { return v.ofAStructure() && v != SideBySide && v != PickStructure }
@@ -76,6 +78,8 @@ func (at SystemsAt) with(from SystemsAt) SystemsAt {
 		at.System = from.System
 	case at.View == AllStructures || at.View == Choosing:
 		at.Choice = from.Choice
+	case at.View == HowBodiesDiffer:
+		at.Sort = from.Sort
 	case at.View.ofOne():
 		at.Structure, at.Picture = from.Structure, from.Picture
 	case at.View.ofAStructure():
@@ -104,6 +108,8 @@ func (t systemsTopic) Heading() string {
 		return t.structuresTitled()
 	case Choosing:
 		return chooseTitle
+	case HowBodiesDiffer:
+		return differTitle
 	}
 	return t.ofSubject.Heading()
 }
@@ -111,6 +117,9 @@ func (t systemsTopic) Heading() string {
 // Called is the name of a bookmark, which for a list says what it is chosen by.
 func (t systemsTopic) Called() string {
 	name := t.Heading()
+	if at := t.page.Systems; at.View == HowBodiesDiffer && at.Sort > 0 {
+		return name + ": " + body.Sorts[at.Sort-1]
+	}
 	if said := t.structuresChosenBy(); said != "" && t.page.Systems.View == AllStructures && name == structuresTitle {
 		return name + ": " + said
 	}
@@ -134,6 +143,8 @@ func (t systemsTopic) Credits() string {
 		return listSource
 	case Choosing:
 		return chooseSource
+	case HowBodiesDiffer:
+		return t.differCredits()
 	}
 	var all []ThingShown
 	for i := range t.Desk.Body.Systems.All() {
@@ -155,6 +166,9 @@ func (t systemsTopic) Mend(p *Page) {
 		if !t.ofOneBody(at.Structure, id) || i > 0 && id == at.Beside[0] {
 			at.Beside[i] = ""
 		}
+	}
+	if at.Sort < 0 || at.Sort > len(body.Sorts) {
+		at.Sort = 0
 	}
 	at.Choice.Systems &= 1<<len(all.Systems.All()) - 1
 	at.Choice.Regions &= 1<<len(all.Regions.All()) - 1

@@ -135,6 +135,14 @@ func (s *sheet) cardDrawn(v application.LaboratoryView, r image.Rectangle) {
 		s.sheetCard(r)
 	case application.ScannerBench:
 		s.scannerCard(r)
+	case application.RodBench:
+		s.rodCard(r)
+	case application.HeatBench:
+		s.heatCard(r)
+	case application.BindingBench:
+		s.bindingCard(r)
+	case application.PumpBench:
+		s.pumpCard(r)
 	default:
 		s.hounsfieldCard(r)
 	}
@@ -207,13 +215,9 @@ func (s *sheet) scannerCard(r image.Rectangle) {
 
 // hounsfieldCard has the shape of the chart: a number that falls from one energy to the next.
 func (s *sheet) hounsfieldCard(r image.Rectangle) {
-	const axis, joins, on, off = 5, 5, 16, 12
-	// Where the points stand on the card, in hundredths across and up.
-	falls := points{{8, 88}, {16, 64}, {24, 51}, {40, 39}, {56, 33}, {96, 29}}
-	screens.Strokes(s.Canvas, theme.Black, axis, points{{float64(r.Min.X), float64(r.Min.Y)}, {float64(r.Min.X), float64(r.Max.Y)}, {float64(r.Max.X), float64(r.Max.Y)}})
-	for i, p := range falls {
-		falls[i] = [2]float64{float64(r.Min.X) + p[0]/100*float64(r.Dx()), float64(r.Max.Y) - p[1]/100*float64(r.Dy())}
-	}
+	const joins, on, off = 5, 16, 12
+	s.axes(r)
+	falls := onCard(r, points{{8, 88}, {16, 64}, {24, 51}, {40, 39}, {56, 33}, {96, 29}})
 	s.Dashed(falls, joins, atlas.Dashes{On: on, Off: off}, theme.Black)
 	for _, p := range falls {
 		s.Spotted(p, true)

@@ -10,7 +10,7 @@ The files are in `internal/infrastructure/packed/data`.
 ## Words
 
 `structures.json`, `systems.json`, `entries.json`, `steps.json`, `processes.json`, `moments.json`, `people.json`,
-`plates.json` and `terms.json` hold whole sentences and facts of Wikipedia's articles, under
+`plates.json`, `terms.json` and `differences.json` hold whole sentences and facts of Wikipedia's articles, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 - **By:** Wikipedia's contributors. [SOURCES.md](SOURCES.md) names each article with the number of

@@ -42,6 +42,31 @@ var (
 	Air   = shared.Cyan
 )
 
+// A rod with what pulls at it; a wall and a warm side, then the ways heat goes from it: through a wall,
+// off with the air and in rays.
+var (
+	Rod     = shared.Yellow
+	Pulling = shared.Red
+	Wall    = shared.Yellow
+	Warm    = shared.Orange
+	Ways    = [3]color.RGBA{shared.Red, shared.Blue, shared.Purple}
+)
+
+// A place of a carrier that is taken; the line of a carrier whose places are taken one like another.
+var (
+	Taken = shared.Blue
+	Even  = shared.Orange
+)
+
+// What a pump holds while it is drawn in and while it is squeezed, what goes in and out; the loop of a
+// cycle.
+var (
+	Drawn    = shared.Cyan
+	Squeezed = shared.Red
+	Flowing  = shared.Blue
+	Loop     = shared.Yellow
+)
+
 // Flesh is the body in a drawing of how a picture comes about. Sent is what is sent into it and
 // Back what comes out of it to be measured.
 var (

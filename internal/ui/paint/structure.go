@@ -197,7 +197,7 @@ func (p *Painter) Structure(h worded.Head, of application.StructurePage, says st
 		leads = s.g.Leads(c.X, c.Room)
 	}
 	names := of.Leads.Names()
-	foot := s.Over(names, leads)
+	foot := s.bodiesDiffer(of.Differs, leads.X, leads.Room, s.Over(names, leads))
 	if s.g.Wide() {
 		t.across, t.bare = 2, !of.Muscle
 		p.structureWide(s, t, at, c, foot, each)

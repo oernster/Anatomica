@@ -64,7 +64,7 @@ func (h *holdings) body(from Sources) {
 			}
 			in = strings.Join(names, ", ")
 		}
-		h.add(things.Structure, holding{name: s.Name, under: things.Structure.Word() + ": " + in, article: s.Article, also: s.Also, words: s.Words}, s.ID, Page{Subject: Systems, Systems: SystemsAt{View: OneStructure, Structure: s.ID}})
+		h.add(things.Structure, holding{name: s.Name, under: things.Structure.Word() + ": " + in, article: s.Article, also: s.Also, words: everyWord(from.Body, &s)}, s.ID, Page{Subject: Systems, Systems: SystemsAt{View: OneStructure, Structure: s.ID}})
 	}
 }
 

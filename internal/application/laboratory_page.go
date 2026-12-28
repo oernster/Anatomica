@@ -22,6 +22,7 @@ type ExperimentPage struct {
 	Formulas                [][]string
 	Letters, Granted, Ideal string
 	Chart                   atlas.Chart
+	Plot                    Plot
 	Before, After           LaboratoryView
 }
 
@@ -37,6 +38,14 @@ func (d *Desk) TheExperiment() (page ExperimentPage) {
 		page = sheet(at.Diffusion)
 	case ScannerBench:
 		page = scanner(at.Scanner)
+	case RodBench:
+		page = rod(at.Rod)
+	case HeatBench:
+		page = heat(at.Heat)
+	case BindingBench:
+		page = binding(at.Binding)
+	case PumpBench:
+		page = pump(at.Pump)
 	default:
 		at.View = TubeBench
 		page = tube(at.Tube)

@@ -27,6 +27,26 @@ type Systems struct {
 	Choices       [3]atlas.Options // by their headings
 	Tell, Fitting atlas.Column     // how to choose; the bar over the names that fit
 	Names         []atlas.Column   // of what fits, each from its first line
+	Differ        Differ
+}
+
+// Differ is where the list of how bodies differ has its sorts, so many in each row, what is told of
+// it and its cards.
+type Differ struct {
+	Sorts             []image.Rectangle
+	InSorts           []int
+	SortPx, Tell      int
+	Across, Down, Gap int
+}
+
+func (g *Geometry) differ() {
+	const high, second, inRow, all = 72, 236, 3, 6
+	x, w := g.Across()
+	first := rect(x, atlas.PageTop, w, high)
+	g.Systems.Differ = Differ{Sorts: []image.Rectangle{first, rect(x, second, w, high)}, InSorts: []int{inRow, inRow}, SortPx: 38, Tell: 328, Across: 1, Down: 5, Gap: 16}
+	if g.Wide() {
+		g.Systems.Differ = Differ{Sorts: []image.Rectangle{first}, InSorts: []int{all}, SortPx: 34, Tell: 240, Across: 2, Down: 3, Gap: 16}
+	}
 }
 
 func (g *Geometry) systems() {
@@ -35,6 +55,7 @@ func (g *Geometry) systems() {
 		lineUp, gap    = 34, 50
 		firstName, bar = 40, 26 // the first name under its bar; the letters over a bar
 	)
+	g.differ()
 	x, w := g.Across()
 	at := &g.Systems
 	across, down, note, words, nameUp, rows, listNote := 3, 4, 130, 124, 82, 13, 90

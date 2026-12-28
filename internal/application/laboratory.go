@@ -25,13 +25,18 @@ const (
 	OneWay
 	OneTerm // a word of anatomists
 	EveryTerm
+	RodBench
+	HeatBench
+	BindingBench
+	PumpBench
 	laboratoryViews
 )
 
 // benches are the pages of the experiments by their IDs.
 var benches = map[string]LaboratoryView{
 	laboratory.TubeID: TubeBench, laboratory.LeverID: LeverBench, laboratory.LensID: LensBench, laboratory.DiffusionID: SheetBench,
-	laboratory.ScannerID: ScannerBench, laboratory.HounsfieldID: HounsfieldChart,
+	laboratory.ScannerID: ScannerBench, laboratory.RodID: RodBench, laboratory.HeatID: HeatBench, laboratory.BindingID: BindingBench, laboratory.PumpID: PumpBench,
+	laboratory.HounsfieldID: HounsfieldChart,
 }
 
 // LaboratoryAt is where the reader is among the experiments, with the settings of each; also among
@@ -44,6 +49,10 @@ type LaboratoryAt struct {
 	Lens      laboratory.LensSet
 	Diffusion laboratory.DiffusionSet
 	Scanner   laboratory.ScannerSet
+	Rod       laboratory.RodSet
+	Heat      laboratory.HeatSet
+	Binding   laboratory.BindingSet
+	Pump      laboratory.PumpSet
 }
 
 func (at LaboratoryAt) shown() things.Ref {
@@ -78,6 +87,18 @@ func (at LaboratoryAt) mended() LaboratoryAt {
 	if !at.Scanner.Holds() {
 		at.Scanner = laboratory.FirstScanner
 	}
+	if !at.Rod.Holds() {
+		at.Rod = laboratory.FirstRod
+	}
+	if !at.Heat.Holds() {
+		at.Heat = laboratory.FirstHeat
+	}
+	if !at.Binding.Holds() {
+		at.Binding = laboratory.FirstBinding
+	}
+	if !at.Pump.Holds() {
+		at.Pump = laboratory.FirstPump
+	}
 	return at
 }
 
@@ -95,6 +116,14 @@ func (at LaboratoryAt) with(from LaboratoryAt) LaboratoryAt {
 		at.Diffusion = kept(from.Diffusion, at.Diffusion)
 	case ScannerBench:
 		at.Scanner = kept(from.Scanner, at.Scanner)
+	case RodBench:
+		at.Rod = kept(from.Rod, at.Rod)
+	case HeatBench:
+		at.Heat = kept(from.Heat, at.Heat)
+	case BindingBench:
+		at.Binding = kept(from.Binding, at.Binding)
+	case PumpBench:
+		at.Pump = kept(from.Pump, at.Pump)
 	case OneWay:
 		at.Way = from.Way
 	case OneTerm:
@@ -169,5 +198,5 @@ func (t laboratoryTopic) Behind() (heading string, words []string) {
 	for _, b := range t.Desk.Laboratory.Beams {
 		of = append(of, cited.Words{From: b.From})
 	}
-	return t.behind(of, "Every result is worked out on the tablet by the formula on its page. Each is of an ideal tube, lever, lens, sheet or block; none is of a body.", "The ways of seeing and the terms are told in whole sentences of the sources named here.")
+	return t.behind(of, "Every result is worked out on the tablet by the formula on its page. Each is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier or pump; none is of a body.", "The ways of seeing and the terms are told in whole sentences of the sources named here.")
 }

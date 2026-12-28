@@ -343,5 +343,172 @@
    "Bone": ".149",
    "HU": "875.781"
   }
+ ],
+ "Rod": [
+  {
+   "Case": "solid rod",
+   "Pull": "200",
+   "Outer": "5e-3",
+   "Inner": "0",
+   "Length": "0.1",
+   "Stiffness": "1e10",
+   "Area": "7.8539816339744830962e-5",
+   "Stress": "2546479.0894703253723",
+   "Strain": "0.00025464790894703253723",
+   "Growth": "2.5464790894703253723e-5"
+  },
+  {
+   "Case": "tube of the same outer size",
+   "Pull": "200",
+   "Outer": "5e-3",
+   "Inner": "3e-3",
+   "Length": "0.1",
+   "Stiffness": "1e10",
+   "Area": "5.0265482457436691815e-5",
+   "Stress": "3978873.5772973833942",
+   "Strain": "0.00039788735772973833942",
+   "Growth": "3.9788735772973833942e-5"
+  },
+  {
+   "Case": "squeezed",
+   "Pull": "-200",
+   "Outer": "5e-3",
+   "Inner": "0",
+   "Length": "0.1",
+   "Stiffness": "1e10",
+   "Area": "7.8539816339744830962e-5",
+   "Stress": "-2546479.0894703253723",
+   "Strain": "-0.00025464790894703253723",
+   "Growth": "-2.5464790894703253723e-5"
+  },
+  {
+   "Case": "our largest strain",
+   "Pull": "1000",
+   "Outer": "5e-3",
+   "Inner": "3e-3",
+   "Length": "0.1",
+   "Stiffness": "1e10",
+   "Area": "5.0265482457436691815e-5",
+   "Stress": "19894367.886486916971",
+   "Strain": "0.0019894367886486916971",
+   "Growth": "0.00019894367886486916971"
+  }
+ ],
+ "Heat": [
+  {
+   "Case": "made-up warm plate",
+   "K": "0.5",
+   "H": "5",
+   "Emissivity": "0.9",
+   "Warm": "330.0",
+   "Cool": "290.0",
+   "Thickness": "0.02",
+   "Conducted": "1000.0",
+   "Carried": "200.0",
+   "Radiated": "244.26612107985917825"
+  },
+  {
+   "Case": "alike",
+   "K": "0.5",
+   "H": "5",
+   "Emissivity": "0.9",
+   "Warm": "300.0",
+   "Cool": "300.0",
+   "Thickness": "0.02",
+   "Conducted": "0.0",
+   "Carried": "0.0",
+   "Radiated": "0.0"
+  },
+  {
+   "Case": "turned round",
+   "K": "0.5",
+   "H": "5",
+   "Emissivity": "0.9",
+   "Warm": "290.0",
+   "Cool": "330.0",
+   "Thickness": "0.02",
+   "Conducted": "-1000.0",
+   "Carried": "-200.0",
+   "Radiated": "-244.26612107985917825"
+  }
+ ],
+ "Binding": [
+  {
+   "Case": "at half",
+   "Pressure": "20",
+   "Half": "20",
+   "Steepness": "3",
+   "Taken": "0.5"
+  },
+  {
+   "Case": "no gas",
+   "Pressure": "0",
+   "Half": "20",
+   "Steepness": "3",
+   "Taken": "0.0"
+  },
+  {
+   "Case": "one site",
+   "Pressure": "20",
+   "Half": "40",
+   "Steepness": "1",
+   "Taken": "0.33333333333333333333"
+  },
+  {
+   "Case": "steep",
+   "Pressure": "40",
+   "Half": "20",
+   "Steepness": "3",
+   "Taken": "0.88888888888888888889"
+  },
+  {
+   "Case": "low",
+   "Pressure": "5",
+   "Half": "20",
+   "Steepness": "2.7",
+   "Taken": "0.023135159713496675261"
+  },
+  {
+   "Case": "high",
+   "Pressure": "100",
+   "Half": "20",
+   "Steepness": "2.7",
+   "Taken": "0.98720069347093329808"
+  }
+ ],
+ "Pump": [
+  {
+   "Case": "made-up loop",
+   "Fullest": 100,
+   "Emptiest": 40,
+   "Low": 10,
+   "High": 100,
+   "Cycles": 60,
+   "Moved": 60,
+   "Work": 5400,
+   "EachMinute": 3600
+  },
+  {
+   "Case": "later start of ejection",
+   "Fullest": 100,
+   "Emptiest": 40,
+   "Low": 10,
+   "High": 130,
+   "Cycles": 60,
+   "Moved": 60,
+   "Work": 7200,
+   "EachMinute": 3600
+  },
+  {
+   "Case": "fuller chamber",
+   "Fullest": 120,
+   "Emptiest": 40,
+   "Low": 10,
+   "High": 100,
+   "Cycles": 60,
+   "Moved": 80,
+   "Work": 7200,
+   "EachMinute": 4800
+  }
  ]
 }

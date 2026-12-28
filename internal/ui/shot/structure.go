@@ -8,7 +8,7 @@ import (
 
 // structureShots are the pages of one structure and of some side by side.
 func structureShots(add adds, p *paint.Painter, d *application.Desk) {
-	for _, of := range [...]struct{ name, id string }{{"structure-muscle", "biceps-brachii"}, {"structure", "heart"}} {
+	for _, of := range [...]struct{ name, id string }{{"structure-muscle", "biceps-brachii"}, {"structure-differs", "gastrocnemius"}, {"structure", "heart"}} {
 		d.See(things.Ref{Kind: things.Structure, ID: of.id})
 		add(of.name, p.Structure(d.Head(), d.TheStructure(), ""))
 	}

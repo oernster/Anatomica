@@ -62,7 +62,7 @@ func TestTheSubjects(t *testing.T) {
 		same(t, "its title", d.Head().Title, titled(s)[0])
 		said = append(said, s.String()+": "+of.Under[i])
 	}
-	same(t, "the tiles", strings.Join(said, "; "), "Body: layer by layer; Systems: 399 structures; Tissues and cells: to the molecule; How it works: 104 processes; Timeline: 89 moments; People: 48 of them; Plates: 40 old pictures; Laboratory: 5 experiments")
+	same(t, "the tiles", strings.Join(said, "; "), "Body: layer by layer; Systems: 399 structures; Tissues and cells: to the molecule; How it works: 104 processes; Timeline: 89 moments; People: 48 of them; Plates: 40 old pictures; Laboratory: 9 experiments")
 }
 
 // FR-009: every start shows the front page, with the settings every experiment starts with.
@@ -71,7 +71,8 @@ func TestOpensOnTheFrontPage(t *testing.T) {
 	d := opened(Page{Subject: Timeline})
 	same(t, "the first page", d.Page().Subject, Front)
 	same(t, "nothing stands round it", d.Head(), atlas.Head{})
-	same(t, "the experiments", d.Page().Laboratory, LaboratoryAt{Tube: laboratory.FirstTube, Lever: laboratory.FirstLever, Lens: laboratory.FirstLens, Diffusion: laboratory.FirstDiffusion, Scanner: laboratory.FirstScanner})
+	same(t, "the experiments", d.Page().Laboratory, LaboratoryAt{Tube: laboratory.FirstTube, Lever: laboratory.FirstLever, Lens: laboratory.FirstLens, Diffusion: laboratory.FirstDiffusion, Scanner: laboratory.FirstScanner,
+		Rod: laboratory.FirstRod, Heat: laboratory.FirstHeat, Binding: laboratory.FirstBinding, Pump: laboratory.FirstPump})
 	d.Show(Body)
 	d.Contents()
 	same(t, "back on it", d.Page().Subject, Front)
@@ -142,7 +143,7 @@ func TestAboutTheseFigures(t *testing.T) {
 		same(t, "what it is not for", strings.HasPrefix(last, "Anatomica is for learning.") && strings.Contains(last, "a doctor is the one to ask") && strings.Contains(last, "Nobody qualified in anatomy has read it."), true)
 		read := false
 		for _, b := range of {
-			read = read || strings.Contains(b.Text, "26 December 2026")
+			read = read || strings.Contains(b.Text, "26 to 28 December 2026")
 		}
 		same(t, s.String()+": the day it was read", read, true)
 	}

@@ -21,4 +21,6 @@ func systemsShots(add adds, p *paint.Painter, d *application.Desk) {
 	d.ChooseStructures(application.ByRegion, d.Body.Regions.Place("upper-limb"))
 	add("structures-choose", p.ChooseStructures(d.Head(), d.TheStructureChoices()))
 	d.ClearStructureChoices()
+	d.SeeHowTheyDiffer()
+	add("differ", p.HowTheyDiffer(d.Head(), d.HowTheyDiffer(), 0))
 }

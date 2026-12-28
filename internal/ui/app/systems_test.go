@@ -27,6 +27,32 @@ func (p drawn) ChooseStructures(h worded.Head, of application.ChooseStructuresPa
 	return p.Said(p.Painter.ChooseStructures(h, of), "choose: %s", of.Show)
 }
 
+func (p drawn) HowTheyDiffer(h worded.Head, of application.DifferPage, page int) atlas.Drawn {
+	return p.Said(p.Painter.HowTheyDiffer(h, of, page), "differ: %d of them from %d, page %d", len(of.Of), of.First, page)
+}
+
+// FR-101: the list of how bodies differ opens from the systems, from the page of the bodies shown and
+// from a structure; it has the one last looked at; a sort is chosen from it.
+func TestTheWaysToHowBodiesDiffer(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Systems)
+	r.Sees("systems: 12")
+	r.Does(paint.SeeHowBodiesDiffer, 0)
+	r.Sees("differ: 41 of them from 0")
+	r.Does(atlas.Turn, 1)
+	r.Sees("differ: 41 of them", "page 1")
+	r.Does(paint.ChooseDiffering, 2)
+	r.Sees("differ: 10 of them", "page 0")
+	r.Does(atlas.Turn, 1)
+	r.Sees("differ: 10 of them", "page 1")
+	r.Does(paint.SeeDiffering, 7)
+	r.Sees("structure: ")
+	r.Does(paint.SeeHowBodiesDiffer, 0)
+	r.Sees("differ: 10 of them from 7, page -1")
+	r.Does(atlas.Go, atlas.NavFirst)
+	r.Sees("systems: 12")
+}
+
 // FR-001, FR-008, FR-035, FR-036: the systems open, turn with the tablet and lead to one, then to
 // its list and to a structure; the way back goes to the first page of the subject.
 func TestTheWaysOfTheSystems(t *testing.T) {

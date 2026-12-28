@@ -1,6 +1,13 @@
 package application
 
-import "anatomica/internal/domain/laboratory"
+import (
+	"slices"
+
+	"anatomica/internal/domain/laboratory"
+)
+
+// rodLength is what is written of the length of every rod.
+var rodLength = inUnit(float64(laboratory.RodLength), perMilli, " mm")
 
 // experiment is what is said of one whatever its settings: what its buttons call it, the question
 // it answers, its sources in short, its formulas, those that may share a line together, what each
@@ -59,6 +66,42 @@ var experiments = [laboratoryViews]experiment{
 		ideal:    "An ideal block and an ideal layer, both made up. It tells no dose nor what a grey tone means in a person.",
 		from:     WeakeningKnob, to: SoundKnob,
 	},
+	RodBench: {
+		name: "Rod", asks: "How far does it stretch?",
+		credit:   "Formula: DOE-HDBK-1017/1-93.",
+		formulas: [][]string{{"σ = F / A", "ε = σ / E"}, {"ΔL = ε L", "A = π (r₂² − r₁²)"}},
+		letters:  "σ stress, F pull, A area cut across, ε strain, E stiffness, ΔL what it grows by, L length, r₂ and r₁ outer and inner radius",
+		granted:  "One material, alike all ways and pulled along its axis. Up to a limit that each material has, stress and strain grow together; past it the formula fails.",
+		ideal:    "An ideal rod, " + rodLength + " long. It does not tell how a bone bends nor when anything breaks.",
+		from:     PullKnob, to: InnerKnob,
+	},
+	HeatBench: {
+		name: "Heat", asks: "How much is passed on?",
+		credit:   "Formulas: DOE-HDBK-1012/2-92. The constant σ: NIST.",
+		formulas: [][]string{{"q = k A (T₁ − T₂) / d", "q = h A (T₁ − T₂)"}, {"q = ε σ A (T₁⁴ − T₂⁴)"}},
+		letters:  "q heat each second, k conductivity, A area, d thickness, h convection, ε emissivity, T in kelvin",
+		granted:  "A steady state, flat sides, an area of 1 m²; for rays, surroundings on every side.",
+		ideal:    "Ideal plates. It does not tell what a body gives off: sweat, clothes and blood flow are left out.",
+		from:     WarmKnob, to: EmissivityKnob,
+	},
+	BindingBench: {
+		name: "Binding", asks: "How many places are taken?",
+		credit:   "Formula: Entropy 24 (2022) 1214, CC BY 4.0. Also doi 10.1371/journal.pcbi.1003106, CC BY 4.0.",
+		formulas: [][]string{{"Y = pⁿ / (P₅₀ⁿ + pⁿ)"}},
+		letters:  "Y share of the places taken, p pressure of the gas, P₅₀ pressure at which half are taken, n steepness",
+		granted:  "A made-up carrier with one steepness everywhere; made-up units of pressure.",
+		ideal:    "An ideal curve. It does not tell how much oxygen anybody’s blood holds.",
+		from:     GasKnob, to: SteepnessKnob,
+	},
+	PumpBench: {
+		name: "Pump", asks: "What work does a cycle do?",
+		credit:   "After: Critical Care 20 (2016) 270, doi 10.1186/s13054-016-1439-6, CC BY 4.0.",
+		formulas: [][]string{{"V = V₂ − V₁", "W = (p₂ − p₁) V"}, {"each minute: V × cycles"}},
+		letters:  "V volume moved, V₂ and V₁ fullest and emptiest, W work of a cycle, p₂ and p₁ high and low pressure",
+		granted:  "A made-up pump whose loop has four straight sides; made-up units.",
+		ideal:    "An ideal pump. A heart’s loop is curved; this tells nothing of how well a heart does.",
+		from:     FullestKnob, to: CyclesKnob,
+	},
 	HounsfieldChart: {
 		name: "One material, many numbers", asks: "Is there one number for bone?",
 		credit: "Data: NSRDS-NBS 29, 1969. Formula: doi 10.1371/journal.pone.0208820, CC0.",
@@ -66,7 +109,7 @@ var experiments = [laboratoryViews]experiment{
 }
 
 // Benches are the experiments in their order; the chart beside the scanner is none of them.
-var Benches = []LaboratoryView{TubeBench, LeverBench, LensBench, SheetBench, ScannerBench}
+var Benches = []LaboratoryView{TubeBench, LeverBench, LensBench, SheetBench, ScannerBench, RodBench, HeatBench, BindingBench, PumpBench}
 
 // Name is what the buttons to an experiment call it.
 func (v LaboratoryView) Name() string { return experiments[v].name }
@@ -82,7 +125,7 @@ type LaboratoryPage struct{ Cards []ExperimentCard }
 
 // TheLaboratory is that page: the experiments with the chart beside them.
 func (d *Desk) TheLaboratory() (page LaboratoryPage) {
-	for v := TubeBench; v <= HounsfieldChart; v++ {
+	for _, v := range append(slices.Clone(Benches), HounsfieldChart) {
 		page.Cards = append(page.Cards, ExperimentCard{View: v, Name: v.Name(), Asks: experiments[v].asks})
 	}
 	return page

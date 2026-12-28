@@ -32,7 +32,7 @@ func TestWhatIsBuiltIn(t *testing.T) {
 		"tissues": {len(all.Tissues.Of(things.Tissue)), 40}, "cells": {len(all.Tissues.Of(things.Cell)), 78}, "parts of cells": {len(all.Tissues.Of(things.Part)), 29},
 		"molecules": {len(all.Tissues.Of(things.Molecule)), 16}, "micrographs": {len(all.Tissues.Micrographs.All()), 109}, "steps": {len(all.Tissues.Steps), 7},
 		"processes": {len(all.Processes.All()), 104}, "moments": {len(all.Moments.All()), 89}, "people": {len(all.People.All()), 48}, "plates": {len(all.Plates.All()), 40},
-		"ways": {len(all.Seeing.All()), 6}, "terms": {len(all.Seeing.Terms.All()), 129}, "experiments": {len(all.Laboratory.All()), 6}, "energies": {len(all.Laboratory.Beams), 6},
+		"ways": {len(all.Seeing.All()), 6}, "terms": {len(all.Seeing.Terms.All()), 129}, "experiments": {len(all.Laboratory.All()), 10}, "differences": {len(all.Body.Differing("")), 41}, "energies": {len(all.Laboratory.Beams), 6},
 		"in no system": {len(all.Body.InNoSystem()), 11},
 	} {
 		if c.got != c.want {
@@ -92,8 +92,9 @@ func TestBadDataIsRefused(t *testing.T) {
 		"facts of no source": folder(StructuresFile, `[{"ID": "a", "Facts": [{"Name": "Vein", "Says": "x"}]}]`),
 		"a fact in dispute":  folder(StructuresFile, `[{"ID": "a", "Facts": [{"Name": "Vein", "Says": "x"}], "FactsFrom": {}, "Differs": ["Vein"]}]`),
 		"a lead":             folder(StructuresFile, `[{"ID": "a", "Leads": [{"Kind": "process", "ID": "b"}]}]`), "a kind": folder(ProcessesFile, `[{"ID": "a", "Leads": [{"Kind": "tail", "ID": "b"}]}]`),
-		"a view of nobody": folder(ViewsFile, `[{"ID": "a", "Seen": "front", "MM": 1, "Parts": [{}]}]`),
-		"a side":           folder(ViewsFile, `[{"ID": "a", "Body": "man", "Seen": "under", "MM": 1, "Parts": [{}]}]`), "no scale": folder(ViewsFile, `[{"ID": "a", "Body": "man", "Seen": "front", "Parts": [{}]}]`),
+		"a difference of nothing": folder(DifferencesFile, `[{"Of": "a", "Sort": "Muscles", "Words": {"Sentences": ["x"]}}]`),
+		"a view of nobody":        folder(ViewsFile, `[{"ID": "a", "Seen": "front", "MM": 1, "Parts": [{}]}]`),
+		"a side":                  folder(ViewsFile, `[{"ID": "a", "Body": "man", "Seen": "under", "MM": 1, "Parts": [{}]}]`), "no scale": folder(ViewsFile, `[{"ID": "a", "Body": "man", "Seen": "front", "Parts": [{}]}]`),
 		"a part of nothing": folder(ViewsFile, `[{"ID": "a", "Body": "man", "Seen": "front", "MM": 1, "Parts": [{"Of": ["b"]}]}]`),
 		"a layer":           folder(RegionsFile, `[{"ID": "a", "Layers": [{"Name": "Bones", "View": "b"}]}]`), "a micrograph": folder(EntriesFile, `[{"ID": "a", "Kind": "cell", "Micrograph": "b"}]`),
 		"a sort of entry": folder(EntriesFile, `[{"ID": "a", "Kind": "person"}]`), "whose": folder(MicrographsFile, `[{"ID": "a"}]`), "a step alone": folder(StepsFile, `[{"ID": "a", "Joins": {}}]`),

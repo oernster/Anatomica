@@ -24,17 +24,34 @@ const (
 // Laboratory draws the page the subject opens on: a card for each experiment and for the chart
 // (FR-085).
 func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas.Drawn {
-	const namePx = 48
 	s := p.head(h)
 	for i, c := range of.Cards {
 		at := p.g.Laboratory.Cards[i]
 		s.Card(at.Box)
 		s.cardDrawn(c.View, at.Art)
-		s.Shrunk(c.Name, image.Pt(at.Name.X, at.Name.TitleY), at.Name.Room, canvas.SansBold, canvas.Middle, namePx, atlas.AxisPx)
-		s.Shrunk(c.Asks, image.Pt(at.Asks.X, at.Asks.TitleY), at.Asks.Room, canvas.Sans, canvas.Middle, atlas.KeyPx, atlas.AxisPx)
+		s.cardSaid(c.Name, c.Asks, at.Words)
 		s.Spot(at.Box, SeeExperiment, int(c.View))
 	}
 	return s.Finish(h)
+}
+
+// cardSaid draws the name of an experiment over its question, both about the middle of a box.
+func (s *sheet) cardSaid(name, asks string, r image.Rectangle) {
+	const nameStep, asksStep, wide, air = 50, 44, atlas.AxisPx, 4
+	namePx, asksPx := atlas.LongPx, wide
+	if !s.g.Wide() {
+		namePx, asksPx = atlas.LabelPx, benchTitlePx
+	}
+	names, words := s.Broken(name, r.Dx(), namePx, canvas.SansBold), s.Broken(asks, r.Dx(), asksPx, canvas.Sans)
+	x, y := r.Min.X+r.Dx()/2, r.Min.Y+(r.Dy()-nameStep*len(names)-asksStep*len(words))/2+asksPx
+	for _, l := range names {
+		s.Say(l, image.Pt(x, y), namePx, canvas.SansBold, theme.Black, canvas.Middle)
+		y += nameStep
+	}
+	for _, l := range words {
+		s.Say(l, image.Pt(x, y+air), asksPx, canvas.Sans, theme.Black, canvas.Middle)
+		y += asksStep
+	}
 }
 
 // The sizes of what is told on the page of an experiment.
@@ -49,46 +66,73 @@ const (
 // it does not tell and its chart (FR-086, FR-097).
 func (p *Painter) Experiment(h worded.Head, of application.ExperimentPage) atlas.Drawn {
 	const (
-		toFacts, step, under  = 40, 60, 16 // from the settings to the results; between them; under them
-		toGrounds, toIdeal    = 20, 16
+		toIdeal               = 16
 		tallGrounds, tallPlot = 26, 66
+		under                 = 16 // the results
 		overIdeal, titleUp    = 104, 28
 	)
 	s, l := p.head(h), p.g.Laboratory
-	s.Panel(l.Drawing, 0, boxEdge, theme.White, theme.Black)
-	s.drawn(of.Drawing, l.Drawing)
-	at, foot := p.g.Settings(len(of.Settings))
+	several := abreast(of.Drawing)
+	b, set := p.g.Bench(len(of.Settings), several), roomy
+	switch {
+	case several && s.g.Wide():
+		set = closeWide
+	case several:
+		set = closeTall
+	}
+	s.Panel(b.Drawing, 0, boxEdge, theme.White, theme.Black)
+	s.drawn(of.Drawing, b.Drawing)
 	for i, one := range of.Settings {
-		s.Stepper(at[i], one.Stepper, atlas.Asks{Act: StepLess, At: int(one.Knob)}, atlas.Asks{Act: StepMore, At: int(one.Knob)})
+		s.Stepper(b.Settings[i], one.Stepper, atlas.Asks{Act: StepLess, At: int(one.Knob)}, atlas.Asks{Act: StepMore, At: int(one.Knob)})
 	}
 	facts, wide := l.Facts, l.Beside.Room == 0
-	if wide {
-		facts.TitleY = foot + toFacts
+	if wide || several {
+		facts.TitleY = b.Foot + set.toFacts
 	}
-	y := facts.TitleY + step*len(of.Rows)
-	s.Rows(of.Rows, facts, facts.TitleY, step, y+under, atlas.SmallPx)
+	y := facts.TitleY + set.step*len(of.Rows)
+	s.Rows(of.Rows, facts, facts.TitleY, set.step, y+under, set.px)
 	if of.Near != "" {
 		y = s.near(of, facts, y)
 	}
 	box, end := l.Chart, 0
 	if wide {
-		y = s.grounds(of, atlas.Column{X: facts.X, Room: facts.Room, TitleY: y + toGrounds}, true)
+		y = s.grounds(of, atlas.Column{X: facts.X, Room: facts.Room, TitleY: y + set.toGrounds}, set.formulas, true)
 		end = s.Para(of.Ideal, image.Pt(facts.X, y+toIdeal), facts.Room, benchLines, benchPx, benchStep)
 	} else {
 		box.Min.Y = y + tallPlot
-		low := s.grounds(of, atlas.Column{X: l.Beside.X, Room: l.Beside.Room, TitleY: y + tallGrounds}, false)
+		low := s.grounds(of, atlas.Column{X: l.Beside.X, Room: l.Beside.Room, TitleY: y + tallGrounds}, set.formulas, false)
 		end = s.Para(of.Ideal, image.Pt(facts.X, max(box.Max.Y+overIdeal, low+toIdeal)), facts.Room, benchLines, benchPx, benchStep)
 	}
 	if end-benchStep > s.g.End() {
 		s.Cut = append(s.Cut, "what is under the results of "+h.Title)
 	}
 	left, _ := s.g.Across()
-	s.Chart(of.Chart, atlas.Charted{Box: box, Title: atlas.Column{X: left, Room: box.Max.X - left, TitleY: box.Min.Y - titleUp}})
+	s.plotted(of, atlas.Charted{Box: box, Title: atlas.Column{X: left, Room: box.Max.X - left, TitleY: box.Min.Y - titleUp}})
 	button := func(v application.LaboratoryView) atlas.Button {
 		return atlas.Button{Label: v.Name(), Act: SeeExperiment, At: int(v)}
 	}
 	s.Pressed(l.Buttons, button(of.Before), button(of.After), atlas.Button{Label: "Reset", Act: ResetExperiment})
 	return s.Finish(h)
+}
+
+// benchSet is how close the results of an experiment stand: from its settings, one to the next, their
+// size, to the formulas and the size of those.
+type benchSet struct{ toFacts, step, px, toGrounds, formulas int }
+
+// They are roomy but where a drawing of several side by side has more settings.
+var (
+	roomy     = benchSet{40, 60, atlas.SmallPx, 20, atlas.SmallPx}
+	closeWide = benchSet{34, 54, atlas.KeyPx, 8, benchTitlePx}
+	closeTall = benchSet{36, 58, atlas.SmallPx, 20, atlas.KeyPx}
+)
+
+// abreast says that a drawing is of several side by side.
+func abreast(of any) bool {
+	switch of.(type) {
+	case application.HeatDrawing, application.PumpDrawing:
+		return true
+	}
+	return false
 }
 
 // boxEdge is the line round a drawing.
@@ -108,7 +152,7 @@ func (s *sheet) near(of application.ExperimentPage, at atlas.Column, y int) int 
 
 // grounds draws the formulas, those of a line beside each other where along says so, what their
 // letters are and what is taken for granted; it answers the baseline of a line after them.
-func (s *sheet) grounds(of application.ExperimentPage, at atlas.Column, along bool) int {
+func (s *sheet) grounds(of application.ExperimentPage, at atlas.Column, px int, along bool) int {
 	const (
 		first, apart, step, air = 50, 56, 52, 10 // to the first formula, between two of a line and of a column
 		granted                 = 44
@@ -124,7 +168,7 @@ func (s *sheet) grounds(of application.ExperimentPage, at atlas.Column, along bo
 			if i > 0 && !along {
 				x, y = at.X, y+step
 			}
-			x = apart + s.Label(one, image.Pt(x, y), at.X+at.Room-x, atlas.SmallPx, canvas.Sans, canvas.Start)
+			x = apart + s.Label(one, image.Pt(x, y), at.X+at.Room-x, px, canvas.Sans, canvas.Start)
 		}
 		y += step
 	}
