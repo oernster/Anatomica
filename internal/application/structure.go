@@ -110,7 +110,7 @@ func (t structureTopic) wordsAndFacts(of []*body.Structure) string {
 // to that.
 func (t structureTopic) Lead() { t.page.Systems.View = AllStructures }
 
-// Step goes to the structure before or after in that list (FR-008).
+// Step goes to the structure before or after in that list (FR-039).
 func (t structureTopic) Step(n int) {
 	at := &t.page.Systems
 	at.View, at.Structure, at.Picture = OneStructure, t.structureStepped(at.Structure, n), 0

@@ -59,7 +59,7 @@ Out of scope (decided, not deferred):
 | Label | What stands behind what is showing: Sources (words and figures of a named source), Model (a picture worked out from a model of a body), Microscope (a photograph through one), Old plate (a drawing or photograph out of the history), Worked out (the app's own arithmetic) or Schematic (a drawing that explains, not to scale) |
 | Structure | One named part of the body, from an organ system's bone or vessel down to a gland in the skin |
 | Teaching models | BodyParts3D 4.0, the first of the two bodies the pictures come from: scanned teaching models, artists' work and one scanned heart |
-| Visible Human | The second: one man, photographed slice by slice after his death; here through the Voxel-Man labels and the Human Reference Atlas |
+| Visible Human | The second: one man, photographed slice by slice after his death; here through the Voxel-Man labels |
 | Layer | Bones, muscles, vessels, organs or the brain with its nerves, shown apart |
 | System | One of eleven groups the sources use, such as the digestive system |
 | Eye and ear | A twelfth group; it is the app's own and is called that |
@@ -112,7 +112,7 @@ The sources, measured on a computer on 2026-12-26:
 | Wikipedia at fixed revisions | Words | 3,370 sentences on 399 structures, 104 processes, 78 cells, 40 tissues, 29 cell parts, 23 systems, 16 molecules and 129 terms |
 | Wikipedia's boxes of facts | Origin, insertion, action, nerve, artery and the like | 806 facts on 288 structures. 39 disagree with the names' sources: see FR-033 |
 | BodyParts3D 4.0 | The teaching models | 2,234 parts. 201 of the 394 structures are joined to them by the same identifier; for the others the join is not made or there is no part |
-| Voxel-Man, the Human Reference Atlas | The Visible Human | The trunk in 202 named objects; 918 shapes of the male body |
+| Voxel-Man | The Visible Human | The trunk in 202 named objects |
 | Wikipedia | Moments and people | 89 moments, 60 of them in Europe; 48 people, 39 with a portrait of which 10 are imagined |
 | Wikimedia Commons | Old plates | 40; nine carry a source's word that the plate, its book or its idea was wrong |
 | Wikimedia Commons | Photographs through the microscope | 109; the pages of 46 do not say whose tissue it is, those of 9 name no more than a mammal; 27 have a scale bar |
@@ -708,7 +708,7 @@ The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md 
 |---|---|---|
 | BodyParts3D 4.0 | CC BY 4.0; credit "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" | The teaching models |
 | Voxel-Man Segmented Inner Organs of the Visible Human Male | CC BY | The trunk of the Visible Human |
-| Human Reference Atlas 1.10 | CC BY 4.0 | Shapes of the Visible Human; its tables |
+| Human Reference Atlas 1.10 | CC BY 4.0 | Its tables of names |
 | Uberon v2026-11-05 | CC BY 3.0 | Names and relations |
 | Foundational Model of Anatomy 5.1.0 | CC BY 4.0 | Names and relations |
 | Cell Ontology v2026-12-22 | CC BY 4.0 | Names of cells |
@@ -774,9 +774,9 @@ disproportionate.
 | FR-005 | `application`: `TestEveryMoment`, `TestEveryPerson`, `TestWhatIsShortSideBySide`, `TestWhatNoSourceGives`, `TestWhatStandsBesideEveryPhotograph`; `infrastructure/packed`: `TestWhateverHasAPageIsToldOf`; `tests/fit`: `TestEveryStructureFits` |
 | FR-006 | `application`: `TestABookmarkOfNothing`, `TestAKeptCell`, `TestAKeptExperiment`, `TestAKeptExperimentIsNamed`, `TestAKeptTouch`, `TestBookmarks`, `TestKeptPagesOfEntries`, `TestKeptPagesOfProcesses`, `TestWhatIsKeptIsMended`, `TestWhatIsKeptOfAStructureIsMended`, `TestWhatStandsRoundABody`; `ui/app`: `TestBookmarks` |
 | FR-007 | `application`: `TestABookmarkThatCannotBeSaved`; `ui/app`: `TestBookmarks` |
-| FR-008 | `application`: `TestTheArrowsOfAStructure`; `ui/app`: `TestLaboratoryOpens`, `TestPeopleOpens`, `TestPlatesOpens`, `TestProcessesOpens`, `TestSeeingOpens`, `TestTheLayersOfTheBody`, `TestTheStructureOfTheDay`, `TestTheWaysOfTheSystems`, `TestTimelineOpens`, `TestTissuesOpens` |
+| FR-008 | `ui/app`: `TestLaboratoryOpens`, `TestPeopleOpens`, `TestPlatesOpens`, `TestProcessesOpens`, `TestSeeingOpens`, `TestTheLayersOfTheBody`, `TestTheStructureOfTheDay`, `TestTheWaysOfTheSystems`, `TestTimelineOpens`, `TestTissuesOpens` |
 | FR-009 | `application`: `TestAKeptExperimentIsNamed`, `TestKeptPagesOfProcesses`, `TestOnlyThoseWithAPhotograph`, `TestOpensOnTheFrontPage`, `TestTheArrowsOfAPerson`, `TestTheSettingsStay`, `TestWhatIsKeptIsMended`, `TestWhatStaysWithAnotherPage`; `ui/app`: `TestAnExperimentAnswers`, `TestBookmarks` |
-| FR-010 | `application`: `TestEverythingHasItsPage`; `ui/app`: `TestTheMenu`; `tests/fit`: `TestAboutEndsAboveBack` |
+| FR-010 | `ui/app`: `TestTheMenu`; `tests/fit`: `TestAboutEndsAboveBack` |
 | FR-011 | `application`: `TestAMicrographKeptApart`, `TestAPhotographKeptApart`, `TestAPlateKeptApartIsNotOnAWay`, `TestHowBodiesWereComeBy`, `TestShowingOneOrAll`, `TestWhatIsKeptApart`, `TestWhatStandsBesideAMoment`, `TestWhatTheTilesShow`, `TestWhereTheBodiesComeFrom`; `infrastructure/packed`: `TestWhatIsKeptApart`; `ui/app`: `TestAPlateKeptApart`, `TestAnEntryKeptApart`, `TestThePageOfEveryThing`; `tests/fit`: `TestPlatesFits` |
 | FR-012 | `application`: `TestAChoiceThatCannotBeKept`, `TestShowingOneOrAll`; `ui/app`: `TestAPlateKeptApart`, `TestAnEntryKeptApart`, `TestTheQuestionLeaves` |
 | FR-013 | `application`: `TestAboutTheseFigures`, `TestTheFirstStart`; `infrastructure/packed`: `TestNothingTellsOfAnybodysHealth`; `ui/app`: `TestTheFirstStart`; `tests/fit`: `TestAboutEndsAboveBack`, `TestTheNoticeFits` |
@@ -788,24 +788,24 @@ disproportionate.
 | FR-019 | `application`: `TestANoteOnTheHeart`, `TestEverythingHasItsPage` |
 | FR-020 | the `ui/writing` tests, in reMarkablePro-common (`TestInkThatCannotBeSaved`) |
 | FR-021 | `cmd/packanatomica`: `TestTheFontsHaveEveryLetter`; `infrastructure/sources`: `TestTheWordsAreClean`; the `wikipedia` tests, in reMarkablePro-common (`TestADrawingInAnotherLanguageIsLeftOut`) |
-| FR-022 | `application`: `TestNoStructureOfTheDay`, `TestPointingAtAStructure`, `TestTheStructureOfTheDay`; `domain/body`: `TestForADay`; `ui/layout`: `TestTheFrontPageIsThatOfTheDrawing`, `TestThePlacesOfAStructure`, `TestThePlacesOfTheProcesses`, `TestThePlacesOfTheScale`, `TestTheSystemsAndTheirLists`; `tests/fit`: `TestTheFrontPageFits` |
+| FR-022 | `application`: `TestNoStructureOfTheDay`, `TestPointingAtAStructure`, `TestTheStructureOfTheDay`; `domain/body`: `TestForADay`; `ui/layout`: `TestTheFrontPageIsThatOfTheDrawing`; `tests/fit`: `TestTheFrontPageFits` |
 | FR-025 | `application`: `TestEveryLayer`, `TestTheLayers`; `infrastructure/packed`: `TestThePicturesOfTheModels`; `ui/app`: `TestANameBesideTheFigure`, `TestTheLayersOfTheBody`; `ui/layout`: `TestThePagesOfTheBody`; `ui/paint`: `TestATouchOnACloserFigure`, `TestTheLinesOfTheNames`, `TestTheNamesBesideAFigure`; `tests/fit`: `TestTheLayersFit` |
 | FR-026 | `application`: `TestATouchStays`, `TestEveryLayer`, `TestThePartsOfAPicture`, `TestTouchingAPartWithNoPage`, `TestTouchingARegion`, `TestTouchingTheLeftFemur`; `domain/body`: `TestPartsOfAPicture`; `infrastructure/packed`: `TestThePicturesOfTheModels`; `ui/app`: `TestTouchingTheFigure`; `ui/paint`: `TestThePartUnderATap`; `tests/fit`: `TestEveryPartTouchedFits` |
-| FR-027 | `application`: `TestTouchingAPartWithNoPage`, `TestTouchingARegion`; `ui/paint`: `TestATouchOnACloserFigure`, `TestThePartUnderATap`; `tests/fit`: `TestTheRealPicturesFit`, `TestTheWhiteBesideARib` |
+| FR-027 | `application`: `TestTouchingAPartWithNoPage`, `TestTouchingARegion`; `ui/paint`: `TestATouchOnACloserFigure`, `TestThePartUnderATap`; `tests/fit`: `TestTheWhiteBesideARib` |
 | FR-028 | `application`: `TestTheListOfALayer`, `TestTheListOfARegion`, `TestThePartsOfAPicture`; `ui/app`: `TestTheWaysWithinTheBody`; `tests/fit`: `TestTheLayersFit`, `TestTheRegionsFit` |
-| FR-029 | `application`: `TestEveryPictureOfAModel`, `TestEveryRegion`, `TestTheArrowsOfAMoment`, `TestTheArrowsOfAPerson`, `TestTheModelsOfTheScale`; `infrastructure/packed`: `TestTheSidesOfTheBody`; `ui/paint`: `TestTheLiverIsOnTheRight`, `TestTheWordsOverAPicture` |
+| FR-029 | `application`: `TestEveryPictureOfAModel`, `TestEveryRegion`, `TestTheModelsOfTheScale`; `infrastructure/packed`: `TestTheSidesOfTheBody`; `ui/paint`: `TestTheLiverIsOnTheRight`, `TestTheWordsOverAPicture` |
 | FR-030 | `application`: `TestEveryPictureOfAModel`, `TestEveryRegion` |
-| FR-031 | `application`: `TestAColourOfManyParts`, `TestAPartBorrowsItsWhole`, `TestEveryPictureSaysWhatItIs`, `TestWhatALayerLacks`, `TestWhatNoSourceGives`; `tests/fit`: `TestEveryStructureFits` |
-| FR-032 | `application`: `TestThePagesAboutNoOneThing`, `TestWhatAPageOfASystemSays`, `TestWhereTheBodiesComeFrom`; `ui/app`: `TestTheHeartbeatLeadsToItsModels`, `TestThePicturesAndTheFacts`, `TestTheSharedWays`; `ui/layout`: `TestThePagesOfTheBody`; `tests/fit`: `TestTheLayersFit`, `TestTheOriginFits`, `TestTheRegionsFit` |
+| FR-031 | `application`: `TestAPartBorrowsItsWhole`, `TestEveryPictureSaysWhatItIs`, `TestWhatALayerLacks`, `TestWhatAPageOfASystemSays`, `TestWhatNoSourceGives`; `tests/fit`: `TestEveryStructureFits` |
+| FR-032 | `application`: `TestThePagesAboutNoOneThing`, `TestWhereTheBodiesComeFrom`; `ui/app`: `TestTheHeartbeatLeadsToItsModels`, `TestThePicturesAndTheFacts`, `TestTheSharedWays`; `ui/layout`: `TestThePagesOfTheBody`; `tests/fit`: `TestTheLayersFit`, `TestTheOriginFits`, `TestTheRegionsFit` |
 | FR-033 | `application`: `TestTheBiceps`; `infrastructure/packed`: `TestWhereSourcesDiffer`; `tests/fit`: `TestEveryStructureFits` |
 | FR-034 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestWhereTheBodiesComeFrom`; `tests/fit`: `TestTheOriginFits` |
 | FR-035 | `application`: `TestTheSystemsOfTheBody`, `TestWhatAPageOfASystemSays`; `infrastructure/packed`: `TestWhatIsBuiltIn`; `ui/app`: `TestTheWaysOfTheSystems`; `ui/layout`: `TestTheSystemsAndTheirLists`; `tests/fit`: `TestTheSystemsFit` |
-| FR-036 | `application`: `TestTheCardiovascularSystem`, `TestWhatAPageOfASystemSays`; `ui/app`: `TestTheWaysOfTheSystems`, `TestWhatASystemLeadsTo`; `tests/fit`: `TestTheSystemsFit` |
-| FR-037 | `application`: `TestAStructureInManyRegions`, `TestTheListOfASystem`, `TestThePagesAboutNoOneThing`, `TestThoseInNoSystem`, `TestWhatNoSourceGives`; `domain/body`: `TestWhereTheyBelong`; `ui/app`: `TestChoosingStructures`, `TestTheSharedWays`; `tests/fit`: `TestTheListsOfStructuresFit` |
+| FR-036 | `application`: `TestTheCardiovascularSystem`, `TestTheListOfASystem`, `TestWhatAPageOfASystemSays`; `ui/app`: `TestTheWaysOfTheSystems`, `TestWhatASystemLeadsTo`; `tests/fit`: `TestTheSystemsFit` |
+| FR-037 | `application`: `TestThePagesAboutNoOneThing`, `TestThoseInNoSystem`, `TestWhatNoSourceGives`; `domain/body`: `TestWhereTheyBelong`; `ui/app`: `TestChoosingStructures`, `TestTheSharedWays`; `tests/fit`: `TestTheListsOfStructuresFit` |
 | FR-038 | `application`: `TestEveryRegion`, `TestTheListOfTheRegions`, `TestThePagesAboutNoOneThing`, `TestTheThorax`; `domain/body`: `TestWhereTheyBelong`; `infrastructure/packed`: `TestWhatIsBuiltIn`; `ui/app`: `TestTheWaysOutOfARegion`, `TestTheWaysWithinTheBody`; `ui/layout`: `TestThePagesOfTheBody`; `tests/fit`: `TestTheRegionsFit` |
-| FR-039 | `application`: `TestAStructureInManyRegions`, `TestChoosingStructures`, `TestTheListOfASystem`, `TestWhatTheListIsChosenBy`; `ui/app`: `TestChoosingStructures`; `ui/layout`: `TestTheSystemsAndTheirLists`; `tests/fit`: `TestTheChoicesFit`, `TestTheListsOfStructuresFit` |
+| FR-039 | `application`: `TestAStructureInManyRegions`, `TestChoosingStructures`, `TestTheArrowsOfAStructure`, `TestTheListOfASystem`, `TestWhatTheListIsChosenBy`; `ui/app`: `TestChoosingStructures`; `ui/layout`: `TestTheSystemsAndTheirLists`; `tests/fit`: `TestTheChoicesFit`, `TestTheListsOfStructuresFit` |
 | FR-040 | `application`: `TestNothingFits`; `ui/app`: `TestChoosingStructures`; `tests/fit`: `TestTheChoicesFit` |
-| FR-041 | `application`: `TestTheHeart`, `TestTheListsOfAStructure`, `TestThePicturesOfAStructure`; `ui/app`: `TestThePicturesAndTheFacts`, `TestTheWaysOfTheHeart`; `ui/layout`: `TestThePlacesOfAStructure`; `ui/paint`: `TestAPointLiesInItsPart`, `TestNamesBesideAPicture`; `tests/fit`: `TestEveryStructureFits`, `TestTheRealPicturesFit` |
+| FR-041 | `application`: `TestAStructureInManyRegions`, `TestTheHeart`, `TestTheListsOfAStructure`, `TestThePicturesOfAStructure`; `ui/app`: `TestThePicturesAndTheFacts`, `TestTheWaysOfTheHeart`; `ui/layout`: `TestThePlacesOfAStructure`; `ui/paint`: `TestAPointLiesInItsPart`, `TestNamesBesideAPicture`; `tests/fit`: `TestEveryStructureFits`, `TestTheRealPicturesFit` |
 | FR-042 | `application`: `TestTheBiceps`, `TestThePicturesOfAStructure`; `ui/app`: `TestThePicturesAndTheFacts`; `tests/fit`: `TestEveryStructureFits` |
 | FR-043 | `application`: `TestTheHeartCutOpen`, `TestWhatIsToldOfTwoHollows`; `ui/app`: `TestTheWaysOfTheHeart`; `ui/layout`: `TestThePlacesOfAStructure`; `tests/fit`: `TestEveryStructureFits` |
 | FR-044 | `application`: `TestChangingThoseSideBySide`, `TestTheirOtherSide`, `TestThreeBonesSideBySide`, `TestWhatIsShortSideBySide`, `TestWhatMayStandBeside`; `ui/app`: `TestTheWaysSideBySide`; `ui/layout`: `TestThePlacesOfAStructure`; `tests/fit`: `TestStructuresSideBySideFit` |
@@ -823,11 +823,11 @@ disproportionate.
 | FR-061 | `application`: `TestOneProcess`; `ui/app`: `TestTheWaysOfAProcess`; `tests/fit`: `TestEveryProcessFits` |
 | FR-062 | `application`: `TestThePagesAboutNoOneThing`, `TestTheSenses`, `TestTheSensesAreJoinedByTheSources`; `ui/app`: `TestTheWaysOfTheSenses`; `ui/layout`: `TestThePlacesOfTheProcesses`; `tests/fit`: `TestTheSensesFit` |
 | FR-065 | `application`: `TestChoosingALineOfTime`, `TestTheListOfTheMoments`, `TestTheScaleOfTheYears`; `infrastructure/packed`: `TestTheMoments`, `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestTheLinesOfTime`; `tests/fit`: `TestEveryMomentFits`, `TestTimelineFits` |
-| FR-066 | `application`: `TestChoosingALineOfTime`, `TestWhyMostAreInEurope`; `domain/history`: `TestMoments`; `ui/app`: `TestTheDatesStayWhenTheLinesChange`, `TestTheLinesOfTime`; `tests/fit`: `TestTimelineFits` |
+| FR-066 | `application`: `TestChoosingALineOfTime`, `TestTheArrowsOfAMoment`, `TestWhyMostAreInEurope`; `domain/history`: `TestMoments`; `ui/app`: `TestTheDatesStayWhenTheLinesChange`, `TestTheLinesOfTime`; `tests/fit`: `TestTimelineFits` |
 | FR-067 | `application`: `TestEveryMoment`, `TestTheMomentOfHarvey`; `ui/app`: `TestTheWaysFromAMoment`; `tests/fit`: `TestEveryMomentFits` |
 | FR-068 | `application`: `TestWhatIsNotSettled`; `infrastructure/packed`: `TestTheMoments`; `tests/fit`: `TestEveryMomentFits` |
 | FR-069 | `application`: `TestHowBodiesWereComeBy` |
-| FR-070 | `application`: `TestTheListOfThePeople`, `TestWhereThePeopleAreFrom`; `domain/history`: `TestMoments`, `TestPeopleAndPlates`; `infrastructure/packed`: `TestEveryPhotographIsThere`, `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestChoosingWhereTheyAreFrom`; `tests/fit`: `TestPeopleFits` |
+| FR-070 | `application`: `TestTheArrowsOfAPerson`, `TestTheListOfThePeople`, `TestWhereThePeopleAreFrom`; `domain/history`: `TestMoments`, `TestPeopleAndPlates`; `infrastructure/packed`: `TestEveryPhotographIsThere`, `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestChoosingWhereTheyAreFrom`; `tests/fit`: `TestPeopleFits` |
 | FR-071 | `application`: `TestEveryPerson`, `TestThePageOfVesalius`; `domain/history`: `TestPeopleAndPlates`; `ui/app`: `TestTheWaysFromAPerson`; `tests/fit`: `TestEveryPersonFits` |
 | FR-072 | `application`: `TestEveryPerson`, `TestTheListOfThePeople`; `infrastructure/packed`: `TestThePeopleAndThePlates`; `tests/fit`: `TestEveryPersonFits`, `TestPeopleFits` |
 | FR-075 | `application`: `TestTheListOfThePlates`, `TestThePlatesByMaker`; `infrastructure/packed`: `TestEveryPhotographIsThere`, `TestThePeopleAndThePlates`, `TestWhatIsBuiltIn`; `ui/app`: `TestTheListsOfThePlates`; `tests/fit`: `TestPlatesFits` |
@@ -862,10 +862,10 @@ disproportionate.
 | NFR-ACCURATE-002 | `domain/laboratory`: every test |
 | NFR-DIGITS-001 | `application`: `TestEveryChartHoldsItsCurve`, `TestTheResults` |
 | NFR-GEOMETRY-001 | `infrastructure/packed`: `TestTheSidesOfTheBody` |
-| NFR-COLOUR-001 | `application`: `TestAColourOfManyParts`; `ui/paint`: `TestAPartInColour`; `ui/theme`: `TestOnlyPureHuesAndGreys` |
+| NFR-COLOUR-001 | `ui/paint`: `TestAPartInColour`; `ui/theme`: `TestOnlyPureHuesAndGreys` |
 | NFR-COLOUR-002 | the `ui/theme` tests, in reMarkablePro-common (`TestTextOnAHueIsTheOneThatReadsBest`) |
 | NFR-COLOUR-003 | the `qtfb` tests, in reMarkablePro-common |
-| NFR-COLOUR-004 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestTheColoursOfALayer`, `TestTheColoursOfARegion`; `cmd/screenshot`: `TestTheScreensMatchTheirGoldens` |
+| NFR-COLOUR-004 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `application`: `TestAColourOfManyParts`, `TestTheColoursOfALayer`, `TestTheColoursOfARegion`; `cmd/screenshot`: `TestTheScreensMatchTheirGoldens` |
 | NFR-LEGIBLE-001 | the golden images |
 | NFR-NET-001 | the `ui/atlas/loop` tests, in reMarkablePro-common |
 | NFR-AWAKE-001 | the `awake` tests, in reMarkablePro-common |

@@ -36,7 +36,7 @@ func (d *Desk) TheOrigin() OriginPage {
 			}},
 			{Name: "The Visible Human", Figure: d.FigureOf("chest_4_heart_in_lungs"), Seen: front, Leads: "Its moment in the timeline", Says: []string{
 				"One man, photographed slice by slice after his death; he had been executed. The US National Library of Medicine gives the pictures out.",
-				"The shapes of his organs were traced by the Voxel-Man group and for the Human Reference Atlas.",
+				"The shapes of his organs were traced by the Voxel-Man group.",
 				"Whose body it is and how it came to science is told in the timeline. It is kept apart until you ask for it.",
 			}},
 		},

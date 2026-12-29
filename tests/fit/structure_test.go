@@ -83,7 +83,7 @@ func TestStructuresSideBySideFit(t *testing.T) {
 	})
 }
 
-// FR-027, FR-041, FR-046: with the pictures as they are built in, every system and every structure is
+// FR-041, FR-046: with the pictures as they are built in, every system and every structure is
 // drawn with the names of its parts beside it; nothing is cut and no box is empty.
 func TestTheRealPicturesFit(t *testing.T) {
 	parted(t, inParts, func(r rig, part int) {

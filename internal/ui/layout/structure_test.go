@@ -7,7 +7,7 @@ import (
 	"remarkablepro-common/domain/surface"
 )
 
-// FR-022, FR-041, FR-043, FR-044: the picture of a structure stands clear of what is told of it
+// FR-041, FR-043, FR-044: the picture of a structure stands clear of what is told of it
 // where they are side by side, a second picture clear of the first; what is told of the hollows of
 // one cut open and those side by side stand clear of each other.
 func TestThePlacesOfAStructure(t *testing.T) {

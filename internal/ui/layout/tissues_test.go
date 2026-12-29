@@ -27,7 +27,7 @@ func apart(t *testing.T, what string, g Geometry, boxes []image.Rectangle) {
 	}
 }
 
-// FR-050, FR-022: seven tiles and the place after them stand as the drawing has them, four abreast
+// FR-050: seven tiles and the place after them stand as the drawing has them, four abreast
 // in landscape and two in portrait; the sentences under them end over the buttons.
 func TestThePlacesOfTheScale(t *testing.T) {
 	t.Parallel()
@@ -50,7 +50,7 @@ func TestThePlacesOfTheScale(t *testing.T) {
 	}
 }
 
-// FR-062, FR-022: six cards of senses, whose parts stay in them and off each other; the groups and
+// FR-062: six cards of senses, whose parts stay in them and off each other; the groups and
 // the columns of the lists stand apart.
 func TestThePlacesOfTheProcesses(t *testing.T) {
 	t.Parallel()

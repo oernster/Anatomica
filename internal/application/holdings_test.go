@@ -11,7 +11,7 @@ import (
 	"anatomica/internal/domain/things"
 )
 
-// FR-010, FR-015, FR-017, FR-019: everything the search finds has its own page, whose title is its
+// FR-015, FR-017, FR-019: everything the search finds has its own page, whose title is its
 // name; only what may be written about has a notebook.
 func TestEverythingHasItsPage(t *testing.T) {
 	t.Parallel()

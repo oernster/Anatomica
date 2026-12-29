@@ -57,7 +57,7 @@ func TestTheCardiovascularSystem(t *testing.T) {
 	same(t, "a process opens", d.Head().Title, "The heartbeat")
 }
 
-// FR-032, FR-035, FR-036, FR-046: what the models lack of a system is said; the reproductive one
+// FR-031, FR-035, FR-036, FR-046: what the models lack of a system is said; the reproductive one
 // is shown by the models alone, with no photograph of it anywhere here.
 func TestWhatAPageOfASystemSays(t *testing.T) {
 	t.Parallel()
@@ -106,7 +106,7 @@ func TestASystemWithNoPicture(t *testing.T) {
 	}
 }
 
-// FR-037, FR-039: the list of a system is that of its structures alone, by name, each with its
+// FR-036, FR-039: the list of a system is that of its structures alone, by name, each with its
 // regions; a tap leads to one and the arrows follow the list.
 func TestTheListOfASystem(t *testing.T) {
 	t.Parallel()

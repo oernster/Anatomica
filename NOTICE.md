@@ -46,7 +46,6 @@ The folder `views` holds pictures drawn from models of the body. The models them
   [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - **Voxel-Man: Segmented Inner Organs of the Visible Human Male**, under CC BY. The Visible Human is a
   project of the US National Library of Medicine
-- **Human Reference Atlas** 1.10, under CC BY 4.0
 
 **Changed here:** drawn from chosen sides, some of them cut open; the colours are Anatomica's.
 

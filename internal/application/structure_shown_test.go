@@ -159,7 +159,7 @@ func TestAPhotographKeptApart(t *testing.T) {
 	same(t, "asked for", d.TheStructure().Pictures[0].Micrograph != "", true)
 }
 
-// FR-031, NFR-COLOUR-001: a colour that many parts have is told by the first three of them.
+// NFR-COLOUR-004: a colour that many parts have is told by the first three of them.
 func TestAColourOfManyParts(t *testing.T) {
 	t.Parallel()
 	d := altered(func(of *Altered) {

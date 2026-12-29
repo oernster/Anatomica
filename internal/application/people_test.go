@@ -117,7 +117,7 @@ func TestEveryPerson(t *testing.T) {
 	same(t, "a life no source gives", d.ThePerson().Facts[0].Value, NotKnown)
 }
 
-// FR-029, FR-009: the arrows go round the people of the part of the world chosen; from somebody who
+// FR-009, FR-070: the arrows go round the people of the part of the world chosen; from somebody who
 // is not among them, round all.
 func TestTheArrowsOfAPerson(t *testing.T) {
 	t.Parallel()

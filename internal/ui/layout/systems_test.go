@@ -23,7 +23,7 @@ func apartOnThePage(t *testing.T, g Geometry, what string, boxes []image.Rectang
 	}
 }
 
-// FR-022, FR-035, FR-039: twelve tiles for the systems with room under them; the lines of a list
+// FR-035, FR-039: twelve tiles for the systems with room under them; the lines of a list
 // go down one column, then the other, above what is said of it.
 func TestTheSystemsAndTheirLists(t *testing.T) {
 	t.Parallel()

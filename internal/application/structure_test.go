@@ -105,7 +105,7 @@ func TestTheListsOfAStructure(t *testing.T) {
 	same(t, "one with no facts", len(d.StructureHeld()), 1)
 }
 
-// FR-008: the arrows go through the list the reader chose; one that stands outside it goes through
+// FR-039: the arrows go through the list the reader chose; one that stands outside it goes through
 // all of them.
 func TestTheArrowsOfAStructure(t *testing.T) {
 	t.Parallel()
@@ -153,7 +153,7 @@ func TestWhatIsKeptOfAStructureIsMended(t *testing.T) {
 	}
 }
 
-// FR-037, FR-039: a structure in many regions is told by their number; one with what is neither its
+// FR-039, FR-041: a structure in many regions is told by their number; one with what is neither its
 // part nor its whole twice among its ways has it once.
 func TestAStructureInManyRegions(t *testing.T) {
 	t.Parallel()
