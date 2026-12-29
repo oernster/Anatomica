@@ -55,7 +55,7 @@ func told(all All) map[string][]cited.Words {
 	return out
 }
 
-// FR-005, FR-024, FR-051, FR-060, FR-065, FR-070, FR-080: whatever has a page has something told on it with
+// FR-005, FR-051, FR-060, FR-065, FR-070, FR-080: whatever has a page has something told on it with
 // its source. A plate may have what it shows, its maker and its work alone.
 func TestWhateverHasAPageIsToldOf(t *testing.T) {
 	t.Parallel()

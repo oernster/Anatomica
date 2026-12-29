@@ -109,7 +109,7 @@ func TestBadDataIsRefused(t *testing.T) {
 	}
 }
 
-// FR-024, FR-025, FR-026, FR-045: every picture of a model reads, is as large as its list says and has no
+// FR-025, FR-026, FR-045: every picture of a model reads, is as large as its list says and has no
 // point whose part is not on the list; each of the largest parts shows somewhere.
 func TestThePicturesOfTheModels(t *testing.T) {
 	t.Parallel()
