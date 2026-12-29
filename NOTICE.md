@@ -52,7 +52,7 @@ The folder `views` holds pictures drawn from models of the body. The models them
 
 ## Photographs, portraits and plates
 
-The folder `photographs` holds pictures from Wikimedia Commons and from the Wellcome Collection, each
+The folder `photographs` holds pictures from Wikimedia Commons, some of them of the Wellcome Collection, each
 under its own licence: CC0, CC BY, CC BY-SA or the public domain. None forbids commercial use or changes.
 
 - **By:** [SOURCES.md](SOURCES.md) names each picture's maker, page and licence; the app

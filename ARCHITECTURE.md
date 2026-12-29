@@ -122,6 +122,7 @@ cannot be read are moved aside and kept.
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `ui/canvas`, `ui/theme`, `ui/screens` | drawing, the pure hues, the menu, About and the licence |
 | `testkit`, `testkit/atlaskit`, `archtest` | golden images, the fake screen, an app under test, the guards |
+| `infrastructure/packing`, `ui/album` | reading what is built in; the pictures at the sizes they are drawn |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
 
 ## 5. Design decisions
@@ -138,6 +139,9 @@ cannot be read are moved aside and kept.
 | The Latin names | left out | shown | the user's ruling |
 | The counts on the front page | counted from the data | written down | the data change |
 | The laboratory's starting values | set as the desk opens | zeros in a new bookmark | a tube of no width has no answer |
+
+What each of these choices gains and costs, with those about the subject itself, is in
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md).
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

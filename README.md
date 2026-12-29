@@ -35,8 +35,9 @@ parts of the body are called, how they work and how people came to know it.
 
 - **Body:** the whole figure from the front and the back, layer by layer and region by region. Touch a part
   to learn its name.
-- **Systems:** 399 structures in 11 systems and a group for the eye and the ear, each with what it is and
-  what it leads to. Look inside the chest, the head and the pelvis; put two structures side by side.
+- **Systems:** 399 structures in 11 systems and a group for the eye and the ear, with what each is and
+  what it leads to; for three no source was read and their pages say so. Look inside the chest, the head and
+  the pelvis; put two or three structures side by side.
 - **Tissues and cells:** 40 tissues, 78 kinds of cell, 29 parts of cells and 16 molecules, with 109
   photographs through the microscope. Where a source does not say whose tissue it is, the page says so.
 - **How it works:** 104 processes, 20 of them of the senses. The heartbeat is drawn step by step.
@@ -60,8 +61,8 @@ parts of the body are called, how they work and how people came to know it.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
 Every page says what stands behind it: Sources, Model, Microscope, Old plate, Worked out or Schematic. What
-no source gives is written "not known". The two models lack most nerves, the vessels of the lymph and the
-lungs beyond their airways. The laboratory is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier,
+no source gives is written "not known". The two models lack most nerves and the vessels of the lymph;
+BodyParts3D has no lungs beyond their airways. The laboratory is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier,
 pump and membrane, not of a body.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
@@ -77,7 +78,8 @@ this page, as Wikipedia asks.
 | Models of the body | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, CC BY 4.0; the Visible Human of the US National Library of Medicine, as Voxel-Man named his parts |
 | Structures, cells, processes, moments, people and words | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; US public bodies |
 | Photographs through the microscope and old plates | [Wikimedia Commons](https://commons.wikimedia.org). [SOURCES.md](SOURCES.md) names each maker |
-| Figures of the scanner | the National Institute of Standards and Technology |
+| Figures of the scanner | the US National Bureau of Standards, 1969 |
+| Formulas and constants of the laboratory | open papers, books and handbooks, each named on its page; the National Institute of Standards and Technology |
 | Articles | Wikipedia's MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 
@@ -96,7 +98,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/Anatomica.git
@@ -129,6 +131,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 

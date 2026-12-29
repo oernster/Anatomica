@@ -133,8 +133,8 @@ The counts are those of the research. What the app ships is counted again when i
   copied.
 - C-6: Clean architecture as in the other apps: ui → application → domain ←
   infrastructure, held by structural tests; domain and application at 100% coverage.
-- C-7: All data is built into the application. Commands run by the maintainer make it from
-  named versions of the sources, each checked by its SHA-256 or its revision.
+- C-7: All data is built into the application. A command run by the maintainer holds it to
+  its sources, a sentence to its article's revision or its page and a photograph to its SHA-256.
 - C-8: No data or picture is released until its source's terms allow it to be passed on,
   commercially as well.
 - C-9: Go only: no Python, no C or C++ on the tablet or in the commands.
@@ -661,7 +661,7 @@ Acceptance: a test touches a neighbour.
 |---|---|---|
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
 | NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
-| NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | Making the data again, which must give the same files |
+| NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | The command that holds the data to its sources, which stops at what they do not have |
 | NFR-ACCURATE-002 | Every result of the laboratory agrees with the reference values, worked out apart from the app in 60 digits, to 1 part in 10,000,000,000 | A table of cases in the domain's tests |
 | NFR-DIGITS-001 | No value shows more digits than its source gives; a result shows at most five | A test over every value shown |
 | NFR-GEOMETRY-001 | Every point of a picture of a model names the part that is drawn there; left and right are never swapped | A test over the map of every picture, with the liver, the spleen and the apex of the heart as witnesses |
@@ -717,7 +717,7 @@ The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md 
 | Wikimedia Commons | Public domain, CC0, CC BY or CC BY-SA, picture by picture | Portraits, plates, photographs through the microscope, each with its maker, its licence and links to both |
 | US National Institutes of Health, US Food and Drug Administration | Public domain in the United States | Sentences on the ways of seeing |
 | National Bureau of Standards, NSRDS-NBS 29 | Work of the United States, no notice of copyright in it | The weakening of X-rays |
-| Open papers named in SOURCES.md | CC BY or CC0 | Formulas and their limits |
+| Papers, books and handbooks named in SOURCES.md | CC BY, CC BY-SA, CC0 or public domain | Formulas and their limits |
 
 Left out: OpenStax, whose books are for non-commercial use only; the tables of the Federative International
 Programme for Anatomical Terminology, which may not be passed on; NIST's web tables of X-ray weakening, all
