@@ -7,6 +7,7 @@ tablet shows the [portrait page](docs/anatomica-front-portrait.png).*
 
 A portrait of the human body, from the skeleton to the molecule, for the reMarkable Paper Pro. Its words
 and pictures are built in, so they need no network.
+A full Wikipedia article needs Wi-Fi the first time you open it.
 
 **It is for learning and not for medicine.** It tells nothing about anybody's own health. Nobody qualified
 in anatomy has read it: each statement names the source it was taken from.
@@ -134,6 +135,14 @@ After a reMarkable software update, AppLoad has to be
 - [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
+
+## Room on the tablet
+
+Anatomica takes about 71 MB. InkFoundry keeps the old copy until an update is in place, so an update needs about twice that for a moment.
+
+Each Wikipedia article you open is kept with its pictures and is not in that figure. The few measured across these apps took 0.5 to 4 MB each. Nothing kept is removed by itself, so it grows as you read. The app does not watch the room left. On a full tablet a new article does not open; nor can what you write be saved. If you mean to read a lot, about 500 MB free is a sensible amount: room for more than a hundred at the larger size.
+
+There is no way to clear only the saved articles. Removing the app with InkFoundry can delete them only together with your handwritten notes, bookmarks and settings: those cannot be brought back. The app then has to be installed again.
 
 ## Supporting the project
 
