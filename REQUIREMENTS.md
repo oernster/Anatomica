@@ -203,8 +203,8 @@ side last looked at, the choices made and the settings of each experiment stay a
 Acceptance: set the tube to 0.4 mm, go to the front page, open the tube: it is still 0.4.
 
 **FR-010 Corner menu** (Must, phase 1)
-Anatomica shall offer in the shared corner menu: About these figures, About, Licence, Close
-Anatomica and Back.
+Anatomica shall offer in the shared corner menu, which opens over the page showing: Back, About these figures, About,
+Licence and Close Anatomica.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Things kept apart** (Must, phase 1)
