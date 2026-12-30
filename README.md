@@ -66,7 +66,7 @@ no source gives is written "not known". The two models lack most nerves and the 
 BodyParts3D has no lungs beyond their airways. The laboratory is of an ideal tube, lever, lens, sheet, block, rod, plate, carrier,
 pump and membrane, not of a body.
 
-It asks for no account and uses no AI. Nothing leaves the tablet but the
+It asks for no account and has no active AI in the software. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks.
 
